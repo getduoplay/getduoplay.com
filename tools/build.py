@@ -41,7 +41,11 @@ def analytics():
         return ''
     return (f'<script async src="https://www.googletagmanager.com/gtm.js?id={GA_ID}"></script>\n'
             "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
-            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});"
+            # Europe (EU/EEA, UK, Switzerland): nothing until "Accept". Elsewhere statistics are allowed by default;
+            # ads stay off everywhere. The cookie bar still lets every visitor decline.
+            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});"
+            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',"
+            "region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});"
             "try{if(localStorage.getItem('consent')==='granted')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}"
             "gtag('js',new Date());</script>\n")
 
