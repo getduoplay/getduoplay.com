@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DuoPlay Privacy</title>
+<meta name="description" content="How DuoPlay handles your data: no accounts, no tracking, peer-to-peer.">
+<meta name="theme-color" content="#0f0e17">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:title" content="DuoPlay Privacy">
+<meta property="og:description" content="How DuoPlay handles your data: no accounts, no tracking, peer-to-peer.">
+<meta property="og:image" content="https://getduoplay.com/img/og.jpg">
+<meta property="og:url" content="https://getduoplay.com/privacy/">
+<link rel="canonical" href="https://getduoplay.com/privacy/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(!l)l=(navigator.language||'').toLowerCase().indexOf('nl')===0?'nl':'en';document.documentElement.lang=l})()</script>
+</head>
+<body><header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../img/logo.svg" alt="" width="30" height="30">DuoPlay</a>
+  <nav class="nav" aria-label="Main"><a href="../"><span class="l-en">Home</span><span class="l-nl">Home</span></a><a href="../support/"><span class="l-en">Support</span><span class="l-nl">Support</span></a></nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="nl">NL</button></div>
+  <a class="btn primary small" href="https://chromewebstore.google.com/detail/dcbmbckjdffkmjcbmlkfncogaeiaokho" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.5M8.97 13.75 4.7 6.35M15.03 13.75l-4.26 7.38"/></svg><span class="l-en">Add to Chrome</span><span class="l-nl">Toevoegen</span></a>
+</div></header><main class="wrap"><div class="doc"><div class="l-en">
+    <h1>Privacy policy</h1><p class="meta">Effective 30 November 2026 · DuoPlay browser extension</p>
+
+    <div class="summary">
+      <h2>In short</h2>
+      <ul>
+        <li>DuoPlay has no accounts, no analytics, no ads and no tracking.</li>
+        <li>Video, audio, chat and playback sync travel directly between you and your friend (peer to peer, encrypted).</li>
+        <li>A connection server only introduces your browser to your friend's browser. It does not see your video, audio or messages and keeps no IP logs.</li>
+        <li>Your settings are stored only in your own browser.</li>
+        <li>We do not sell or share data, and we do not use it for anything other than watching together.</li>
+      </ul>
+    </div>
+
+    
+      <h2>What DuoPlay does</h2>
+      <p>DuoPlay lets two people watch the same video in sync, each on their own screen, with video chat. When you join a room, DuoPlay keeps play, pause and seek in sync and shows your friend's camera next to the video.</p>
+    
+
+    
+      <h2>Information on your device</h2>
+      <p>DuoPlay stores these settings in your browser's extension storage. They never leave your device:</p>
+      <ul>
+        <li>your chosen camera, microphone and audio output, and your friend's volume</li>
+        <li>your preferences (sidebar, follow automatically, skip YouTube ads)</li>
+        <li>the last room code you used, so you can rejoin</li>
+        <li>while a room is open: the room code and your role, so the room survives a page reload</li>
+      </ul>
+      <p>You can remove all of this by removing the extension.</p>
+    
+
+    
+      <h2>Information shared with your friend</h2>
+      <p>Only while you are in a room together, and only with the person in that room:</p>
+      <ul>
+        <li><b>Camera and microphone</b>, after you grant permission. You can turn either off at any time.</li>
+        <li><b>Chat messages and reactions.</b> They are not saved anywhere and disappear when you close the room.</li>
+        <li><b>Playback state</b> of the video you are watching: position, playing or paused.</li>
+        <li><b>The address (URL) of the page you are watching</b>, so your friend can open the same film or episode.</li>
+      </ul>
+      <p>This travels directly between the two browsers using WebRTC, which encrypts it end to end.</p>
+    
+
+    
+      <h2>Servers involved in connecting</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Server</th><th>What it sees</th><th>Logging</th></tr></thead>
+          <tbody>
+            <tr><td><b>DuoPlay connection server</b><br><code>peer.willemcloud.nl</code></td><td>A temporary random ID per browser, the room code, and the technical connection details (including IP addresses) needed to connect two browsers.</td><td>No IP logs are kept. Only a start-up line and at most 2 MB of rotating service logs.</td></tr>
+            <tr><td><b>Cloudflare</b> (tunnel to the connection server)</td><td>Connection metadata, as the network provider for the server.</td><td>Under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</td></tr>
+            <tr><td><b>Relay server</b> (TURN, only when a direct connection is impossible)</td><td>Encrypted audio and video passes through. Your IP address is visible while relaying.</td><td>No logs are written.</td></tr>
+            <tr><td><b>Public PeerJS server</b> (backup, only if the DuoPlay server is unreachable)</td><td>The same connection details as the DuoPlay server.</td><td>Operated by the PeerJS project under its own terms.</td></tr>
+            <tr><td><b>Google STUN</b></td><td>Your public IP address, so your browser can learn how to be reached. Standard for WebRTC.</td><td>Under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    
+
+    
+      <h2>Website access</h2>
+      <p>DuoPlay runs on the pages you visit so it can find the video player, keep it in sync and show its window next to the video. It only reads the state of the main video (position, playing, volume) and the page address. It does not read or collect page content, browsing history, passwords or form data.</p>
+    
+
+    
+      <h2>What we do not do</h2>
+      <ul>
+        <li>We do not sell, rent or share data with third parties.</li>
+        <li>We do not use data for advertising, profiling or credit decisions.</li>
+        <li>We do not record calls or store chat messages.</li>
+      </ul>
+    
+
+    
+      <h2>Children</h2>
+      <p>DuoPlay is not directed at children under 13 and does not knowingly collect information from them.</p>
+    
+
+    
+      <h2>Changes and contact</h2>
+      <p>If this policy changes, the new version will appear on this page with a new date. Questions: <b>help@getduoplay.com</b>. Help with using DuoPlay: <a href="/support/">support page</a>.</p>
+    
+  </div><div class="l-nl">
+    <h1>Privacyverklaring</h1><p class="meta">Geldig vanaf 30 november 2026 · DuoPlay browserextensie</p>
+
+    <div class="summary">
+      <h2>In het kort</h2>
+      <ul>
+        <li>DuoPlay heeft geen accounts, geen statistieken, geen advertenties en volgt je niet.</li>
+        <li>Beeld, geluid, chat en sync gaan rechtstreeks tussen jou en de ander (peer-to-peer, versleuteld).</li>
+        <li>Een verbindingsserver stelt jullie browsers alleen aan elkaar voor. Die ziet geen beeld, geluid of berichten en bewaart geen IP-logboeken.</li>
+        <li>Je instellingen staan alleen in je eigen browser.</li>
+        <li>We verkopen en delen geen gegevens en gebruiken ze nergens anders voor dan samen kijken.</li>
+      </ul>
+    </div>
+
+    
+      <h2>Wat DuoPlay doet</h2>
+      <p>Met DuoPlay kijken twee mensen gelijktijdig dezelfde video, ieder op een eigen scherm, met videochat. In een kamer houdt DuoPlay afspelen, pauzeren en spoelen gelijk en toont het de camera van de ander naast de video.</p>
+    
+
+    
+      <h2>Gegevens op je apparaat</h2>
+      <p>DuoPlay bewaart deze instellingen in de extensieopslag van je browser. Ze verlaten je apparaat niet:</p>
+      <ul>
+        <li>je gekozen camera, microfoon en geluidsuitgang, en het volume van de ander</li>
+        <li>je voorkeuren (zijbalk, automatisch meegaan, YouTube-reclame overslaan)</li>
+        <li>de laatst gebruikte kamercode, zodat je terug kunt</li>
+        <li>zolang een kamer open is: de kamercode en je rol, zodat de kamer een herladen pagina overleeft</li>
+      </ul>
+      <p>Je verwijdert dit allemaal door de extensie te verwijderen.</p>
+    
+
+    
+      <h2>Gegevens die je deelt met de ander</h2>
+      <p>Alleen zolang jullie samen in een kamer zitten, en alleen met de persoon in die kamer:</p>
+      <ul>
+        <li><b>Camera en microfoon</b>, nadat je toestemming geeft. Je zet ze op elk moment uit.</li>
+        <li><b>Chatberichten en reacties.</b> Die worden nergens bewaard en verdwijnen als je de kamer sluit.</li>
+        <li><b>De afspeelstand</b> van de video: positie, afspelen of gepauzeerd.</li>
+        <li><b>Het adres (URL) van de pagina die je bekijkt</b>, zodat de ander dezelfde film of aflevering kan openen.</li>
+      </ul>
+      <p>Dit gaat rechtstreeks tussen de twee browsers via WebRTC, dat alles end-to-end versleutelt.</p>
+    
+
+    
+      <h2>Servers bij het verbinden</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Server</th><th>Wat die ziet</th><th>Logboeken</th></tr></thead>
+          <tbody>
+            <tr><td><b>DuoPlay-verbindingsserver</b><br><code>peer.willemcloud.nl</code></td><td>Een tijdelijke willekeurige ID per browser, de kamercode en de technische verbindingsgegevens (waaronder IP-adressen) die nodig zijn om twee browsers te koppelen.</td><td>Geen IP-logboeken. Alleen een opstartregel en maximaal 2 MB roterende servicelogs.</td></tr>
+            <tr><td><b>Cloudflare</b> (tunnel naar de verbindingsserver)</td><td>Verbindingsmetadata, als netwerkaanbieder van de server.</td><td>Volgens het <a href="https://www.cloudflare.com/privacypolicy/">privacybeleid van Cloudflare</a>.</td></tr>
+            <tr><td><b>Doorgeefserver</b> (TURN, alleen als een directe verbinding niet lukt)</td><td>Versleuteld beeld en geluid gaan erdoorheen. Tijdens het doorgeven is je IP-adres zichtbaar.</td><td>Er worden geen logboeken bijgehouden.</td></tr>
+            <tr><td><b>Openbare PeerJS-server</b> (reserve, alleen als de DuoPlay-server onbereikbaar is)</td><td>Dezelfde verbindingsgegevens als de DuoPlay-server.</td><td>Beheerd door het PeerJS-project onder eigen voorwaarden.</td></tr>
+            <tr><td><b>Google STUN</b></td><td>Je openbare IP-adres, zodat je browser weet hoe hij bereikbaar is. Standaard bij WebRTC.</td><td>Volgens het <a href="https://policies.google.com/privacy">privacybeleid van Google</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    
+
+    
+      <h2>Toegang tot websites</h2>
+      <p>DuoPlay draait op de pagina's die je bezoekt, zodat het de videospeler kan vinden, gelijk kan houden en het venster naast de video kan tonen. Het leest alleen de stand van de hoofdvideo (positie, afspelen, volume) en het paginadres. Het leest of verzamelt geen pagina-inhoud, browsegeschiedenis, wachtwoorden of formuliergegevens.</p>
+    
+
+    
+      <h2>Wat we niet doen</h2>
+      <ul>
+        <li>We verkopen, verhuren of delen geen gegevens met derden.</li>
+        <li>We gebruiken gegevens niet voor advertenties, profilering of kredietbeslissingen.</li>
+        <li>We nemen gesprekken niet op en bewaren geen chatberichten.</li>
+      </ul>
+    
+
+    
+      <h2>Kinderen</h2>
+      <p>DuoPlay is niet bedoeld voor kinderen onder de 13 en verzamelt bewust geen gegevens van hen.</p>
+    
+
+    
+      <h2>Wijzigingen en contact</h2>
+      <p>Verandert deze verklaring, dan staat de nieuwe versie op deze pagina met een nieuwe datum. Vragen: <b>help@getduoplay.com</b>. Hulp bij het gebruik van DuoPlay: <a href="/support/">supportpagina</a>.</p>
+    
+  </div></div></main><footer><div class="wrap">
+  <a href="../support/"><span class="l-en">Support</span><span class="l-nl">Support</span></a>
+  <a href="../privacy/"><span class="l-en">Privacy</span><span class="l-nl">Privacy</span></a>
+  <a href="https://chromewebstore.google.com/detail/dcbmbckjdffkmjcbmlkfncogaeiaokho" rel="noopener">Chrome Web Store</a>
+  <span>help@getduoplay.com</span>
+  <span class="copy">© 2026 DuoPlay</span>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

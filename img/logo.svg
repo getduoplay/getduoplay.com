@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="DuoPlay">
+  <rect width="48" height="48" rx="12" fill="#6555ED"/>
+  <path d="M11 11 L28 24 L11 37 Z" fill="#FFFFFF" opacity=".55"/>
+  <path d="M23 11 L40 24 L23 37 Z" fill="#FFFFFF"/>
+</svg>
