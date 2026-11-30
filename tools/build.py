@@ -56,6 +56,7 @@ def footer(prefix):
     return f'''<footer><div class="wrap">
   <a href="{prefix}support/">{both("Support","Support")}</a>
   <a href="{prefix}privacy/">{both("Privacy","Privacy")}</a>
+  <a href="{prefix}guides/watch-netflix-together-long-distance/">{both("Guides","Uitleg")}</a>
   <a href="{STORE}" rel="noopener">Chrome Web Store</a>
   <span>{MAIL}</span>
   <span class="copy">© 2026 DuoPlay</span>
@@ -160,6 +161,59 @@ for name, title, desc in (('support', 'DuoPlay Support', 'Help with DuoPlay: ans
     (SITE / name).mkdir(exist_ok=True)
     (SITE / name / 'index.html').write_text(head(title, desc, '../', f'{name}/') + header('../') + body + footer('../'))
 
+# ------------------------------------------------------------------ how-to pages (search landing pages)
+GUIDES = [
+  ('videoland-samen-kijken',
+   ('Watch Videoland together while apart', 'Videoland samen kijken op afstand'),
+   ('Watch Videoland in sync with your partner or friends on two screens, with video chat beside the picture. Free, no account.',
+    'Kijk Videoland precies gelijk met je partner of vrienden, ieder op een eigen scherm, met videobellen naast het beeld. Gratis, zonder account.'),
+   ('Videoland has no watch party feature of its own. With DuoPlay you each open the same series on your own Videoland account, and play, pause and skip stay in sync on both screens, with video chat right beside it.',
+    'Videoland heeft zelf geen functie om samen te kijken. Met DuoPlay opent ieder dezelfde serie op een eigen Videoland-account, en blijven afspelen, pauzeren en doorspoelen gelijk op beide schermen, met videobellen ernaast.'),
+   ('Both of you need a Videoland subscription; DuoPlay doesn\'t share the video itself.', 'Jullie hebben allebei een Videoland-abonnement nodig; DuoPlay deelt het beeld zelf niet.')),
+  ('npo-start-samen-kijken',
+   ('Watch NPO Start together while apart', 'NPO Start samen kijken op afstand'),
+   ('Watch NPO Start series and programmes in sync on two screens, with video chat. Free Chrome extension.',
+    'Kijk series en programma\'s op NPO Start precies gelijk op twee schermen, met videobellen. Gratis Chrome-extensie.'),
+   ('Watching a Dutch series with family abroad or your partner in another city? DuoPlay keeps NPO Start in sync on both screens and puts your video call right next to the picture.',
+    'Een Nederlandse serie kijken met familie in het buitenland of je partner in een andere stad? DuoPlay houdt NPO Start gelijk op beide schermen en zet jullie videogesprek direct naast het beeld.'),
+   ('Free programmes work for everyone; for NPO Plus content you each need your own NPO Plus account.', 'Gratis programma\'s werken voor iedereen; voor NPO Plus heeft ieder een eigen NPO Plus-account nodig.')),
+  ('watch-netflix-together-long-distance',
+   ('How to watch Netflix together long distance', 'Netflix samen kijken met een relatie op afstand'),
+   ('Watch Netflix in sync with your long-distance partner, with video chat beside the picture. Free, takes a minute to set up.',
+    'Kijk Netflix precies gelijk met je partner op afstand, met videobellen naast het beeld. Gratis en in een minuut geregeld.'),
+   ('Movie night doesn\'t have to stop when you live apart. With DuoPlay you both open the same film or episode on Netflix and watch it at exactly the same moment, while you see and hear each other in the sidebar.',
+    'Filmavond hoeft niet te stoppen als je niet bij elkaar woont. Met DuoPlay openen jullie dezelfde film of aflevering op Netflix en kijken jullie op precies hetzelfde moment, terwijl jullie elkaar zien en horen in de zijbalk.'),
+   ('Each of you needs your own Netflix account. Use headphones, so your partner doesn\'t hear the film twice through your microphone.', 'Ieder heeft een eigen Netflix-account nodig. Gebruik een koptelefoon, zodat de ander de film niet dubbel hoort via je microfoon.')),
+  ('teleparty-alternative',
+   ('A Teleparty alternative with video chat', 'Een Teleparty-alternatief met videobellen'),
+   ('Looking for a Netflix Party or Teleparty alternative? DuoPlay syncs Netflix, YouTube, Videoland, NPO Start and more, with HD video chat built in.',
+    'Op zoek naar een Netflix Party- of Teleparty-alternatief? DuoPlay synct Netflix, YouTube, Videoland, NPO Start en meer, met videobellen in HD.'),
+   ('DuoPlay is built for watching with one other person: you see each other on video right beside the film, it follows you to the next episode automatically, and it works on Dutch and Belgian services like Videoland, NPO Start, NLZIET and VTM GO as well as Netflix, Disney+ and YouTube.',
+    'DuoPlay is gemaakt om met z\'n tweeën te kijken: jullie zien elkaar in beeld direct naast de film, het gaat vanzelf mee naar de volgende aflevering en het werkt met Nederlandse en Belgische diensten zoals Videoland, NPO Start, NLZIET en VTM GO, naast Netflix, Disney+ en YouTube.'),
+   ('No account needed, free, and video and chat go straight between you two.', 'Geen account nodig, gratis, en beeld en chat gaan rechtstreeks tussen jullie twee.')),
+]
+STEPS = [(("Install DuoPlay","Installeer DuoPlay"),("Add the free extension to Chrome (also works in Edge, Brave and Arc).","Voeg de gratis extensie toe aan Chrome (werkt ook in Edge, Brave en Arc).")),
+         (("Open the same title","Open dezelfde titel"),("Both open the film or episode you want to watch, each on your own account.","Open allebei de film of aflevering die je wilt kijken, ieder op een eigen account.")),
+         (("Share the room code","Deel de kamercode"),("Click the DuoPlay icon, create a room and send the code. Your friend enters it.","Klik op het DuoPlay-icoon, maak een kamer en stuur de code. De ander vult hem in.")),
+         (("Press play","Druk op afspelen"),("Play, pause and skip now happen on both screens, with video chat beside the picture.","Afspelen, pauzeren en doorspoelen gebeurt nu op beide schermen, met videobellen naast het beeld."))]
+(SITE / 'guides').mkdir(exist_ok=True)
+for slug, h, desc, intro, note in GUIDES:
+    steps = ''.join(f'<li><b>{both(*t)}</b> {both(*d)}</li>' for t, d in STEPS)
+    others = ''.join(f'<li><a href="../{g[0]}/">{both(*g[1])}</a></li>' for g in GUIDES if g[0] != slug)
+    body = f'''<main class="wrap"><div class="doc">
+<h1>{both(*h)}</h1>
+<p class="meta">{both(*desc)}</p>
+<p>{both(*intro)}</p>
+<h2>{both("How it works","Zo werkt het")}</h2>
+<ol>{steps}</ol>
+<p>{both(*note)}</p>
+<div class="cta" style="justify-items:start"><a class="btn primary" href="{STORE}" rel="noopener">{CHROME}{both("Add to Chrome, it's free","Toevoegen aan Chrome, gratis")}</a></div>
+<h2>{both("More guides","Meer uitleg")}</h2>
+<ul>{others}</ul>
+</div></main>'''
+    (SITE / 'guides' / slug).mkdir(exist_ok=True)
+    (SITE / 'guides' / slug / 'index.html').write_text(head(f'{h[0]} | DuoPlay', desc[0], '../../', f'guides/{slug}/') + header('../../') + body + footer('../../'))
+
 # goodbye page, opened by the extension after uninstalling
 bye = f'''<main class="wrap"><div class="doc">
 <h1>{both("Sorry to see you go","Jammer dat je stopt")}</h1>
@@ -173,7 +227,7 @@ bye = f'''<main class="wrap"><div class="doc">
 
 (SITE / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /bye/\nSitemap: https://getduoplay.com/sitemap.xml\n')
 (SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-  + ''.join(f'  <url><loc>https://getduoplay.com/{p}</loc></url>\n' for p in ('', 'support/', 'privacy/')) + '</urlset>\n')
+  + ''.join(f'  <url><loc>https://getduoplay.com/{p}</loc></url>\n' for p in ['', 'support/', 'privacy/'] + [f'guides/{g[0]}/' for g in GUIDES]) + '</urlset>\n')
 
 (SITE / '404.html').write_text(head('DuoPlay', 'Page not found', '/') + header('/') +
     f'<main class="wrap"><div class="doc"><h1>{both("Page not found","Pagina niet gevonden")}</h1><p class="meta"><a href="/">{both("Back to DuoPlay","Terug naar DuoPlay")}</a></p></div></main>' + footer('/'))
