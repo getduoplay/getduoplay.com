@@ -214,6 +214,45 @@ for slug, h, desc, intro, note in GUIDES:
     (SITE / 'guides' / slug).mkdir(exist_ok=True)
     (SITE / 'guides' / slug / 'index.html').write_text(head(f'{h[0]} | DuoPlay', desc[0], '../../', f'guides/{slug}/') + header('../../') + body + footer('../../'))
 
+# ------------------------------------------------------------------ invite link: getduoplay.com/j/#k7mpq3
+EXT_ID = 'dcbmbckjdffkmjcbmlkfncogaeiaokho'
+join_body = f"""<main class="wrap"><div class="doc" style="text-align:center">
+<span class="pill"><i></i>{both("You're invited","Je bent uitgenodigd")}</span>
+<h1 style="text-align:center;margin-top:18px">{both("Watch together on DuoPlay","Samen kijken met DuoPlay")}</h1>
+<p class="meta" id="j-code-line">{both("Room code","Kamercode")} <b id="j-code" style="font:700 22px ui-monospace,Menlo,monospace;letter-spacing:.15em;color:var(--text)">······</b></p>
+<div id="j-joining" hidden><p>{both("Joining… DuoPlay opens and takes you to the same film.","Je doet mee… DuoPlay opent en brengt je naar dezelfde film.")}</p></div>
+<div id="j-install">
+  <p>{both("Add DuoPlay to Chrome (free), then come back to this tab: you'll join automatically.","Voeg DuoPlay toe aan Chrome (gratis) en kom daarna terug naar dit tabblad: je doet dan vanzelf mee.")}</p>
+  <div class="cta"><a class="btn primary" href="{STORE}" target="_blank" rel="noopener">{CHROME}{both("Add to Chrome, it's free","Toevoegen aan Chrome, gratis")}</a>
+  <small>{both("Already have DuoPlay? Open it on the video and enter the code.","Heb je DuoPlay al? Open het bij de video en vul de code in.")}</small></div>
+</div>
+<p id="j-bad" hidden>{both("This invite link isn't complete. Ask your friend for the room code.","Deze uitnodigingslink is niet compleet. Vraag de ander om de kamercode.")}</p>
+</div></main>
+<script>
+(function(){{
+  var code=(location.hash||'').slice(1).toLowerCase(), q=new URLSearchParams(location.search);
+  var ids=[q.get('ext')||'{EXT_ID}'];
+  var $=function(i){{return document.getElementById(i)}};
+  if(!/^[a-z0-9]{{6}}$/.test(code)){{$('j-code-line').hidden=true;$('j-install').hidden=true;$('j-bad').hidden=false;return;}}
+  $('j-code').textContent=code;
+  var done=false;
+  function tryJoin(){{
+    if(done||!window.chrome||!chrome.runtime||!chrome.runtime.sendMessage)return;
+    ids.forEach(function(id){{
+      try{{chrome.runtime.sendMessage(id,{{type:'ping'}},function(r){{
+        if(chrome.runtime.lastError||!r||!r.ok||done)return;
+        done=true;$('j-install').hidden=true;$('j-joining').hidden=false;
+        chrome.runtime.sendMessage(id,{{type:'join',code:code}},function(){{void chrome.runtime.lastError}});
+      }});}}catch(e){{}}
+    }});
+  }}
+  tryJoin();setInterval(tryJoin,2000);
+  document.addEventListener('visibilitychange',tryJoin);
+}})();
+</script>"""
+(SITE / 'j').mkdir(exist_ok=True)
+(SITE / 'j' / 'index.html').write_text(head('Join on DuoPlay', 'You are invited to watch together on DuoPlay.', '../', 'j/').replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"') + header('../') + join_body + footer('../'))
+
 # goodbye page, opened by the extension after uninstalling
 bye = f'''<main class="wrap"><div class="doc">
 <h1>{both("Sorry to see you go","Jammer dat je stopt")}</h1>
@@ -225,7 +264,7 @@ bye = f'''<main class="wrap"><div class="doc">
 (SITE / 'bye').mkdir(exist_ok=True)
 (SITE / 'bye' / 'index.html').write_text(head('DuoPlay', 'DuoPlay was removed.', '../', 'bye/').replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"') + header('../') + bye + footer('../'))
 
-(SITE / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /bye/\nSitemap: https://getduoplay.com/sitemap.xml\n')
+(SITE / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /bye/\nDisallow: /j/\nSitemap: https://getduoplay.com/sitemap.xml\n')
 (SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + ''.join(f'  <url><loc>https://getduoplay.com/{p}</loc></url>\n' for p in ['', 'support/', 'privacy/'] + [f'guides/{g[0]}/' for g in GUIDES]) + '</urlset>\n')
 
