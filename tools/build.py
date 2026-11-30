@@ -151,6 +151,15 @@ home = head(('DuoPlay: Watch Party with Video Chat', 'DuoPlay – Samen kijken o
 </div></div></section>
 </main>
 ''' + footer('')
+import json as _json
+_ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DuoPlay",
+       "applicationCategory": "EntertainmentApplication", "operatingSystem": "Chrome, Edge, Brave, Arc",
+       "description": pick(("Watch Netflix, Disney+, YouTube, Videoland and more together, perfectly in sync, with video chat.",
+                            "Kijk samen Netflix, Videoland, NPO Start, Disney+ en meer, precies gelijk en met videobellen.")),
+       "url": "https://getduoplay.com" + LP, "downloadUrl": STORE, "inLanguage": LANG,
+       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+       "publisher": {"@type": "Organization", "name": "DuoPlay", "email": MAIL, "url": "https://getduoplay.com/"}}
+home = home.replace('</head>', '<script type="application/ld+json">' + _json.dumps(_ld, ensure_ascii=False) + '</script>\n</head>', 1)
 (OUT / 'index.html').write_text(home)
 
 # ------------------------------------------------------------------ support + privacy (texts from the existing pages)
@@ -214,6 +223,41 @@ GUIDES = [
    ('DuoPlay is built for watching with one other person: you see each other on video right beside the film, it follows you to the next episode automatically, and it works on Dutch and Belgian services like Videoland, NPO Start, NLZIET and VTM GO as well as Netflix, Disney+ and YouTube.',
     'DuoPlay is gemaakt om met z\'n tweeën te kijken: jullie zien elkaar in beeld direct naast de film, het gaat vanzelf mee naar de volgende aflevering en het werkt met Nederlandse en Belgische diensten zoals Videoland, NPO Start, NLZIET en VTM GO, naast Netflix, Disney+ en YouTube.'),
    ('No account needed, free, and video and chat go straight between you two.', 'Geen account nodig, gratis, en beeld en chat gaan rechtstreeks tussen jullie twee.')),
+  ('disney-plus-samen-kijken',
+   ('Watch Disney+ together while apart', 'Disney+ samen kijken op afstand'),
+   ('Host a Disney+ watch party for two: play, pause and skip in sync, with video chat beside the film. Free.',
+    'Kijk Disney+ samen op afstand: afspelen, pauzeren en doorspoelen precies gelijk, met videobellen naast de film. Gratis.'),
+   ('Marvel night, a Pixar classic or the next episode of your series: with DuoPlay you each open the same title on Disney+ and watch at exactly the same moment, while you see and hear each other.',
+    'Een Marvel-avond, een Pixar-klassieker of de volgende aflevering van je serie: met DuoPlay opent ieder dezelfde titel op Disney+ en kijken jullie op precies hetzelfde moment, terwijl jullie elkaar zien en horen.'),
+   ('Each of you needs your own Disney+ account.', 'Ieder heeft een eigen Disney+-account nodig.')),
+  ('prime-video-watch-party',
+   ('Prime Video watch party with video chat', 'Prime Video samen kijken met videobellen'),
+   ('Watch Amazon Prime Video together in sync on two screens, with video chat built in. Free Chrome extension.',
+    'Kijk Amazon Prime Video samen, precies gelijk op twee schermen, met videobellen erbij. Gratis Chrome-extensie.'),
+   ('Prime Video films and series stay in sync on both screens with DuoPlay, and your video call sits next to the picture instead of in another window.',
+    'Met DuoPlay blijven films en series op Prime Video gelijk op beide schermen, en staat jullie videogesprek naast het beeld in plaats van in een ander venster.'),
+   ('Each of you needs your own Prime Video account.', 'Ieder heeft een eigen Prime Video-account nodig.')),
+  ('youtube-samen-kijken',
+   ('Watch YouTube together with video chat', 'YouTube samen kijken met videobellen'),
+   ('Watch YouTube videos together in sync with a friend, with video chat beside the video. Free, no account.',
+    'Kijk YouTube-video\'s samen en precies gelijk met een vriend, met videobellen naast de video. Gratis, zonder account.'),
+   ('Music videos, a long documentary or a livestream replay: DuoPlay keeps YouTube in sync on both screens, follows along to the next video, and can skip ads for you.',
+    'Muziekvideo\'s, een lange documentaire of een terugkijk-livestream: DuoPlay houdt YouTube gelijk op beide schermen, gaat mee naar de volgende video en kan advertenties voor je overslaan.'),
+   ('YouTube works without a subscription. When one of you gets an ad, the other waits automatically.', 'YouTube werkt zonder abonnement. Krijgt een van jullie een advertentie, dan wacht de ander vanzelf.')),
+  ('film-kijken-met-vrienden-op-afstand',
+   ('Watch a film with friends far away', 'Film kijken met vrienden op afstand'),
+   ('Movie night with friends who live far away: watch the same film in sync, with video chat beside the picture.',
+    'Filmavond met vrienden die ver weg wonen: kijk dezelfde film precies gelijk, met videobellen naast het beeld.'),
+   ('Moved to another city or abroad? DuoPlay turns a video call into a real movie night: you each pick the same film on your own streaming service, and it plays, pauses and skips at the same moment on both screens.',
+    'Verhuisd naar een andere stad of naar het buitenland? DuoPlay maakt van een videogesprek een echte filmavond: ieder kiest dezelfde film op een eigen streamingdienst, en die speelt, pauzeert en spoelt op beide schermen tegelijk.'),
+   ('Works with Netflix, Videoland, NPO Start, Disney+, Prime Video, YouTube and about 60 more.', 'Werkt met Netflix, Videoland, NPO Start, Disney+, Prime Video, YouTube en zo\'n 60 andere.')),
+  ('skyshowtime-hbo-max-samen-kijken',
+   ('Watch SkyShowtime and HBO Max together', 'SkyShowtime en HBO Max samen kijken'),
+   ('Watch SkyShowtime and HBO Max series together while apart, in sync with video chat. Free Chrome extension.',
+    'Kijk series op SkyShowtime en HBO Max samen op afstand, precies gelijk en met videobellen. Gratis Chrome-extensie.'),
+   ('The big series on SkyShowtime and HBO Max are made for watching together. DuoPlay keeps both players in sync and goes along to the next episode automatically.',
+    'De grote series op SkyShowtime en HBO Max zijn gemaakt om samen te kijken. DuoPlay houdt beide spelers gelijk en gaat vanzelf mee naar de volgende aflevering.'),
+   ('Each of you needs your own subscription to the service.', 'Ieder heeft een eigen abonnement op de dienst nodig.')),
 ]
 STEPS = [(("Install DuoPlay","Installeer DuoPlay"),("Add the free extension to Chrome (also works in Edge, Brave and Arc).","Voeg de gratis extensie toe aan Chrome (werkt ook in Edge, Brave en Arc).")),
          (("Open the same title","Open dezelfde titel"),("Both open the film or episode you want to watch, each on your own account.","Open allebei de film of aflevering die je wilt kijken, ieder op een eigen account.")),
