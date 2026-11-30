@@ -99,7 +99,7 @@ ICON = {
   'user': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
 }
 
-home = head(('DuoPlay: Watch Party with Video Chat', 'DuoPlay: samen kijken met videobellen'), ('Watch Netflix, Disney+, YouTube, Videoland and more together, perfectly in sync, with video chat. Free Chrome extension, no account.', 'Kijk samen Netflix, Videoland, NPO Start, Disney+ en meer, precies gelijk en met videobellen. Gratis Chrome-extensie, geen account.'), '') + header('', home=True) + f'''
+home = head(('DuoPlay: Watch Party with Video Chat', 'DuoPlay – Samen kijken op afstand met videobellen'), ('Watch Netflix, Disney+, YouTube, Videoland and more together, perfectly in sync, with video chat. Free Chrome extension, no account.', 'Kijk samen Netflix, Videoland, NPO Start, Disney+ en meer, precies gelijk en met videobellen. Gratis Chrome-extensie, geen account.'), '') + header('', home=True) + f'''
 <main>
 <section class="hero"><div class="wrap">
   <span class="pill"><i></i>{both("Free Chrome extension","Gratis Chrome-extensie")}</span>
