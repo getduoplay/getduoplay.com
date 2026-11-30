@@ -328,6 +328,7 @@ join_body = f"""<main class="wrap"><div class="doc" style="text-align:center">
   var $=function(i){{return document.getElementById(i)}};
   if(!/^[a-z0-9]{{6}}$/.test(code)){{$('j-code-line').hidden=true;$('j-install').hidden=true;$('j-bad').hidden=false;return;}}
   $('j-code').textContent=code;
+  var ev=function(n){{try{{if(window.gtag)gtag('event',n,{{page_language:document.documentElement.lang}})}}catch(e){{}}}};ev('invite_open');
   var done=false;
   function tryJoin(){{
     if(done||!window.chrome||!chrome.runtime||!chrome.runtime.sendMessage)return;
@@ -336,6 +337,7 @@ join_body = f"""<main class="wrap"><div class="doc" style="text-align:center">
         if(chrome.runtime.lastError||!r||!r.ok||done)return;
         done=true;$('j-install').hidden=true;$('j-joining').hidden=false;
         chrome.runtime.sendMessage(id,{{type:'join',code:code}},function(){{void chrome.runtime.lastError}});
+        ev('invite_join');
       }});}}catch(e){{}}
     }});
   }}

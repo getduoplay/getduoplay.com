@@ -31,6 +31,16 @@
   }));
   document.querySelectorAll('[data-consent-open]').forEach((b) => b.addEventListener('click', () => { if (bar) bar.hidden = false; }));
 
+  // Analytics: which button sends people to the Chrome Web Store (only counted after consent, see head)
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="chromewebstore.google.com"]');
+    if (!a || typeof gtag !== 'function') return;
+    const p = location.pathname;
+    const placement = a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : a.closest('.hero') ? 'hero'
+      : a.closest('.closing') ? 'closing' : p.includes('/guides/') ? 'guide' : p.includes('/j/') ? 'invite' : p.includes('/bye/') ? 'bye' : 'other';
+    gtag('event', 'add_to_chrome', { placement, page_language: root.lang, transport_type: 'beacon' });
+  });
+
   document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
     const label = b.innerHTML;
     const done = () => { b.textContent = root.lang === 'nl' ? 'Gekopieerd' : 'Copied'; setTimeout(() => (b.innerHTML = label), 1600); };
