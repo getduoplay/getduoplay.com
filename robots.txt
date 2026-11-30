@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /bye/
+Sitemap: https://getduoplay.com/sitemap.xml

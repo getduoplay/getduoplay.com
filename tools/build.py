@@ -156,6 +156,21 @@ for name, title, desc in (('support', 'DuoPlay Support', 'Help with DuoPlay: ans
     (SITE / name).mkdir(exist_ok=True)
     (SITE / name / 'index.html').write_text(head(title, desc, '../', f'{name}/') + header('../') + body + footer('../'))
 
+# goodbye page, opened by the extension after uninstalling
+bye = f'''<main class="wrap"><div class="doc">
+<h1>{both("Sorry to see you go","Jammer dat je stopt")}</h1>
+<p class="meta">{both("DuoPlay has been removed.","DuoPlay is verwijderd.")}</p>
+<p>{both("Did something not work, or was something missing? A one-line email helps us make DuoPlay better.","Werkte er iets niet, of miste je iets? Een mailtje van één regel helpt ons DuoPlay beter te maken.")}</p>
+<div class="mailrow"><a class="btn primary small" href="mailto:{MAIL}?subject=DuoPlay%20feedback">{MAIL}</a><button class="copybtn" type="button" data-copy="{MAIL}">{both("Copy","Kopiëren")}</button></div>
+<p style="margin-top:28px"><a href="{STORE}" rel="noopener">{both("Changed your mind? Add DuoPlay again","Toch weer proberen? Voeg DuoPlay opnieuw toe")}</a></p>
+</div></main>'''
+(SITE / 'bye').mkdir(exist_ok=True)
+(SITE / 'bye' / 'index.html').write_text(head('DuoPlay', 'DuoPlay was removed.', '../', 'bye/').replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"') + header('../') + bye + footer('../'))
+
+(SITE / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /bye/\nSitemap: https://getduoplay.com/sitemap.xml\n')
+(SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+  + ''.join(f'  <url><loc>https://getduoplay.com/{p}</loc></url>\n' for p in ('', 'support/', 'privacy/')) + '</urlset>\n')
+
 (SITE / '404.html').write_text(head('DuoPlay', 'Page not found', '/') + header('/') +
     f'<main class="wrap"><div class="doc"><h1>{both("Page not found","Pagina niet gevonden")}</h1><p class="meta"><a href="/">{both("Back to DuoPlay","Terug naar DuoPlay")}</a></p></div></main>' + footer('/'))
 print('built', [p.relative_to(SITE).as_posix() for p in SITE.rglob('*.html')])
