@@ -24,6 +24,8 @@ OUT = SITE if LANG == 'en' else SITE / 'nl'
 OUT.mkdir(exist_ok=True)
 STORE = 'https://chromewebstore.google.com/detail/dcbmbckjdffkmjcbmlkfncogaeiaokho'
 MAIL = 'help@getduoplay.com'
+# Google Analytics 4 for the website (measurement ID of the getduoplay.com web stream). None = no tracking, no cookie bar.
+GA_ID = 'GTM-MPTQX4SJ'   # Google tag of the getduoplay.com property (own account)
 
 def both(en, nl, tag='span'):
     return en if LANG == 'en' else nl
@@ -32,6 +34,25 @@ def pick(x):
     return x if isinstance(x, str) else (x[0] if LANG == 'en' else x[1])
 
 CHROME = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.5M8.97 13.75 4.7 6.35M15.03 13.75l-4.26 7.38"/></svg>'
+
+def analytics():
+    # Consent Mode: nothing is stored until the visitor clicks Accept in the cookie bar
+    if not GA_ID:
+        return ''
+    return (f'<script async src="https://www.googletagmanager.com/gtm.js?id={GA_ID}"></script>\n'
+            "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});"
+            "try{if(localStorage.getItem('consent')==='granted')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}"
+            "gtag('js',new Date());</script>\n")
+
+def cookiebar():
+    if not GA_ID:
+        return ''
+    return f'''<div class="consent" id="consent" hidden role="dialog" aria-label="Cookies">
+  <p>{both("We use cookies for anonymous visitor statistics, only if you agree. The DuoPlay extension itself doesn't track you.","We gebruiken cookies voor anonieme bezoekersstatistieken, alleen als je dat goed vindt. De DuoPlay-extensie zelf volgt je niet.")} <a href="{LP}privacy/#website">{both("More","Meer")}</a></p>
+  <div class="consent-actions"><button type="button" class="copybtn" data-consent="denied">{both("Decline","Weigeren")}</button><button type="button" class="btn primary small" data-consent="granted">{both("Accept","Accepteren")}</button></div>
+</div>
+'''
 
 def head(title, desc, prefix, path=''):
     global CUR_PATH
@@ -59,7 +80,7 @@ def head(title, desc, prefix, path=''):
 <link rel="alternate" hreflang="nl" href="https://getduoplay.com/nl/{path}">
 <link rel="alternate" hreflang="x-default" href="https://getduoplay.com/{path}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+{analytics()}<link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={VCSS}">
 {redirect}
 </head>
@@ -82,9 +103,10 @@ def footer(prefix):
   <a href="{LP}guides/watch-netflix-together-long-distance/">{both("Guides","Uitleg")}</a>
   <a href="{STORE}" rel="noopener">Chrome Web Store</a>
   <span>{MAIL}</span>
+  {('<button type="button" class="linkbtn" data-consent-open>' + both("Cookie settings","Cookie-instellingen") + '</button>') if GA_ID else ''}
   <span class="copy">© 2026 DuoPlay</span>
 </div></footer>
-<script src="/assets/site.js?v={VJS}" defer></script>
+{cookiebar()}<script src="/assets/site.js?v={VJS}" defer></script>
 </body>
 </html>
 '''

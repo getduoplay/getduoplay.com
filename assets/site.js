@@ -18,6 +18,19 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // cookie consent (only present when analytics is on): nothing is stored until "Accept"
+  const bar = document.getElementById('consent');
+  let choice = null;
+  try { choice = localStorage.getItem('consent'); } catch {}
+  if (bar && !choice) bar.hidden = false;
+  document.querySelectorAll('[data-consent]').forEach((b) => b.addEventListener('click', () => {
+    const v = b.dataset.consent;
+    try { localStorage.setItem('consent', v); } catch {}
+    if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: v });
+    if (bar) bar.hidden = true;
+  }));
+  document.querySelectorAll('[data-consent-open]').forEach((b) => b.addEventListener('click', () => { if (bar) bar.hidden = false; }));
+
   document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
     const label = b.innerHTML;
     const done = () => { b.textContent = root.lang === 'nl' ? 'Gekopieerd' : 'Copied'; setTimeout(() => (b.innerHTML = label), 1600); };
