@@ -14,6 +14,12 @@
 <meta property="og:url" content="https://getduoplay.com/">
 <link rel="canonical" href="https://getduoplay.com/">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+(function(){var c;try{c=localStorage.getItem('consent')}catch(e){}if(c==='granted')gtag('consent','update',{analytics_storage:'granted'});})();
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W5Q7XL6B');
+</script>
 <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(!l)l=(navigator.language||'').toLowerCase().indexOf('nl')===0?'nl':'en';document.documentElement.lang=l})()</script>
@@ -61,7 +67,7 @@
   <h2><span class="l-en">Simple, private and free</span><span class="l-nl">Simpel, privé en gratis</span></h2>
   <ul class="points">
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><b><span class="l-en">No account needed</span><span class="l-nl">Geen account nodig</span></b><span><span class="l-en">Install, share a code and start watching.</span><span class="l-nl">Installeren, code delen en kijken.</span></span></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b><span class="l-en">Private by design</span><span class="l-nl">Privé vanaf de basis</span></b><span><span class="l-en">Video and chat go straight between you two. No tracking, no ads.</span><span class="l-nl">Beeld en chat gaan rechtstreeks tussen jullie twee. Geen tracking, geen advertenties.</span> <a href="privacy/"><span class="l-en">Privacy</span><span class="l-nl">Privacy</span></a></span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b><span class="l-en">Private by design</span><span class="l-nl">Privé vanaf de basis</span></b><span><span class="l-en">Video and chat go straight between you two. The extension has no tracking and no ads.</span><span class="l-nl">Beeld en chat gaan rechtstreeks tussen jullie twee. De extensie volgt je niet en heeft geen advertenties.</span> <a href="privacy/"><span class="l-en">Privacy</span><span class="l-nl">Privacy</span></a></span></li>
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg><b><span class="l-en">Free</span><span class="l-nl">Gratis</span></b><span><span class="l-en">DuoPlay itself costs nothing. You only need your own streaming subscription.</span><span class="l-nl">DuoPlay zelf kost niets. Je hebt alleen je eigen streamingabonnement nodig.</span></span></li>
   </ul>
 </div></section>
@@ -77,8 +83,13 @@
   <a href="privacy/"><span class="l-en">Privacy</span><span class="l-nl">Privacy</span></a>
   <a href="https://chromewebstore.google.com/detail/dcbmbckjdffkmjcbmlkfncogaeiaokho" rel="noopener">Chrome Web Store</a>
   <span>help@getduoplay.com</span>
+  <button type="button" class="linkbtn" data-consent-open><span class="l-en">Cookie settings</span><span class="l-nl">Cookie-instellingen</span></button>
   <span class="copy">© 2026 DuoPlay</span>
 </div></footer>
+<div class="consent" id="consent" hidden role="dialog" aria-label="Cookies">
+  <p><span class="l-en">We use cookies for anonymous visitor statistics, only if you agree. The DuoPlay extension itself doesn't track you.</span><span class="l-nl">We gebruiken cookies voor anonieme bezoekersstatistieken, alleen als je dat goed vindt. De DuoPlay-extensie zelf volgt je niet.</span> <a href="privacy/#website"><span class="l-en">More</span><span class="l-nl">Meer</span></a></p>
+  <div class="consent-actions"><button type="button" class="copybtn" data-consent="denied"><span class="l-en">Decline</span><span class="l-nl">Weigeren</span></button><button type="button" class="btn primary small" data-consent="granted"><span class="l-en">Accept</span><span class="l-nl">Accepteren</span></button></div>
+</div>
 <script src="assets/site.js" defer></script>
 </body>
 </html>

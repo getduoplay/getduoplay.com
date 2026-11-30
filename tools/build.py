@@ -32,6 +32,12 @@ def head(title, desc, prefix, path=''):
 <meta property="og:url" content="https://getduoplay.com/{path}">
 <link rel="canonical" href="https://getduoplay.com/{path}">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500}});
+(function(){{var c;try{{c=localStorage.getItem('consent')}}catch(e){{}}if(c==='granted')gtag('consent','update',{{analytics_storage:'granted'}});}})();
+(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','GTM-W5Q7XL6B');
+</script>
 <link rel="preload" href="{prefix}assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{prefix}assets/site.css">
 <script>(function(){{var l;try{{l=localStorage.getItem('lang')}}catch(e){{}}if(!l)l=(navigator.language||'').toLowerCase().indexOf('nl')===0?'nl':'en';document.documentElement.lang=l}})()</script>
@@ -54,8 +60,13 @@ def footer(prefix):
   <a href="{prefix}privacy/">{both("Privacy","Privacy")}</a>
   <a href="{STORE}" rel="noopener">Chrome Web Store</a>
   <span>{MAIL}</span>
+  <button type="button" class="linkbtn" data-consent-open>{both("Cookie settings","Cookie-instellingen")}</button>
   <span class="copy">© 2026 DuoPlay</span>
 </div></footer>
+<div class="consent" id="consent" hidden role="dialog" aria-label="Cookies">
+  <p>{both("We use cookies for anonymous visitor statistics, only if you agree. The DuoPlay extension itself doesn't track you.","We gebruiken cookies voor anonieme bezoekersstatistieken, alleen als je dat goed vindt. De DuoPlay-extensie zelf volgt je niet.")} <a href="{prefix}privacy/#website">{both("More","Meer")}</a></p>
+  <div class="consent-actions"><button type="button" class="copybtn" data-consent="denied">{both("Decline","Weigeren")}</button><button type="button" class="btn primary small" data-consent="granted">{both("Accept","Accepteren")}</button></div>
+</div>
 <script src="{prefix}assets/site.js" defer></script>
 </body>
 </html>
@@ -111,7 +122,7 @@ home = head('DuoPlay', 'Watch Netflix, YouTube, Videoland and more together, per
   <h2>{both("Simple, private and free","Simpel, privé en gratis")}</h2>
   <ul class="points">
     <li>{ICON['user']}<b>{both("No account needed","Geen account nodig")}</b><span>{both("Install, share a code and start watching.","Installeren, code delen en kijken.")}</span></li>
-    <li>{ICON['lock']}<b>{both("Private by design","Privé vanaf de basis")}</b><span>{both("Video and chat go straight between you two. No tracking, no ads.","Beeld en chat gaan rechtstreeks tussen jullie twee. Geen tracking, geen advertenties.")} <a href="privacy/">{both("Privacy","Privacy")}</a></span></li>
+    <li>{ICON['lock']}<b>{both("Private by design","Privé vanaf de basis")}</b><span>{both("Video and chat go straight between you two. The extension has no tracking and no ads.","Beeld en chat gaan rechtstreeks tussen jullie twee. De extensie volgt je niet en heeft geen advertenties.")} <a href="privacy/">{both("Privacy","Privacy")}</a></span></li>
     <li>{ICON['free']}<b>{both("Free","Gratis")}</b><span>{both("DuoPlay itself costs nothing. You only need your own streaming subscription.","DuoPlay zelf kost niets. Je hebt alleen je eigen streamingabonnement nodig.")}</span></li>
   </ul>
 </div></section>
