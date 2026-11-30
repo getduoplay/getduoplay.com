@@ -64,7 +64,7 @@ def head(title, desc, prefix, path=''):
     title, desc = pick(title), pick(desc)
     here = 'https://getduoplay.com' + LP + path
     redirect = ("<script>(function(){try{if(!localStorage.getItem('lang')&&(navigator.language||'').toLowerCase().indexOf('nl')===0)"
-                "location.replace('/nl'+location.pathname+location.hash)}catch(e){}})()</script>") if LANG == 'en' else ''
+                "location.replace('/nl'+location.pathname+location.search+location.hash)}catch(e){}})()</script>") if LANG == 'en' else ''
     return f'''<!doctype html>
 <html lang="{LANG}">
 <head>
