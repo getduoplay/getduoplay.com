@@ -6,6 +6,10 @@ import re
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
+import hashlib
+def _v(name):
+    return hashlib.sha1((SITE / 'assets' / name).read_bytes()).hexdigest()[:8]
+VCSS, VJS = _v('site.css'), _v('site.js')
 WEBSTORE = SITE.parent / 'webstore'
 STORE = 'https://chromewebstore.google.com/detail/dcbmbckjdffkmjcbmlkfncogaeiaokho'
 MAIL = 'help@getduoplay.com'
@@ -40,7 +44,7 @@ gtag('js',new Date());
 (function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','GTM-W5Q7XL6B');
 </script>
 <link rel="preload" href="{prefix}assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{prefix}assets/site.css">
+<link rel="stylesheet" href="{prefix}assets/site.css?v={VCSS}">
 <script>(function(){{var l;try{{l=localStorage.getItem('lang')}}catch(e){{}}if(!l)l=(navigator.language||'').toLowerCase().indexOf('nl')===0?'nl':'en';document.documentElement.lang=l}})()</script>
 </head>
 <body>'''
@@ -68,7 +72,7 @@ def footer(prefix):
   <p>{both("We use cookies for anonymous visitor statistics, only if you agree. The DuoPlay extension itself doesn't track you.","We gebruiken cookies voor anonieme bezoekersstatistieken, alleen als je dat goed vindt. De DuoPlay-extensie zelf volgt je niet.")} <a href="{prefix}privacy/#website">{both("More","Meer")}</a></p>
   <div class="consent-actions"><button type="button" class="copybtn" data-consent="denied">{both("Decline","Weigeren")}</button><button type="button" class="btn primary small" data-consent="granted">{both("Accept","Accepteren")}</button></div>
 </div>
-<script src="{prefix}assets/site.js" defer></script>
+<script src="{prefix}assets/site.js?v={VJS}" defer></script>
 </body>
 </html>
 '''
