@@ -8,7 +8,7 @@ from pathlib import Path
 # Built twice: English at /, Dutch at /nl/ (each page in one language, so search engines see real pages)
 LANG = os.environ.get('DP_LANG')
 if not LANG:
-    for l in ('en', 'nl'):
+    for l in ('nl', 'en'):  # Dutch first, so the English run's sitemap sees the latest Dutch pages
         subprocess.run([sys.executable, __file__], env={**os.environ, 'DP_LANG': l}, check=True)
     sys.exit(0)
 LP = '/' if LANG == 'en' else '/nl/'   # root of this language
@@ -299,8 +299,25 @@ bye = f'''<main class="wrap"><div class="doc">
 (OUT / 'bye' / 'index.html').write_text(head(('DuoPlay', 'DuoPlay'), ('DuoPlay was removed.', 'DuoPlay is verwijderd.'), '../', 'bye/').replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"') + header('../') + bye + footer('../'))
 
 if LANG == 'en': (SITE / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /bye/\nDisallow: /j/\nSitemap: https://getduoplay.com/sitemap.xml\n')
-if LANG == 'en': (SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-  + ''.join(f'  <url><loc>https://getduoplay.com/{l}{p}</loc></url>\n' for l in ('', 'nl/') for p in ['', 'support/', 'privacy/'] + [f'guides/{g[0]}/' for g in GUIDES]) + '</urlset>\n')
+if LANG == 'en':
+    # last-changed date per page: only moves when the page's text really changed
+    import json, hashlib, datetime
+    lm_file = SITE / 'tools' / 'lastmod.json'
+    lm = json.loads(lm_file.read_text()) if lm_file.exists() else {}
+    today = datetime.date.today().isoformat()
+    urls = []
+    for l in ('', 'nl/'):
+        for p in ['', 'support/', 'privacy/'] + [f'guides/{g[0]}/' for g in GUIDES]:
+            f = SITE / l / p / 'index.html'
+            if not f.exists():
+                continue
+            h = hashlib.sha1(re.sub(r'\?v=[0-9a-f]+', '', f.read_text()).encode()).hexdigest()
+            key = l + p
+            if lm.get(key, {}).get('hash') != h:
+                lm[key] = {'hash': h, 'date': today}
+            urls.append(f'  <url><loc>https://getduoplay.com/{key}</loc><lastmod>{lm[key]["date"]}</lastmod></url>\n')
+    lm_file.write_text(json.dumps(lm, indent=1, sort_keys=True))
+    (SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(urls) + '</urlset>\n')
 
 if LANG == 'en': (SITE / '404.html').write_text(head('DuoPlay', 'Page not found', '/') + header('/') +
     f'<main class="wrap"><div class="doc"><h1>{both("Page not found","Pagina niet gevonden")}</h1><p class="meta"><a href="/">{both("Back to DuoPlay","Terug naar DuoPlay")}</a></p></div></main>' + footer('/'))
