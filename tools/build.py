@@ -217,7 +217,15 @@ for name, title, desc in (('support', ('DuoPlay Support', 'DuoPlay hulp en suppo
     a = articles(f'{name}.html')
     body = f'<main class="wrap"><div class="doc">{restyle(a[LANG])}</div></main>'
     (OUT / name).mkdir(exist_ok=True)
-    (OUT / name / 'index.html').write_text(head(title, desc, '../', f'{name}/') + header('../') + body + footer('../'))
+    page = head(title, desc, '../', f'{name}/') + header('../') + body + footer('../')
+    if name == 'support':
+        qa = re.findall(r'<details><summary>(.*?)</summary>(.*?)</details>', a[LANG], re.S)
+        strip = lambda h: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h)).replace(' .', '.').replace(' ,', ',').strip()
+        import json as _j
+        ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": LANG,
+              "mainEntity": [{"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(an)}} for q, an in qa]}
+        page = page.replace('</head>', '<script type="application/ld+json">' + _j.dumps(ld, ensure_ascii=False) + '</script>\n</head>', 1)
+    (OUT / name / 'index.html').write_text(page)
 
 # ------------------------------------------------------------------ how-to pages (search landing pages)
 GUIDES = [
@@ -305,7 +313,13 @@ for slug, h, desc, intro, note in GUIDES:
 <ul>{others}</ul>
 </div></main>'''
     (OUT / 'guides' / slug).mkdir(exist_ok=True)
-    (OUT / 'guides' / slug / 'index.html').write_text(head((f'{h[0]} | DuoPlay', f'{h[1]} | DuoPlay'), desc, '../../', f'guides/{slug}/') + header('../../') + body + footer('../../'))
+    import json as _j
+    howto = {"@context": "https://schema.org", "@type": "HowTo", "name": pick(h), "description": pick(desc), "inLanguage": LANG,
+             "tool": [{"@type": "HowToTool", "name": "DuoPlay"}],
+             "step": [{"@type": "HowToStep", "position": i + 1, "name": pick(t), "text": pick(d)} for i, (t, d) in enumerate(STEPS)]}
+    gpage = head((f'{h[0]} | DuoPlay', f'{h[1]} | DuoPlay'), desc, '../../', f'guides/{slug}/') + header('../../') + body + footer('../../')
+    gpage = gpage.replace('</head>', '<script type="application/ld+json">' + _j.dumps(howto, ensure_ascii=False) + '</script>\n</head>', 1)
+    (OUT / 'guides' / slug / 'index.html').write_text(gpage)
 
 # ------------------------------------------------------------------ invite link: getduoplay.com/j/#k7mpq3
 EXT_ID = 'dcbmbckjdffkmjcbmlkfncogaeiaokho'
