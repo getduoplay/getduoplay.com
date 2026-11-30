@@ -2,8 +2,17 @@
 """Builds getduoplay.com: index.html, support/index.html, privacy/index.html.
 Shared header and footer live here; page texts are in EN and NL side by side (.l-en / .l-nl).
 Run: python3 website/tools/build.py"""
-import re
+import os, re, subprocess, sys
 from pathlib import Path
+
+# Built twice: English at /, Dutch at /nl/ (each page in one language, so search engines see real pages)
+LANG = os.environ.get('DP_LANG')
+if not LANG:
+    for l in ('en', 'nl'):
+        subprocess.run([sys.executable, __file__], env={**os.environ, 'DP_LANG': l}, check=True)
+    sys.exit(0)
+LP = '/' if LANG == 'en' else '/nl/'   # root of this language
+CUR_PATH = ''                          # path of the page being built (set by head)
 
 SITE = Path(__file__).resolve().parent.parent
 import hashlib
@@ -11,57 +20,71 @@ def _v(name):
     return hashlib.sha1((SITE / 'assets' / name).read_bytes()).hexdigest()[:8]
 VCSS, VJS = _v('site.css'), _v('site.js')
 WEBSTORE = SITE.parent / 'webstore'
+OUT = SITE if LANG == 'en' else SITE / 'nl'
+OUT.mkdir(exist_ok=True)
 STORE = 'https://chromewebstore.google.com/detail/dcbmbckjdffkmjcbmlkfncogaeiaokho'
 MAIL = 'help@getduoplay.com'
 
 def both(en, nl, tag='span'):
-    return f'<{tag} class="l-en">{en}</{tag}><{tag} class="l-nl">{nl}</{tag}>'
+    return en if LANG == 'en' else nl
+
+def pick(x):
+    return x if isinstance(x, str) else (x[0] if LANG == 'en' else x[1])
 
 CHROME = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.5M8.97 13.75 4.7 6.35M15.03 13.75l-4.26 7.38"/></svg>'
 
 def head(title, desc, prefix, path=''):
+    global CUR_PATH
+    CUR_PATH = path
+    title, desc = pick(title), pick(desc)
+    here = 'https://getduoplay.com' + LP + path
+    redirect = ("<script>(function(){try{if(!localStorage.getItem('lang')&&(navigator.language||'').toLowerCase().indexOf('nl')===0)"
+                "location.replace('/nl'+location.pathname+location.hash)}catch(e){}})()</script>") if LANG == 'en' else ''
     return f'''<!doctype html>
-<html lang="en">
+<html lang="{LANG}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0f0e17">
-<link rel="icon" type="image/png" sizes="32x32" href="{prefix}favicon-32.png">
-<link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="https://getduoplay.com/img/og.jpg">
-<meta property="og:url" content="https://getduoplay.com/{path}">
-<link rel="canonical" href="https://getduoplay.com/{path}">
+<meta property="og:url" content="{here}">
+<link rel="canonical" href="{here}">
+<link rel="alternate" hreflang="en" href="https://getduoplay.com/{path}">
+<link rel="alternate" hreflang="nl" href="https://getduoplay.com/nl/{path}">
+<link rel="alternate" hreflang="x-default" href="https://getduoplay.com/{path}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="{prefix}assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{prefix}assets/site.css?v={VCSS}">
-<script>(function(){{var l;try{{l=localStorage.getItem('lang')}}catch(e){{}}if(!l)l=(navigator.language||'').toLowerCase().indexOf('nl')===0?'nl':'en';document.documentElement.lang=l}})()</script>
+<link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v={VCSS}">
+{redirect}
 </head>
 <body>'''
 
 def header(prefix, home=False):
     nav = (f'<a href="#how">{both("How it works","Hoe het werkt")}</a><a href="#services">{both("Services","Diensten")}</a>' if home
-           else f'<a href="{prefix}">{both("Home","Home")}</a>')
+           else f'<a href="{LP}">{both("Home","Home")}</a>')
     return f'''<header class="top"><div class="wrap">
-  <a class="brand" href="{prefix}"><img src="{prefix}img/logo.svg" alt="" width="30" height="30">DuoPlay</a>
-  <nav class="nav" aria-label="Main">{nav}<a href="{prefix}support/">{both("Support","Support")}</a></nav>
-  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="nl">NL</button></div>
+  <a class="brand" href="{LP}"><img src="/img/logo.svg" alt="" width="30" height="30">DuoPlay</a>
+  <nav class="nav" aria-label="Main">{nav}<a href="{LP}support/">{both("Support","Support")}</a></nav>
+  <div class="lang" role="group" aria-label="Language"><a href="/{CUR_PATH}" data-lang="en"{' aria-current="true"' if LANG == 'en' else ''}>EN</a><a href="/nl/{CUR_PATH}" data-lang="nl"{' aria-current="true"' if LANG == 'nl' else ''}>NL</a></div>
   <a class="btn primary small" href="{STORE}" rel="noopener">{CHROME}{both("Add to Chrome","Toevoegen")}</a>
 </div></header>'''
 
 def footer(prefix):
     return f'''<footer><div class="wrap">
-  <a href="{prefix}support/">{both("Support","Support")}</a>
-  <a href="{prefix}privacy/">{both("Privacy","Privacy")}</a>
-  <a href="{prefix}guides/watch-netflix-together-long-distance/">{both("Guides","Uitleg")}</a>
+  <a href="{LP}support/">{both("Support","Support")}</a>
+  <a href="{LP}privacy/">{both("Privacy","Privacy")}</a>
+  <a href="{LP}guides/watch-netflix-together-long-distance/">{both("Guides","Uitleg")}</a>
   <a href="{STORE}" rel="noopener">Chrome Web Store</a>
   <span>{MAIL}</span>
   <span class="copy">© 2026 DuoPlay</span>
 </div></footer>
-<script src="{prefix}assets/site.js?v={VJS}" defer></script>
+<script src="/assets/site.js?v={VJS}" defer></script>
 </body>
 </html>
 '''
@@ -76,7 +99,7 @@ ICON = {
   'user': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
 }
 
-home = head('DuoPlay', 'Watch Netflix, YouTube, Videoland and more together, perfectly in sync, with video chat. Free Chrome extension.', '') + header('', home=True) + f'''
+home = head(('DuoPlay: Watch Party with Video Chat', 'DuoPlay: samen kijken met videobellen'), ('Watch Netflix, Disney+, YouTube, Videoland and more together, perfectly in sync, with video chat. Free Chrome extension, no account.', 'Kijk samen Netflix, Videoland, NPO Start, Disney+ en meer, precies gelijk en met videobellen. Gratis Chrome-extensie, geen account.'), '') + header('', home=True) + f'''
 <main>
 <section class="hero"><div class="wrap">
   <span class="pill"><i></i>{both("Free Chrome extension","Gratis Chrome-extensie")}</span>
@@ -116,7 +139,7 @@ home = head('DuoPlay', 'Watch Netflix, YouTube, Videoland and more together, per
   <h2>{both("Simple, private and free","Simpel, privé en gratis")}</h2>
   <ul class="points">
     <li>{ICON['user']}<b>{both("No account needed","Geen account nodig")}</b><span>{both("Install, share a code and start watching.","Installeren, code delen en kijken.")}</span></li>
-    <li>{ICON['lock']}<b>{both("Private by design","Privé vanaf de basis")}</b><span>{both("Video and chat go straight between you two. The extension has no tracking and no ads.","Beeld en chat gaan rechtstreeks tussen jullie twee. De extensie volgt je niet en heeft geen advertenties.")} <a href="privacy/">{both("Privacy","Privacy")}</a></span></li>
+    <li>{ICON['lock']}<b>{both("Private by design","Privé vanaf de basis")}</b><span>{both("Video and chat go straight between you two. The extension has no tracking and no ads.","Beeld en chat gaan rechtstreeks tussen jullie twee. De extensie volgt je niet en heeft geen advertenties.")} <a href="{LP}privacy/">{both("Privacy","Privacy")}</a></span></li>
     <li>{ICON['free']}<b>{both("Free","Gratis")}</b><span>{both("DuoPlay itself costs nothing. You only need your own streaming subscription.","DuoPlay zelf kost niets. Je hebt alleen je eigen streamingabonnement nodig.")}</span></li>
   </ul>
 </div></section>
@@ -128,7 +151,7 @@ home = head('DuoPlay', 'Watch Netflix, YouTube, Videoland and more together, per
 </div></div></section>
 </main>
 ''' + footer('')
-(SITE / 'index.html').write_text(home)
+(OUT / 'index.html').write_text(home)
 
 # ------------------------------------------------------------------ support + privacy (texts from the existing pages)
 def articles(path):
@@ -143,8 +166,8 @@ def restyle(html):
     html = re.sub(r'<div style="display:grid;gap:6px">\s*<h1>(.*?)</h1>\s*<p class="meta">(.*?)</p>\s*</div>', r'<h1>\1</h1><p class="meta">\2</p>', html, flags=re.S)
     html = html.replace('<section>', '').replace('</section>', '')
     html = re.sub(r'<p class="foot">.*?</p>', '', html, flags=re.S)
-    html = html.replace('https://claude.ai/artifact/JxMTEnicp8D8keRpMhPpGu', '/support/').replace('https://claude.ai/artifact/PV2ndcxfQdWend8GkmZHWQ', '/privacy/')
-    html = re.sub(r'(/support/|/privacy/)#(en|nl)', r'\1', html)
+    html = html.replace('https://claude.ai/artifact/JxMTEnicp8D8keRpMhPpGu', LP + 'support/').replace('https://claude.ai/artifact/PV2ndcxfQdWend8GkmZHWQ', LP + 'privacy/')
+    html = re.sub(r'(support/|privacy/)#(en|nl)', r'\1', html)
     html = html.replace(' target="_blank" rel="noopener"', '')
     # copy button from site.js
     html = re.sub(r'<button class="copy" type="button" id="copy-(en|nl)" data-done="[^"]*">([^<]*)</button>',
@@ -154,12 +177,12 @@ def restyle(html):
     html = html.replace('about 70 more', 'about 60 more').replace('zo’n 70 andere', 'zo’n 60 andere')
     return html
 
-for name, title, desc in (('support', 'DuoPlay Support', 'Help with DuoPlay: answers to common questions and how to contact us.'),
-                          ('privacy', 'DuoPlay Privacy', 'How DuoPlay handles your data: no accounts, no tracking, peer-to-peer.')):
+for name, title, desc in (('support', ('DuoPlay Support', 'DuoPlay hulp en support'), ('Help with DuoPlay: answers to common questions and how to contact us.', 'Hulp bij DuoPlay: antwoorden op veelgestelde vragen en contact.')),
+                          ('privacy', ('DuoPlay Privacy', 'DuoPlay privacy'), ('How DuoPlay handles your data: no accounts, no tracking, peer-to-peer.', 'Hoe DuoPlay met je gegevens omgaat: geen accounts, geen tracking, peer-to-peer.'))):
     a = articles(f'{name}.html')
-    body = f'<main class="wrap"><div class="doc"><div class="l-en">{restyle(a["en"])}</div><div class="l-nl">{restyle(a["nl"])}</div></div></main>'
-    (SITE / name).mkdir(exist_ok=True)
-    (SITE / name / 'index.html').write_text(head(title, desc, '../', f'{name}/') + header('../') + body + footer('../'))
+    body = f'<main class="wrap"><div class="doc">{restyle(a[LANG])}</div></main>'
+    (OUT / name).mkdir(exist_ok=True)
+    (OUT / name / 'index.html').write_text(head(title, desc, '../', f'{name}/') + header('../') + body + footer('../'))
 
 # ------------------------------------------------------------------ how-to pages (search landing pages)
 GUIDES = [
@@ -196,7 +219,7 @@ STEPS = [(("Install DuoPlay","Installeer DuoPlay"),("Add the free extension to C
          (("Open the same title","Open dezelfde titel"),("Both open the film or episode you want to watch, each on your own account.","Open allebei de film of aflevering die je wilt kijken, ieder op een eigen account.")),
          (("Share the room code","Deel de kamercode"),("Click the DuoPlay icon, create a room and send the code. Your friend enters it.","Klik op het DuoPlay-icoon, maak een kamer en stuur de code. De ander vult hem in.")),
          (("Press play","Druk op afspelen"),("Play, pause and skip now happen on both screens, with video chat beside the picture.","Afspelen, pauzeren en doorspoelen gebeurt nu op beide schermen, met videobellen naast het beeld."))]
-(SITE / 'guides').mkdir(exist_ok=True)
+(OUT / 'guides').mkdir(exist_ok=True)
 for slug, h, desc, intro, note in GUIDES:
     steps = ''.join(f'<li><b>{both(*t)}</b> {both(*d)}</li>' for t, d in STEPS)
     others = ''.join(f'<li><a href="../{g[0]}/">{both(*g[1])}</a></li>' for g in GUIDES if g[0] != slug)
@@ -211,8 +234,8 @@ for slug, h, desc, intro, note in GUIDES:
 <h2>{both("More guides","Meer uitleg")}</h2>
 <ul>{others}</ul>
 </div></main>'''
-    (SITE / 'guides' / slug).mkdir(exist_ok=True)
-    (SITE / 'guides' / slug / 'index.html').write_text(head(f'{h[0]} | DuoPlay', desc[0], '../../', f'guides/{slug}/') + header('../../') + body + footer('../../'))
+    (OUT / 'guides' / slug).mkdir(exist_ok=True)
+    (OUT / 'guides' / slug / 'index.html').write_text(head((f'{h[0]} | DuoPlay', f'{h[1]} | DuoPlay'), desc, '../../', f'guides/{slug}/') + header('../../') + body + footer('../../'))
 
 # ------------------------------------------------------------------ invite link: getduoplay.com/j/#k7mpq3
 EXT_ID = 'dcbmbckjdffkmjcbmlkfncogaeiaokho'
@@ -250,8 +273,19 @@ join_body = f"""<main class="wrap"><div class="doc" style="text-align:center">
   document.addEventListener('visibilitychange',tryJoin);
 }})();
 </script>"""
-(SITE / 'j').mkdir(exist_ok=True)
-(SITE / 'j' / 'index.html').write_text(head('Join on DuoPlay', 'You are invited to watch together on DuoPlay.', '../', 'j/').replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"') + header('../') + join_body + footer('../'))
+(OUT / 'j').mkdir(exist_ok=True)
+(OUT / 'j' / 'index.html').write_text(head(('Join on DuoPlay', 'Doe mee met DuoPlay'), ('You are invited to watch together on DuoPlay.', 'Je bent uitgenodigd om samen te kijken met DuoPlay.'), '../', 'j/').replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"') + header('../') + join_body + footer('../'))
+
+# guides on the homepage (internal links help search engines find and rank them)
+teaser = ''.join(f'<li><a href="{LP}guides/{g[0]}/"><b>{pick(g[1])}</b><span>{pick(g[2])}</span></a></li>' for g in GUIDES)
+_home = (OUT / 'index.html').read_text()
+_home = _home.replace('<section class="closing">', f'''<section class="guides"><div class="wrap">
+  <h2>{both("Guides","Uitleg")}</h2>
+  <ul class="guide-list">{teaser}</ul>
+</div></section>
+
+<section class="closing">''', 1)
+(OUT / 'index.html').write_text(_home)
 
 # goodbye page, opened by the extension after uninstalling
 bye = f'''<main class="wrap"><div class="doc">
@@ -261,13 +295,13 @@ bye = f'''<main class="wrap"><div class="doc">
 <div class="mailrow"><a class="btn primary small" href="mailto:{MAIL}?subject=DuoPlay%20feedback">{MAIL}</a><button class="copybtn" type="button" data-copy="{MAIL}">{both("Copy","Kopiëren")}</button></div>
 <p style="margin-top:28px"><a href="{STORE}" rel="noopener">{both("Changed your mind? Add DuoPlay again","Toch weer proberen? Voeg DuoPlay opnieuw toe")}</a></p>
 </div></main>'''
-(SITE / 'bye').mkdir(exist_ok=True)
-(SITE / 'bye' / 'index.html').write_text(head('DuoPlay', 'DuoPlay was removed.', '../', 'bye/').replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"') + header('../') + bye + footer('../'))
+(OUT / 'bye').mkdir(exist_ok=True)
+(OUT / 'bye' / 'index.html').write_text(head(('DuoPlay', 'DuoPlay'), ('DuoPlay was removed.', 'DuoPlay is verwijderd.'), '../', 'bye/').replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"') + header('../') + bye + footer('../'))
 
-(SITE / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /bye/\nDisallow: /j/\nSitemap: https://getduoplay.com/sitemap.xml\n')
-(SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-  + ''.join(f'  <url><loc>https://getduoplay.com/{p}</loc></url>\n' for p in ['', 'support/', 'privacy/'] + [f'guides/{g[0]}/' for g in GUIDES]) + '</urlset>\n')
+if LANG == 'en': (SITE / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /bye/\nDisallow: /j/\nSitemap: https://getduoplay.com/sitemap.xml\n')
+if LANG == 'en': (SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+  + ''.join(f'  <url><loc>https://getduoplay.com/{l}{p}</loc></url>\n' for l in ('', 'nl/') for p in ['', 'support/', 'privacy/'] + [f'guides/{g[0]}/' for g in GUIDES]) + '</urlset>\n')
 
-(SITE / '404.html').write_text(head('DuoPlay', 'Page not found', '/') + header('/') +
+if LANG == 'en': (SITE / '404.html').write_text(head('DuoPlay', 'Page not found', '/') + header('/') +
     f'<main class="wrap"><div class="doc"><h1>{both("Page not found","Pagina niet gevonden")}</h1><p class="meta"><a href="/">{both("Back to DuoPlay","Terug naar DuoPlay")}</a></p></div></main>' + footer('/'))
 print('built', [p.relative_to(SITE).as_posix() for p in SITE.rglob('*.html')])

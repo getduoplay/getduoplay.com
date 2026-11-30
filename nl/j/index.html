@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doe mee met DuoPlay</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Je bent uitgenodigd om samen te kijken met DuoPlay.">
+<meta name="theme-color" content="#0f0e17">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Doe mee met DuoPlay">
+<meta property="og:description" content="Je bent uitgenodigd om samen te kijken met DuoPlay.">
+<meta property="og:image" content="https://getduoplay.com/img/og.jpg">
+<meta property="og:url" content="https://getduoplay.com/nl/j/">
+<link rel="canonical" href="https://getduoplay.com/nl/j/">
+<link rel="alternate" hreflang="en" href="https://getduoplay.com/j/">
+<link rel="alternate" hreflang="nl" href="https://getduoplay.com/nl/j/">
+<link rel="alternate" hreflang="x-default" href="https://getduoplay.com/j/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=0e01a8a4">
+
+</head>
+<body><header class="top"><div class="wrap">
+  <a class="brand" href="/nl/"><img src="/img/logo.svg" alt="" width="30" height="30">DuoPlay</a>
+  <nav class="nav" aria-label="Main"><a href="/nl/">Home</a><a href="/nl/support/">Support</a></nav>
+  <div class="lang" role="group" aria-label="Language"><a href="/j/" data-lang="en">EN</a><a href="/nl/j/" data-lang="nl" aria-current="true">NL</a></div>
+  <a class="btn primary small" href="https://chromewebstore.google.com/detail/dcbmbckjdffkmjcbmlkfncogaeiaokho" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.5M8.97 13.75 4.7 6.35M15.03 13.75l-4.26 7.38"/></svg>Toevoegen</a>
+</div></header><main class="wrap"><div class="doc" style="text-align:center">
+<span class="pill"><i></i>Je bent uitgenodigd</span>
+<h1 style="text-align:center;margin-top:18px">Samen kijken met DuoPlay</h1>
+<p class="meta" id="j-code-line">Kamercode <b id="j-code" style="font:700 22px ui-monospace,Menlo,monospace;letter-spacing:.15em;color:var(--text)">······</b></p>
+<div id="j-joining" hidden><p>Je doet mee… DuoPlay opent en brengt je naar dezelfde film.</p></div>
+<div id="j-install">
+  <p>Voeg DuoPlay toe aan Chrome (gratis) en kom daarna terug naar dit tabblad: je doet dan vanzelf mee.</p>
+  <div class="cta"><a class="btn primary" href="https://chromewebstore.google.com/detail/dcbmbckjdffkmjcbmlkfncogaeiaokho" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.5M8.97 13.75 4.7 6.35M15.03 13.75l-4.26 7.38"/></svg>Toevoegen aan Chrome, gratis</a>
+  <small>Heb je DuoPlay al? Open het bij de video en vul de code in.</small></div>
+</div>
+<p id="j-bad" hidden>Deze uitnodigingslink is niet compleet. Vraag de ander om de kamercode.</p>
+</div></main>
+<script>
+(function(){
+  var code=(location.hash||'').slice(1).toLowerCase(), q=new URLSearchParams(location.search);
+  var ids=[q.get('ext')||'dcbmbckjdffkmjcbmlkfncogaeiaokho'];
+  var $=function(i){return document.getElementById(i)};
+  if(!/^[a-z0-9]{6}$/.test(code)){$('j-code-line').hidden=true;$('j-install').hidden=true;$('j-bad').hidden=false;return;}
+  $('j-code').textContent=code;
+  var done=false;
+  function tryJoin(){
+    if(done||!window.chrome||!chrome.runtime||!chrome.runtime.sendMessage)return;
+    ids.forEach(function(id){
+      try{chrome.runtime.sendMessage(id,{type:'ping'},function(r){
+        if(chrome.runtime.lastError||!r||!r.ok||done)return;
+        done=true;$('j-install').hidden=true;$('j-joining').hidden=false;
+        chrome.runtime.sendMessage(id,{type:'join',code:code},function(){void chrome.runtime.lastError});
+      });}catch(e){}
+    });
+  }
+  tryJoin();setInterval(tryJoin,2000);
+  document.addEventListener('visibilitychange',tryJoin);
+})();
+</script><footer><div class="wrap">
+  <a href="/nl/support/">Support</a>
+  <a href="/nl/privacy/">Privacy</a>
+  <a href="/nl/guides/watch-netflix-together-long-distance/">Uitleg</a>
+  <a href="https://chromewebstore.google.com/detail/dcbmbckjdffkmjcbmlkfncogaeiaokho" rel="noopener">Chrome Web Store</a>
+  <span>help@getduoplay.com</span>
+  <span class="copy">© 2026 DuoPlay</span>
+</div></footer>
+<script src="/assets/site.js?v=fa8a11a0" defer></script>
+</body>
+</html>

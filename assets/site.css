@@ -55,8 +55,8 @@ html[lang="nl"] .l-en, html[lang="en"] .l-nl { display: none !important; }
 .nav a { color: var(--secondary); text-decoration: none; font-size: 15px; font-weight: 500; }
 .nav a:hover { color: var(--text); }
 .lang { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); }
-.lang button { font: 600 13px/1 var(--font); color: var(--muted); background: none; border: 0; padding: 7px 9px; border-radius: 7px; cursor: pointer; }
-.lang button[aria-pressed="true"] { background: var(--bg); color: var(--text); }
+.lang a { font: 600 13px/1 var(--font); color: var(--muted); text-decoration: none; padding: 7px 9px; border-radius: 7px; }
+.lang a[aria-current="true"] { background: var(--bg); color: var(--text); }
 
 /* buttons */
 .btn {
@@ -175,3 +175,11 @@ details > :not(summary) { margin: 10px 0 0; }
 }
 @media (max-width: 420px) { .top .btn.small span.l-en, .top .btn.small span.l-nl { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+/* guides on the homepage */
+.guides { padding-block: 24px 72px; }
+.guide-list { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.guide-list a { display: grid; gap: 6px; height: 100%; padding: 20px 22px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); text-decoration: none; transition: border-color .15s; }
+.guide-list a:hover { border-color: var(--accent); }
+.guide-list b { color: var(--text); font-size: 17px; }
+.guide-list span { color: var(--secondary); font-size: 15px; }
+@media (max-width: 760px) { .guide-list { grid-template-columns: 1fr; } }

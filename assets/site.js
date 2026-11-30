@@ -8,9 +8,9 @@
       if (!im.dataset.altEn) im.dataset.altEn = im.alt;
       im.alt = lang === 'nl' ? im.dataset.altNl : im.dataset.altEn;
     });
-    try { localStorage.setItem('lang', lang); } catch {}
   };
-  document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => set(b.dataset.lang)));
+  // remember an explicit language choice (the English pages send Dutch browsers to /nl/ otherwise)
+  document.querySelectorAll('.lang a').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.lang); } catch {} }));
   set(root.lang === 'nl' ? 'nl' : 'en');
 
   const top = document.querySelector('.top');
