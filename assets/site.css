@@ -184,3 +184,4 @@ details > :not(summary) { margin: 10px 0 0; }
 .consent-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--secondary); cursor: pointer; }
 .linkbtn:hover { color: var(--text); }
+.consent[hidden] { display: none; }
