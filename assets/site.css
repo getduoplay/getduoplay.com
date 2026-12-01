@@ -74,8 +74,23 @@ html[lang="nl"] .l-en, html[lang="en"] .l-nl { display: none !important; }
 .hero { padding-block: 72px 28px; text-align: center; position: relative; }
 .hero::before {
   content: ""; position: absolute; inset: -64px 0 auto; height: 620px; z-index: -1; pointer-events: none;
-  background: radial-gradient(640px 360px at 50% 30%, rgba(101, 85, 237, .30), transparent 70%);
+  background: radial-gradient(640px 360px at 50% 30%, color-mix(in srgb, var(--b1) 30%, transparent), transparent 70%);
 }
+/* drifting glow behind the hero: two soft blobs that move slowly (transform only, so it stays cheap) */
+.hero::after {
+  content: ""; position: absolute; inset: -64px 0 auto; height: 620px; z-index: -1; pointer-events: none;
+  background: radial-gradient(380px 260px at 22% 38%, color-mix(in srgb, var(--b2) 26%, transparent), transparent 70%),
+              radial-gradient(420px 280px at 80% 56%, color-mix(in srgb, var(--b1) 24%, transparent), transparent 70%);
+}
+@media (prefers-reduced-motion: no-preference) { .hero::after { animation: drift 16s ease-in-out infinite alternate; } }
+@keyframes drift { from { transform: translate(-5%, -3%) scale(1); } to { transform: translate(5%, 5%) scale(1.18); } }
+@property --b1 { syntax: '<color>'; inherits: true; initial-value: #6555ed; }
+@property --b2 { syntax: '<color>'; inherits: true; initial-value: #7466f2; }
+.hero, .closing, .top { --b1: #6555ed; --b2: #a99fff; transition: --b1 .5s, --b2 .5s; }
+[data-b="chrome"] { --b1: #f4b400; --b2: #4285f4; }
+[data-b="edge"] { --b1: #1273c9; --b2: #2fd0a8; }
+[data-b="firefox"] { --b1: #f0561c; --b2: #b8268f; }
+[data-b="opera"] { --b1: #ff2d44; --b2: #b3122a; }
 .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(101, 85, 237, .14); border: 1px solid rgba(169, 159, 255, .3); color: var(--accent); font-size: 14px; font-weight: 600; }
 .pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
 h1 { margin: 22px auto 0; max-width: 14ch; font-size: clamp(42px, 7vw, 78px); line-height: 1; letter-spacing: -.04em; font-weight: 800; text-wrap: balance; }
@@ -192,3 +207,119 @@ details > :not(summary) { margin: 10px 0 0; }
 .consent-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--secondary); cursor: pointer; }
 .linkbtn:hover { color: var(--text); }
+
+/* homepage: feature cards and FAQ */
+.feats, .faq { padding-block: 72px; }
+.feats h2, .faq h2 { text-align: center; }
+.feats .fine { text-align: center; margin-top: 18px; }
+.features { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.features li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.features svg { width: 52px; height: 52px; padding: 11px; border-radius: 12px; background: color-mix(in srgb, var(--brand) 18%, transparent);
+  fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.features b { display: block; margin-bottom: 4px; }
+.features span { color: var(--muted); font-size: .95em; }
+@media (max-width: 860px) { .features { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) {
+  .features { grid-template-columns: 1fr; gap: 10px; }
+  .features li { flex-direction: row; align-items: flex-start; padding: 14px 16px; gap: 14px; }
+  .features svg { flex: none; }
+  .feats, .faq { padding-block: 52px; }
+}
+.faq .wrap { max-width: 760px; }
+.faq .sub { margin-top: 18px; }
+
+/* small motion: icons and reveal on scroll (off for reduced motion) */
+.features .trk { stroke: var(--border); }
+.features .a-fill { stroke-dasharray: 18; stroke-dashoffset: 18; }
+.features .a-rec { fill: #ff5c7a; stroke: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .a-rec { animation: rec 2.4s ease-in-out infinite; }
+  .a-one { animation: one 4s ease-in-out infinite; }
+  .a-two { animation: two 4s ease-in-out infinite; }
+  .a-send { animation: send 3.6s ease-in-out infinite; }
+  .a-w1 { animation: wave 3s ease-in-out infinite; }
+  .a-w2 { animation: wave 3s ease-in-out .25s infinite; }
+  .a-shackle { animation: shackle 4s ease-in-out infinite; }
+  .a-gift { animation: gift 4s ease-in-out infinite; transform-origin: 12px 14px; }
+  .rv { opacity: 0; transform: translateY(16px); }
+  .rv.in { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s ease; }
+}
+@keyframes rec { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+@keyframes one { 0% { stroke-dashoffset: 18; } 30%, 60% { stroke-dashoffset: 9; } 90%, 100% { stroke-dashoffset: 0; } }
+@keyframes two { 0% { stroke-dashoffset: 18; } 30% { stroke-dashoffset: 14; } 60% { stroke-dashoffset: 9; } 90%, 100% { stroke-dashoffset: 0; } }
+@keyframes send { 0%, 40%, 100% { transform: none; opacity: 1; } 60% { transform: translate(9px, -9px); opacity: 0; } 61% { transform: translate(-8px, 8px); opacity: 0; } 80% { transform: none; opacity: 1; } }
+@keyframes wave { 0%, 100% { opacity: 1; } 40%, 60% { opacity: .15; } }
+@keyframes shackle { 0%, 55%, 100% { transform: none; } 70%, 80% { transform: translateY(-3.5px); } }
+@keyframes gift { 0%, 60%, 100% { transform: none; } 66% { transform: rotate(-14deg) scale(1.08); } 72% { transform: rotate(12deg) scale(1.08); } 78% { transform: rotate(-6deg); } 84% { transform: none; } }
+
+/* sync demo under "how it works": two progress bars that move together, pause for each other, and carry on */
+.syncdemo { max-width: 560px; margin: 36px auto 0; padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); display: grid; gap: 12px; }
+.sd-row { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 12px; font-size: .9em; color: var(--muted); }
+.sd-bar { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; }
+.sd-bar i { display: block; height: 100%; width: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--brand), var(--accent)); transform-origin: left; transform: scaleX(.35); }
+.sd-badge { justify-self: center; font-size: .85em; position: relative; height: 1.4em; min-width: 16em; text-align: center; }
+.sd-badge b { position: absolute; inset: 0; font-weight: 600; }
+.sd-ok { color: #4ade80; }
+.sd-wait { color: var(--accent); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .sd-bar i { animation: sdplay 9s linear infinite; }
+  .sd-row:nth-child(2) .sd-bar i { animation-name: sdplay2; }
+  .sd-ok { animation: sdok 9s linear infinite; }
+  .sd-wait { animation: sdwait 9s linear infinite; }
+  .rv { transform: translateY(28px) scale(.98); }
+}
+/* both bars move as one; at ~40% your friend's video stalls, yours waits, then both continue */
+@keyframes sdplay  { 0% { transform: scaleX(.05); } 40% { transform: scaleX(.45); } 55% { transform: scaleX(.45); } 100% { transform: scaleX(.95); } }
+@keyframes sdplay2 { 0% { transform: scaleX(.05); } 40% { transform: scaleX(.45); } 55% { transform: scaleX(.45); } 100% { transform: scaleX(.95); } }
+@keyframes sdok   { 0%, 39% { opacity: 1; } 41%, 54% { opacity: 0; } 56%, 100% { opacity: 1; } }
+@keyframes sdwait { 0%, 39% { opacity: 0; } 41%, 54% { opacity: 1; } 56%, 100% { opacity: 0; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* hero: animation layer on top of the illustration */
+.stage { position: relative; line-height: 0; }
+.stage img { display: block; width: 100%; height: auto; }
+.stage .live { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.h-star { opacity: .9; } .h-bar { transform-box: fill-box; transform-origin: center bottom; transform: scaleY(.3); }
+.h-streak, .h-cloud { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .h-star { animation: twinkle 3.2s ease-in-out infinite; }
+  .h-moon { transform-box: fill-box; transform-origin: center; animation: moon 6s ease-in-out infinite; }
+  .h-cloud { opacity: 1; animation: cloud 40s linear infinite; }
+  .h-cloud2 { animation-duration: 58s; animation-delay: -24s; }
+  .h-streak { animation: streak 9s ease-in infinite; }
+  .h-spin { transform-box: fill-box; transform-origin: center; animation: spin 3s linear infinite; }
+  .h-bar { animation: talk .7s ease-in-out infinite alternate; }
+  .h-talk { animation: turn 10s steps(1) infinite; }
+  .h-talk1 { animation-delay: -5s; }
+}
+.h-talk { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .h-talk { opacity: 0; } }
+@keyframes twinkle { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+@keyframes moon { 0%, 100% { opacity: .6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.18); } }
+@keyframes cloud { from { transform: translateX(-70px); } to { transform: translateX(350px); } }
+@keyframes streak { 0%, 78% { opacity: 0; transform: translate(0, 0); } 80% { opacity: 1; } 90% { opacity: 0; transform: translate(70px, 33px); } 100% { opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes talk { to { transform: scaleY(1); } }
+@keyframes turn { 0% { opacity: 1; } 50% { opacity: 0; } }
+
+/* browser chooser in the hero */
+.browsers { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
+.chip { font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); background: none; border: 0; padding: 7px 16px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
+.chip:hover { color: #fff; }
+.chip.on { background: var(--brand); color: #fff; }
+.btn.soon { background: var(--surface); color: var(--muted); border: 1px solid var(--border); box-shadow: none; pointer-events: none; }
+.btn.noicon svg { display: none; }
+@media (max-width: 420px) { .chip { padding: 7px 11px; font-size: 13px; } }
+
+/* the hero buttons take on the colours of the chosen browser: translucent, tinted, with a glow, so the purple theme stays */
+.chip.on { background: linear-gradient(135deg, var(--b1), color-mix(in srgb, var(--b1) 70%, #000)); }
+.chooser .btn.primary, .hdr-cta.btn.primary { background: color-mix(in srgb, var(--b1) 16%, var(--surface)); border: 1px solid color-mix(in srgb, var(--b1) 55%, transparent);
+  color: color-mix(in srgb, var(--b1) 40%, #fff); text-shadow: none;
+  box-shadow: 0 0 26px -6px color-mix(in srgb, var(--b1) 55%, transparent), 0 0 56px -22px color-mix(in srgb, var(--b2) 50%, transparent); }
+.chooser .btn.primary:hover, .hdr-cta.btn.primary:hover { background: color-mix(in srgb, var(--b1) 26%, var(--surface)); }
+.chooser .btn.soon, .hdr-cta.btn.soon { box-shadow: none; }
+
+.hdr-cta.btn.primary { box-shadow: 0 0 18px -6px color-mix(in srgb, var(--b1) 55%, transparent); }
+.hdr-cta.btn.soon { box-shadow: none; }
+
+#get { scroll-margin-top: 90px; }

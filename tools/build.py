@@ -24,6 +24,15 @@ OUT = SITE if LANG == 'en' else SITE / 'nl'
 OUT.mkdir(exist_ok=True)
 STORE = 'https://chromewebstore.google.com/detail/dcbmbckjdffkmjcbmlkfncogaeiaokho'
 MAIL = 'help@getduoplay.com'
+# Other stores: fill in the listing URL once it is live; None = no link shown.
+FIREFOX = None   # e.g. 'https://addons.mozilla.org/firefox/addon/duoplay/'
+EDGE = None
+# Feature section (1.5 features): build with DP_FEATURES=1 to preview; switch on once 1.5.0 is live.
+FEATURES = os.environ.get('DP_FEATURES', '1') == '1'   # DP_FEATURES=0 to hide
+
+def store_links(sep=' · '):
+    out = [f'<a href="{u}" rel="noopener">{n}</a>' for n, u in (('Firefox', FIREFOX), ('Edge', EDGE)) if u]
+    return sep.join(out)
 # Google Analytics 4 for the website (measurement ID of the getduoplay.com web stream). None = no tracking, no cookie bar.
 GA_ID = 'GTM-MPTQX4SJ'   # Google tag of the getduoplay.com property (own account)
 
@@ -90,6 +99,11 @@ def head(title, desc, prefix, path=''):
 </head>
 <body>'''
 
+def hdr_btn(home):
+    # On the homepage this button follows the browser chosen in the hero (Chrome by default); elsewhere it is the plain Chrome button.
+    attrs = f' data-add="{both("Add to {b}","Toevoegen")}" data-soon="{both("Soon","Binnenkort")}"' if home else ''
+    return f'<a class="btn primary small{" hdr-cta" if home else ""}" href="{STORE}" rel="noopener"{attrs}>{CHROME}<span>{both("Add to Chrome","Toevoegen")}</span></a>'
+
 def header(prefix, home=False):
     nav = (f'<a href="#how">{both("How it works","Hoe het werkt")}</a><a href="#services">{both("Services","Diensten")}</a>' if home
            else f'<a href="{LP}">{both("Home","Home")}</a>')
@@ -97,7 +111,7 @@ def header(prefix, home=False):
   <a class="brand" href="{LP}"><img src="/img/logo.svg" alt="" width="30" height="30">DuoPlay</a>
   <nav class="nav" aria-label="Main">{nav}<a href="{LP}support/">{both("Support","Support")}</a></nav>
   <div class="lang" role="group" aria-label="Language"><a href="/{CUR_PATH}" data-lang="en"{' aria-current="true"' if LANG == 'en' else ''}>EN</a><a href="/nl/{CUR_PATH}" data-lang="nl"{' aria-current="true"' if LANG == 'nl' else ''}>NL</a></div>
-  <a class="btn primary small" href="{STORE}" rel="noopener">{CHROME}{both("Add to Chrome","Toevoegen")}</a>
+  {hdr_btn(home)}
 </div></header>'''
 
 def footer(prefix):
@@ -106,6 +120,7 @@ def footer(prefix):
   <a href="{LP}privacy/">{both("Privacy","Privacy")}</a>
   <a href="{LP}guides/watch-netflix-together-long-distance/">{both("Guides","Uitleg")}</a>
   <a href="{STORE}" rel="noopener">Chrome Web Store</a>
+  {store_links(chr(10) + '  ')}
   <span>{MAIL}</span>
   {('<button type="button" class="linkbtn" data-consent-open>' + both("Cookie settings","Cookie-instellingen") + '</button>') if GA_ID else ''}
   <span class="copy">© 2026 DuoPlay</span>
@@ -125,6 +140,130 @@ ICON = {
   'user': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
 }
 
+
+# ---- hero: the illustration gets a light animation layer (SVG + CSS, no video): twinkling stars, drifting clouds, a clock
+# that ticks on both screens, and a sync badge. Coordinates are in the 800x305 space of img/hero.webp.
+import random as _rnd
+def hero_layer():
+    r = _rnd.Random(7)
+    defs = ('<defs><radialGradient id="hg-moon"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>'
+            '<radialGradient id="hg-cloud"><stop offset="0" stop-color="#b9a6ff" stop-opacity=".30"/><stop offset="1" stop-color="#b9a6ff" stop-opacity="0"/></radialGradient>'
+            '<linearGradient id="hg-star"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>')
+    out = [defs]
+    # (offset, tile box, streak start, who talks first)
+    for k, (ox, tile, streak, talk) in enumerate(((0, (280, 58, 364, 122), (104, 82), 0), (345, (435, 58, 520, 122), (566, 84), 0))):
+        x0, x1 = 86 + ox, 368 + ox
+        tx0, ty0, tx1, ty1 = tile
+        clip = f'hc{k}'
+        out.append(f'<clipPath id="{clip}"><path clip-rule="evenodd" d="M{x0} 77H{x1}V134H{x0}ZM{tx0} {ty0}H{tx1}V{ty1}H{tx0}Z"/></clipPath>')
+        g = [f'<g clip-path="url(#{clip})">']
+        g.append(f'<circle class="h-moon" cx="{181 + ox}" cy="108" r="30" fill="url(#hg-moon)"/>')
+        n = 0
+        while n < 16:
+            x, y = r.uniform(x0 + 4, x1 - 4), r.uniform(80, 126)
+            if tx0 - 4 < x < tx1 + 4 and ty0 - 4 < y < ty1 + 4: continue
+            g.append(f'<circle class="h-star" cx="{x:.1f}" cy="{y:.1f}" r="{r.uniform(.5, 1):.2f}" fill="#fff" style="animation-delay:-{r.uniform(0, 5):.1f}s"/>')
+            n += 1
+        g.append(f'<ellipse class="h-cloud" cx="{x0}" cy="96" rx="46" ry="7" fill="url(#hg-cloud)"/>')
+        g.append(f'<ellipse class="h-cloud h-cloud2" cx="{x0}" cy="114" rx="38" ry="6" fill="url(#hg-cloud)"/>')
+        g.append(f'<path class="h-streak" d="M{streak[0]} {streak[1]}l30 14" stroke="url(#hg-star)" stroke-width="1.2" stroke-linecap="round" fill="none"/>')
+        g.append('</g>')
+        out.append(''.join(g))
+        # progress bar + time (cover the still image with live versions)
+        bx = 92 + ox
+        out.append(f'<rect x="{90 + ox}" y="219" width="276" height="10" fill="#000"/>'
+                   f'<rect x="{bx}" y="223" width="270" height="2" rx="1" fill="#4e4e4e"/>'
+                   f'<rect class="live-fill" data-x="{bx}" x="{bx}" y="223" width="124" height="2" rx="1" fill="#fff"/>'
+                   f'<circle class="live-knob" cx="{bx + 124}" cy="224" r="3" fill="#fff"/>'
+                   f'<rect x="{101 + ox}" y="226.5" width="38" height="9" fill="#000"/>'
+                   f'<text class="live-time" data-fmt="full" x="{103 + ox}" y="232.6" font-size="6.3" fill="#e8e8f0" font-family="Inter,system-ui,sans-serif">24:13 / 52:40</text>')
+        # who is talking: small level bars on the video-chat tile, taking turns
+        bars = ''.join(f'<rect class="h-bar" x="{tx0 + 6 + i * 3.4:.1f}" y="{ty1 - 8}" width="2.2" height="6" rx="1" fill="#4ade80" style="animation-delay:{i * .18:.2f}s"/>' for i in range(3))
+        out.append(f'<g class="h-talk h-talk{k}"><rect x="{tx0 + 3}" y="{ty1 - 11}" width="16" height="11" rx="3" fill="#000" opacity=".5"/>{bars}</g>')
+    # sync badge in the middle (covers the still pill)
+    out.append('<rect x="358" y="13" width="85" height="20" rx="10" fill="#6b5be9"/>'
+               '<g class="h-spin"><path d="M366.4 21.4a4.2 4.2 0 0 1 7.2-1M373.6 24.6a4.2 4.2 0 0 1-7.2 1" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round"/></g>'
+               '<text class="live-time" data-fmt="badge" x="379" y="26" font-size="7.4" font-weight="700" fill="#fff" font-family="Inter,system-ui,sans-serif">In sync · 24:13</text>')
+    # data hopping between the two laptops
+    out.append('<g class="dots"><circle r="2.2" fill="#a99fff"><animateMotion dur="2.6s" repeatCount="indefinite" path="M245 54Q300 24 358 30"/></circle>'
+               '<circle r="2.2" fill="#a99fff"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M443 30Q500 24 553 54"/></circle></g>')
+    return '<svg class="live" viewBox="0 0 800 305" preserveAspectRatio="none" aria-hidden="true" focusable="false">' + ''.join(out) + '</svg>'
+HERO_LAYER = hero_layer()
+
+FICON = {
+  'cam': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/><circle class="a-rec" cx="6.5" cy="10.5" r="1.4"/></svg>',
+  'wait': '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="trk" d="M3 8h18M3 16h18"/><path class="a-fill a-one" pathLength="18" d="M3 8h18"/><path class="a-fill a-two" pathLength="18" d="M3 16h18"/></svg>',
+  'send': '<svg viewBox="0 0 24 24" aria-hidden="true"><g class="a-send"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></g></svg>',
+  'duck': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="a-w1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="a-w2" d="M19 5a10 10 0 0 1 0 14"/></svg>',
+  'lock': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path class="a-shackle" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  'free': '<svg viewBox="0 0 24 24" aria-hidden="true"><g class="a-gift"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></g></svg>',
+}
+FEATS = [
+  ('cam', ("Video chat beside the picture", "Videobellen naast het beeld"),
+   ("See and hear each other in a sidebar next to the film, not on top of it.", "Je ziet en hoort elkaar in een zijbalk naast de film, niet eroverheen.")),
+  ('wait', ("Waits for each other", "Wacht op elkaar"),
+   ("A stalling video, a dropped connection or an ad? DuoPlay waits, then you carry on together.", "Hapert de video, valt de verbinding weg of komt er reclame? DuoPlay wacht, en daarna kijken jullie samen verder.")),
+  ('send', ("Invite in one click", "Uitnodigen met één klik"),
+   ("Copy the invite link or send it straight to WhatsApp.", "Kopieer de uitnodigingslink of stuur hem meteen via WhatsApp.")),
+  ('duck', ("Film quieter while you talk", "Film zachter als je praat"),
+   ("Optional: the film dips while your friend talks, so you hear each other.", "Optioneel: de film gaat zachter terwijl je partner praat, zodat je elkaar verstaat.")),
+  ('lock', ("Private by design", "Privé vanaf de basis"),
+   ("Video and chat go straight between you two. No tracking, no ads.", "Beeld en chat gaan rechtstreeks tussen jullie twee. Geen tracking, geen advertenties.")),
+  ('free', ("Free, no account", "Gratis, geen account"),
+   ("Install, send a link and watch. You only need your own streaming subscription.", "Installeren, link sturen en kijken. Je hebt alleen je eigen streamingabonnement nodig.")),
+]
+features_html = '' if not FEATURES else f'''<section class="feats" id="features"><div class="wrap">
+  <h2>{both("Made for watching with two","Gemaakt om met z'n tweeën te kijken")}</h2>
+  <ul class="features">{''.join(f'<li>{FICON[i]}<div><b>{pick(t)}</b><span>{pick(d)}</span></div></li>' for i, t, d in FEATS)}</ul>
+  <p class="fine"><a href="{LP}privacy/">{both("How DuoPlay handles privacy","Zo gaat DuoPlay om met privacy")}</a></p>
+</div></section>
+'''
+
+FAQ = [
+  (("Is DuoPlay really free?", "Is DuoPlay echt gratis?"),
+   ("Yes. DuoPlay has no subscription, no ads and no account. You only need your own streaming subscription for paid services.",
+    "Ja. DuoPlay heeft geen abonnement, geen advertenties en geen account. Je hebt alleen je eigen streamingabonnement nodig voor betaalde diensten.")),
+  (("Does my friend need DuoPlay too?", "Moet mijn partner DuoPlay ook hebben?"),
+   ("Yes. You both install the free extension and each of you watches on your own account. Your friend joins by clicking your invite link.",
+    "Ja. Jullie installeren allebei de gratis extensie en ieder kijkt op een eigen account. Je partner doet mee door op jouw uitnodigingslink te klikken.")),
+  (("Does DuoPlay stream the film to my friend?", "Stuurt DuoPlay de film door naar mijn partner?"),
+   ("No. Each of you plays the film in your own browser. DuoPlay only keeps play, pause and skip in sync, so the picture stays sharp on both screens.",
+    "Nee. Ieder speelt de film af in de eigen browser. DuoPlay houdt alleen afspelen, pauzeren en doorspoelen gelijk, dus het beeld blijft op beide schermen scherp.")),
+  (("Which browsers does it work in?", "In welke browsers werkt het?"),
+   ("Chrome, Edge, Brave and Arc, on a computer. It does not work on phones or TVs.",
+    "Chrome, Edge, Brave en Arc, op een computer. Op telefoons en tv's werkt het niet.")),
+  (("How many people can watch together?", "Met hoeveel mensen kun je samen kijken?"),
+   ("Two. DuoPlay is made for watching with one other person: a partner, a friend or family far away.",
+    "Met z'n tweeën. DuoPlay is gemaakt om samen met één ander te kijken: je partner, een vriend of familie ver weg.")),
+  (("Is the video chat private?", "Is het videobellen privé?"),
+   ("Yes. Video, sound, chat and sync go directly between your two computers, encrypted. Our server only helps you find each other. The extension has no tracking.",
+    "Ja. Beeld, geluid, chat en sync gaan versleuteld rechtstreeks tussen jullie twee computers. Onze server helpt alleen om elkaar te vinden. De extensie volgt je niet.")),
+  (("Do we need to be on the same network?", "Moeten we op hetzelfde netwerk zitten?"),
+   ("No. DuoPlay works across cities and countries. If a direct connection isn't possible, an encrypted relay keeps you connected.",
+    "Nee. DuoPlay werkt tussen steden en landen. Lukt een directe verbinding niet, dan houdt een versleutelde tussenstap jullie verbonden.")),
+]
+faq_html = '\n  '.join(f'<details><summary>{pick(q)}</summary><p>{pick(a)}</p></details>' for q, a in FAQ)
+
+trust_html = f'''<section class="trust"><div class="wrap">
+  <h2>{both("Simple, private and free","Simpel, privé en gratis")}</h2>
+  <ul class="points">
+    <li>{ICON['user']}<b>{both("No account needed","Geen account nodig")}</b><span>{both("Install, send a link and start watching.","Installeren, link sturen en kijken.")}</span></li>
+    <li>{ICON['lock']}<b>{both("Private by design","Privé vanaf de basis")}</b><span>{both("Video and chat go straight between you two. The extension has no tracking and no ads.","Beeld en chat gaan rechtstreeks tussen jullie twee. De extensie volgt je niet en heeft geen advertenties.")} <a href="{LP}privacy/">{both("Privacy","Privacy")}</a></span></li>
+    <li>{ICON['free']}<b>{both("Free","Gratis")}</b><span>{both("DuoPlay itself costs nothing. You only need your own streaming subscription.","DuoPlay zelf kost niets. Je hebt alleen je eigen streamingabonnement nodig.")}</span></li>
+  </ul>
+</div></section>'''
+
+BROWSERS = [('chrome', 'Chrome', STORE), ('edge', 'Edge', EDGE), ('firefox', 'Firefox', FIREFOX), ('opera', 'Opera', None)]
+# Chips choose the browser; a browser without a listing URL yet shows "coming soon" instead of a link.
+browser_chips = ''.join(f'<button type="button" class="chip" data-b="{k}" data-name="{n}" data-url="{u or ""}" aria-pressed="false">{n}</button>' for k, n, u in BROWSERS)
+
+def chooser(anchor=''):
+    return f'''<div class="cta chooser"{(' id="' + anchor + '"') if anchor else ''} data-add="{both("Add to {b}, it's free","Toevoegen aan {b}, gratis")}" data-soon="{both("{b}: coming soon","{b}: binnenkort")}">
+    <div class="browsers" role="group" aria-label="{both("Choose your browser","Kies je browser")}">{browser_chips}</div>
+    <a class="btn primary cta-main" href="{STORE}" rel="noopener">{CHROME}<span>{both("Add to Chrome, it's free","Toevoegen aan Chrome, gratis")}</span></a>
+    <small>{both("Brave and Arc: install from the Chrome Web Store","Brave en Arc: installeer via de Chrome Web Store")}</small>
+  </div>'''
+
 home = head(('DuoPlay: Watch Party with Video Chat', 'DuoPlay – Samen kijken op afstand met videobellen'), ('Watch Netflix, Disney+, YouTube, Videoland and more together, perfectly in sync, with video chat. Free Chrome extension, no account.', 'Kijk samen Netflix, Videoland, NPO Start, Disney+ en meer, precies gelijk en met videobellen. Gratis Chrome-extensie, geen account.'), '') + header('', home=True) + f'''
 <main>
 <section class="hero"><div class="wrap">
@@ -132,16 +271,14 @@ home = head(('DuoPlay: Watch Party with Video Chat', 'DuoPlay – Samen kijken o
   <h1>{both("Two screens. <em>One experience.</em>","Twee schermen. <em>Eén beleving.</em>")}</h1>
   <p class="lead">{both("Watch films and series together, perfectly in sync, with video chat right beside the picture. Wherever you both are.",
                         "Kijk samen films en series, precies gelijk, met videobellen direct naast het beeld. Waar jullie ook zijn.")}</p>
-  <div class="cta">
-    <a class="btn primary" href="{STORE}" rel="noopener">{CHROME}{both("Add to Chrome, it's free","Toevoegen aan Chrome, gratis")}</a>
-    <small>{both("Also works in Edge, Brave and Arc","Werkt ook in Edge, Brave en Arc")}</small>
-  </div>
-  <div class="shot">
-    <img src="img/hero.webp" srcset="img/hero-800.webp 800w, img/hero.webp 1600w" sizes="(max-width: 1100px) 100vw, 1080px"
+  {chooser('get')}
+  <div class="shot"><div class="stage">
+    <img src="/img/hero.webp" srcset="/img/hero-800.webp 800w, /img/hero.webp 1600w" sizes="(max-width: 1100px) 100vw, 1080px"
       width="1600" height="610" fetchpriority="high"
       alt="Two laptops playing the same episode at the same moment, each with the other person on video"
       data-alt-nl="Twee laptops die dezelfde aflevering op hetzelfde moment afspelen, elk met de ander in beeld">
-  </div>
+    {HERO_LAYER}
+  </div></div>
 </div></section>
 
 <section class="services" id="services"><div class="wrap">
@@ -153,28 +290,34 @@ home = head(('DuoPlay: Watch Party with Video Chat', 'DuoPlay – Samen kijken o
 
 <section class="band" id="how"><div class="wrap">
   <h2>{both("Watching together takes a minute","Samen kijken regel je in een minuut")}</h2>
-  <p class="sub">{both("No accounts, nothing to set up. Just a short code.","Geen accounts, niets in te stellen. Alleen een korte code.")}</p>
+  <p class="sub">{both("No accounts, nothing to set up. Just one link.","Geen accounts, niets in te stellen. Alleen één link.")}</p>
   <ol class="steps">
     <li><h3>{both("Open DuoPlay","Open DuoPlay")}</h3><p>{both("Click the DuoPlay icon on the film or episode you want to watch.","Klik op het DuoPlay-icoon bij de film of aflevering die je wilt kijken.")}</p></li>
-    <li><h3>{both("Share your code","Deel je code")}</h3><p>{both("Send the room code to your friend. They enter it, and you see each other.","Stuur de kamercode naar de ander. Die vult hem in en jullie zien elkaar.")}</p></li>
+    <li><h3>{both("Send the invite link","Stuur de uitnodigingslink")}</h3><p>{both("Copy the link and send it to your friend. They click it, join your room, and you see each other.","Kopieer de link en stuur hem naar je partner. Die klikt erop, komt in jullie kamer en jullie zien elkaar.")}</p></li>
     <li><h3>{both("Watch in sync","Kijk tegelijk")}</h3><p>{both("Play, pause or skip and it happens on both screens. DuoPlay even brings your friend to the right episode.","Afspelen, pauzeren of doorspoelen gebeurt op beide schermen. DuoPlay brengt de ander zelfs naar de juiste aflevering.")}</p></li>
   </ol>
+  <div class="syncdemo" aria-hidden="true">
+    <div class="sd-row"><span class="sd-who">{both("You","Jij")}</span><span class="sd-bar"><i></i></span></div>
+    <div class="sd-row"><span class="sd-who">{both("Your friend","Je partner")}</span><span class="sd-bar"><i></i></span></div>
+    <span class="sd-badge"><b class="sd-ok">{both("In sync","Gelijk")}</b><b class="sd-wait">{both("Waiting for your friend…","Even wachten op je partner…")}</b></span>
+  </div>
 </div></section>
 
-<section class="trust"><div class="wrap">
-  <h2>{both("Simple, private and free","Simpel, privé en gratis")}</h2>
-  <ul class="points">
-    <li>{ICON['user']}<b>{both("No account needed","Geen account nodig")}</b><span>{both("Install, share a code and start watching.","Installeren, code delen en kijken.")}</span></li>
-    <li>{ICON['lock']}<b>{both("Private by design","Privé vanaf de basis")}</b><span>{both("Video and chat go straight between you two. The extension has no tracking and no ads.","Beeld en chat gaan rechtstreeks tussen jullie twee. De extensie volgt je niet en heeft geen advertenties.")} <a href="{LP}privacy/">{both("Privacy","Privacy")}</a></span></li>
-    <li>{ICON['free']}<b>{both("Free","Gratis")}</b><span>{both("DuoPlay itself costs nothing. You only need your own streaming subscription.","DuoPlay zelf kost niets. Je hebt alleen je eigen streamingabonnement nodig.")}</span></li>
-  </ul>
-</div></section>
+{features_html or trust_html}
 
 <section class="closing"><div class="wrap"><div class="card">
   <h2>{both("Ready for movie night?","Klaar voor filmavond?")}</h2>
-  <p class="sub">{both("Add DuoPlay to Chrome and send your first code in a minute.","Voeg DuoPlay toe aan Chrome en stuur binnen een minuut je eerste code.")}</p>
-  <div class="cta"><a class="btn primary" href="{STORE}" rel="noopener">{CHROME}{both("Add to Chrome, it's free","Toevoegen aan Chrome, gratis")}</a></div>
+  <p class="sub">{both("Add DuoPlay to Chrome and send your first invite in a minute.","Voeg DuoPlay toe aan Chrome en stuur binnen een minuut je eerste uitnodiging.")}</p>
+  {chooser()}
 </div></div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+  <h2>{both("Questions before you start","Vragen vooraf")}</h2>
+  {faq_html}
+  <p class="sub">{both("Something not working?","Werkt er iets niet?")} <a href="{LP}support/">{both("See Support","Kijk bij Support")}</a></p>
+</div></section>
+
+
 </main>
 ''' + footer('')
 import json as _json
@@ -185,7 +328,9 @@ _ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name":
        "url": "https://getduoplay.com" + LP, "downloadUrl": STORE, "inLanguage": LANG,
        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
        "publisher": {"@type": "Organization", "name": "DuoPlay", "email": MAIL, "url": "https://getduoplay.com/"}}
-home = home.replace('</head>', '<script type="application/ld+json">' + _json.dumps(_ld, ensure_ascii=False) + '</script>\n</head>', 1)
+_faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": LANG,
+           "mainEntity": [{"@type": "Question", "name": pick(q), "acceptedAnswer": {"@type": "Answer", "text": pick(a)}} for q, a in FAQ]}
+home = home.replace('</head>', ''.join('<script type="application/ld+json">' + _json.dumps(x, ensure_ascii=False) + '</script>\n' for x in (_ld, _faq_ld)) + '</head>', 1)
 (OUT / 'index.html').write_text(home)
 
 # ------------------------------------------------------------------ support + privacy (texts from the existing pages)
@@ -365,12 +510,11 @@ join_body = f"""<main class="wrap"><div class="doc" style="text-align:center">
 # guides on the homepage (internal links help search engines find and rank them)
 teaser = ''.join(f'<li><a href="{LP}guides/{g[0]}/"><b>{pick(g[1])}</b><span>{pick(g[2])}</span></a></li>' for g in GUIDES)
 _home = (OUT / 'index.html').read_text()
-_home = _home.replace('<section class="closing">', f'''<section class="guides"><div class="wrap">
+_home = _home.replace('</main>', f'''<section class="guides"><div class="wrap">
   <h2>{both("Guides","Uitleg")}</h2>
   <ul class="guide-list">{teaser}</ul>
 </div></section>
-
-<section class="closing">''', 1)
+</main>''', 1)
 (OUT / 'index.html').write_text(_home)
 
 # goodbye page, opened by the extension after uninstalling

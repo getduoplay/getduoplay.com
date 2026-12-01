@@ -47,3 +47,60 @@
     try { navigator.clipboard.writeText(b.dataset.copy).then(done, () => {}); } catch {}
   }));
 })();
+
+// Cards slide in when they scroll into view (only those still below the fold; no effect without JS)
+(() => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const els = [...document.querySelectorAll('.steps li, .features li, .faq details')].filter(e => e.getBoundingClientRect().top > innerHeight);
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const i = [...e.target.parentNode.children].indexOf(e.target);
+    e.target.style.transitionDelay = Math.min(i, 5) * 70 + 'ms';
+    e.target.classList.add('in');
+    io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(e => { e.classList.add('rv'); io.observe(e); });
+})();
+
+// Hero: the clock runs on both screens at the same moment (that is the point); stops when the tab is hidden
+(() => {
+  const st = document.querySelector('.stage');
+  if (!st) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { st.querySelectorAll('.dots').forEach(e => e.remove()); return; }
+  const T = 3160, f = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  let t = 1453;
+  setInterval(() => {
+    if (document.hidden) return;
+    t = t >= T - 1 ? 60 : t + 1;
+    st.querySelectorAll('.live-time').forEach(e => { e.textContent = e.dataset.fmt === 'badge' ? 'In sync · ' + f(t) : f(t) + ' / ' + f(T); });
+    st.querySelectorAll('.live-fill').forEach(e => { const w = 270 * t / T; e.setAttribute('width', w.toFixed(1)); e.nextElementSibling.setAttribute('cx', (+e.dataset.x + w).toFixed(1)); });
+  }, 1000);
+})();
+
+// Browser chooser (hero and closing card stay in step): Chrome is live; the others stay "coming soon" until their URL is filled in build.py
+(() => {
+  const boxes = [...document.querySelectorAll('.chooser')];
+  if (!boxes.length) return;
+  const scopes = [document.querySelector('.hero'), document.querySelector('.closing'), document.querySelector('.top')].filter(Boolean);
+  const hdr = document.querySelector('.hdr-cta');
+  const pick = b => boxes.forEach(box => {
+    const btn = box.querySelector('.cta-main'), label = btn.querySelector('span');
+    box._first = box._first || label.textContent; box._href = box._href || btn.getAttribute('href');
+    const chip = box.querySelector(`.chip[data-b="${b}"]`), ok = !!chip.dataset.url;
+    box.querySelectorAll('.chip').forEach(c => { c.classList.toggle('on', c === chip); c.setAttribute('aria-pressed', c === chip); });
+    scopes.forEach(sc => { sc.dataset.b = b; });
+    btn.classList.toggle('soon', !ok);
+    btn.classList.toggle('noicon', b !== 'chrome');
+    if (ok) { btn.href = chip.dataset.url; btn.removeAttribute('aria-disabled'); btn.removeAttribute('tabindex'); }
+    else { btn.removeAttribute('href'); btn.setAttribute('aria-disabled', 'true'); btn.tabIndex = -1; }
+    label.textContent = b === 'chrome' ? box._first : (ok ? box.dataset.add : box.dataset.soon).replace('{b}', chip.dataset.name);
+
+    if (hdr) {
+      hdr.classList.toggle('soon', !ok); hdr.classList.toggle('noicon', b !== 'chrome'); 
+      if (ok) { hdr.href = chip.dataset.url; hdr.removeAttribute('aria-disabled'); hdr.removeAttribute('tabindex'); }
+      else { hdr.removeAttribute('href'); hdr.setAttribute('aria-disabled', 'true'); hdr.tabIndex = -1; }
+      hdr.querySelector('span').textContent = (ok ? hdr.dataset.add : hdr.dataset.soon).replace('{b}', chip.dataset.name);
+    }
+  });
+  boxes.forEach(box => box.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => pick(c.dataset.b))));
+})();
