@@ -50,16 +50,19 @@ def analytics():
         return ''
     return (f'<script async src="https://www.googletagmanager.com/gtm.js?id={GA_ID}"></script>\n'
             "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
-            # Statistics stay off for everyone until "Accept" (matches the cookie bar and the privacy text); ads are always off.
-            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});"
-            "try{if(localStorage.getItem('consent')==='granted')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}"
+            # Europe (EU/EEA, UK, Switzerland): nothing until "Accept". Elsewhere statistics are on by default;
+            # ads stay off everywhere. The cookie bar still lets every visitor decline (a stored choice always wins).
+            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});"
+            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',"
+            "region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});"
+            "try{var c=localStorage.getItem('consent');if(c==='granted'||c==='denied')gtag('consent','update',{analytics_storage:c})}catch(e){}"
             "gtag('js',new Date());</script>\n")
 
 def cookiebar():
     if not GA_ID:
         return ''
     return f'''<div class="consent" id="consent" hidden role="dialog" aria-label="Cookies">
-  <p>{both("We use cookies for anonymous visitor statistics, only if you agree. The DuoPlay extension itself doesn't track you.","We gebruiken cookies voor anonieme bezoekersstatistieken, alleen als je dat goed vindt. De DuoPlay-extensie zelf volgt je niet.")} <a href="{LP}privacy/#website">{both("More","Meer")}</a></p>
+  <p>{both("We use cookies for anonymous visitor statistics (in Europe only if you agree; elsewhere you can decline). The DuoPlay extension itself doesn't track you.","We gebruiken cookies voor anonieme bezoekersstatistieken (in Europa alleen als je dat goed vindt, elders kun je weigeren). De DuoPlay-extensie zelf volgt je niet.")} <a href="{LP}privacy/#website">{both("More","Meer")}</a></p>
   <div class="consent-actions"><button type="button" class="copybtn" data-consent="denied">{both("Decline","Weigeren")}</button><button type="button" class="btn primary small" data-consent="granted">{both("Accept","Accepteren")}</button></div>
 </div>
 '''
