@@ -22,7 +22,12 @@
   const bar = document.getElementById('consent');
   let choice = null;
   try { choice = localStorage.getItem('consent'); } catch {}
-  if (bar && !choice) bar.hidden = false;
+  // The bar is shown automatically in Europe only (by time zone; if unsure, show it). Elsewhere analytics is on by default
+  // and every visitor can still decline under "Cookie settings" in the footer. Google applies the same split itself (see head).
+  const inEurope = () => {
+    try { const z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; return !z || /^Europe\//.test(z) || /^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)$/.test(z); } catch { return true; }
+  };
+  if (bar && !choice && inEurope()) bar.hidden = false;
   document.querySelectorAll('[data-consent]').forEach((b) => b.addEventListener('click', () => {
     const v = b.dataset.consent;
     try { localStorage.setItem('consent', v); } catch {}
