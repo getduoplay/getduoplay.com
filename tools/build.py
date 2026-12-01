@@ -50,11 +50,8 @@ def analytics():
         return ''
     return (f'<script async src="https://www.googletagmanager.com/gtm.js?id={GA_ID}"></script>\n'
             "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
-            # Europe (EU/EEA, UK, Switzerland): nothing until "Accept". Elsewhere statistics are allowed by default;
-            # ads stay off everywhere. The cookie bar still lets every visitor decline.
-            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});"
-            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',"
-            "region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});"
+            # Statistics stay off for everyone until "Accept" (matches the cookie bar and the privacy text); ads are always off.
+            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});"
             "try{if(localStorage.getItem('consent')==='granted')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}"
             "gtag('js',new Date());</script>\n")
 
@@ -483,7 +480,7 @@ join_body = f"""<main class="wrap"><div class="doc" style="text-align:center">
 <script>
 (function(){{
   var code=(location.hash||'').slice(1).toLowerCase(), q=new URLSearchParams(location.search);
-  var ids=[q.get('ext')||'{EXT_ID}'];
+  var ids=[(location.hostname==='localhost'&&q.get('ext'))||'{EXT_ID}'];
   var $=function(i){{return document.getElementById(i)}};
   if(!/^[a-z0-9]{{6}}$/.test(code)){{$('j-code-line').hidden=true;$('j-install').hidden=true;$('j-bad').hidden=false;return;}}
   $('j-code').textContent=code;
@@ -505,7 +502,7 @@ join_body = f"""<main class="wrap"><div class="doc" style="text-align:center">
 }})();
 </script>"""
 (OUT / 'j').mkdir(exist_ok=True)
-(OUT / 'j' / 'index.html').write_text(head(('Join on DuoPlay', 'Doe mee met DuoPlay'), ('You are invited to watch together on DuoPlay.', 'Je bent uitgenodigd om samen te kijken met DuoPlay.'), '../', 'j/').replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"') + header('../') + join_body + footer('../'))
+(OUT / 'j' / 'index.html').write_text(head(('Join on DuoPlay', 'Doe mee met DuoPlay'), ('You are invited to watch together on DuoPlay.', 'Je bent uitgenodigd om samen te kijken met DuoPlay.'), '../', 'j/').replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"').replace(analytics(), '') + header('../') + join_body + footer('../').replace(cookiebar(), ''))  # no analytics here: the room code is in the URL
 
 # guides on the homepage (internal links help search engines find and rank them)
 teaser = ''.join(f'<li><a href="{LP}guides/{g[0]}/"><b>{pick(g[1])}</b><span>{pick(g[2])}</span></a></li>' for g in GUIDES)
