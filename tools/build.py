@@ -83,6 +83,7 @@ def head(title, desc, prefix, path=''):
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0f0e17">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/apple-touch-icon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -321,6 +322,7 @@ home = head(('DuoPlay: Watch Party with Video Chat', 'DuoPlay – Samen kijken o
 </main>
 ''' + footer('')
 import json as _json
+_site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "DuoPlay", "url": "https://getduoplay.com/"}  # sitenaam in Google
 _ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DuoPlay",
        "applicationCategory": "EntertainmentApplication", "operatingSystem": "Chrome, Edge, Brave, Arc",
        "description": pick(("Watch Netflix, Disney+, YouTube, Videoland and more together, perfectly in sync, with video chat.",
@@ -330,7 +332,7 @@ _ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name":
        "publisher": {"@type": "Organization", "name": "DuoPlay", "email": MAIL, "url": "https://getduoplay.com/"}}
 _faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": LANG,
            "mainEntity": [{"@type": "Question", "name": pick(q), "acceptedAnswer": {"@type": "Answer", "text": pick(a)}} for q, a in FAQ]}
-home = home.replace('</head>', ''.join('<script type="application/ld+json">' + _json.dumps(x, ensure_ascii=False) + '</script>\n' for x in (_ld, _faq_ld)) + '</head>', 1)
+home = home.replace('</head>', ''.join('<script type="application/ld+json">' + _json.dumps(x, ensure_ascii=False) + '</script>\n' for x in (_site_ld, _ld, _faq_ld)) + '</head>', 1)
 (OUT / 'index.html').write_text(home)
 
 # ------------------------------------------------------------------ support + privacy (texts from the existing pages)
