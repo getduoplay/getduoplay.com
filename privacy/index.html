@@ -80,7 +80,7 @@
           <tbody>
             <tr><td><b>DuoPlay connection server</b><br><code>peer.willemcloud.nl</code></td><td>A temporary random ID per browser, the room code, and the technical connection details (including IP addresses) needed to connect two browsers.</td><td>No IP logs are kept. Only a start-up line and at most 2 MB of rotating service logs.</td></tr>
             <tr><td><b>Cloudflare</b> (tunnel to the connection server)</td><td>Connection metadata, as the network provider for the server.</td><td>Under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</td></tr>
-            <tr><td><b>Relay server</b> (TURN, only when a direct connection is impossible)</td><td>Encrypted audio and video passes through. Your IP address is visible while relaying.</td><td>No logs are written.</td></tr>
+            <tr><td><b>Relay server</b> (TURN, only when a direct connection is impossible)</td><td>Encrypted video, audio, chat and playback sync pass through. Your IP address is visible while relaying.</td><td>No logs are written.</td></tr>
             <tr><td><b>Public PeerJS server</b> (backup, only if the DuoPlay server is unreachable)</td><td>The same connection details as the DuoPlay server.</td><td>Operated by the PeerJS project under its own terms.</td></tr>
             <tr><td><b>Google STUN</b></td><td>Your public IP address, so your browser can learn how to be reached. Standard for WebRTC. Your friend's browser can see it too, as in any direct video call.</td><td>Under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</td></tr>
           </tbody>

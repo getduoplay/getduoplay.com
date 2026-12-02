@@ -80,7 +80,7 @@
           <tbody>
             <tr><td><b>DuoPlay-verbindingsserver</b><br><code>peer.willemcloud.nl</code></td><td>Een tijdelijke willekeurige ID per browser, de kamercode en de technische verbindingsgegevens (waaronder IP-adressen) die nodig zijn om twee browsers te koppelen.</td><td>Geen IP-logboeken. Alleen een opstartregel en maximaal 2 MB roterende servicelogs.</td></tr>
             <tr><td><b>Cloudflare</b> (tunnel naar de verbindingsserver)</td><td>Verbindingsmetadata, als netwerkaanbieder van de server.</td><td>Volgens het <a href="https://www.cloudflare.com/privacypolicy/">privacybeleid van Cloudflare</a>.</td></tr>
-            <tr><td><b>Doorgeefserver</b> (TURN, alleen als een directe verbinding niet lukt)</td><td>Versleuteld beeld en geluid gaan erdoorheen. Tijdens het doorgeven is je IP-adres zichtbaar.</td><td>Er worden geen logboeken bijgehouden.</td></tr>
+            <tr><td><b>Doorgeefserver</b> (TURN, alleen als een directe verbinding niet lukt)</td><td>Beeld, geluid, chat en sync gaan er versleuteld doorheen. Tijdens het doorgeven is je IP-adres zichtbaar.</td><td>Er worden geen logboeken bijgehouden.</td></tr>
             <tr><td><b>Openbare PeerJS-server</b> (reserve, alleen als de DuoPlay-server onbereikbaar is)</td><td>Dezelfde verbindingsgegevens als de DuoPlay-server.</td><td>Beheerd door het PeerJS-project onder eigen voorwaarden.</td></tr>
             <tr><td><b>Google STUN</b></td><td>Je openbare IP-adres, zodat je browser weet hoe hij bereikbaar is. Standaard bij WebRTC. Je partner ziet het ook, zoals bij elk rechtstreeks videogesprek.</td><td>Volgens het <a href="https://policies.google.com/privacy">privacybeleid van Google</a>.</td></tr>
           </tbody>
