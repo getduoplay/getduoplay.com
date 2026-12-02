@@ -266,8 +266,8 @@ BROWSERS = [('chrome', 'Chrome', STORE), ('edge', 'Edge', EDGE), ('firefox', 'Fi
 # Chips choose the browser; a browser without a listing URL yet shows "coming soon" instead of a link.
 browser_chips = ''.join(f'<button type="button" class="chip" data-b="{k}" data-name="{n}" data-url="{u or ""}" aria-pressed="false">{n}</button>' for k, n, u in BROWSERS)
 
-def chooser(anchor='', start=False):
-    return f'''<div class="cta chooser"{(' id="' + anchor + '"') if anchor else ''}{' style="justify-items:start"' if start else ''} data-add="{both("Add to {b}, it's free","Toevoegen aan {b}, gratis")}" data-soon="{both("{b}: coming soon","{b}: binnenkort")}">
+def chooser(anchor=''):
+    return f'''<div class="cta chooser"{(' id="' + anchor + '"') if anchor else ''} data-add="{both("Add to {b}, it's free","Toevoegen aan {b}, gratis")}" data-soon="{both("{b}: coming soon","{b}: binnenkort")}">
     <div class="browsers" role="group" aria-label="{both("Choose your browser","Kies je browser")}">{browser_chips}</div>
     <a class="btn primary cta-main" href="{STORE}" rel="noopener">{CHROME}<span>{both("Add to Chrome, it's free","Toevoegen aan Chrome, gratis")}</span></a>
     <small>{both("Brave and Arc: install from the Chrome Web Store","Brave en Arc: installeer via de Chrome Web Store")}</small>
@@ -466,7 +466,7 @@ for slug, h, desc, intro, note in GUIDES:
 <h2>{both("How it works","Zo werkt het")}</h2>
 <ol>{steps}</ol>
 <p>{both(*note)}</p>
-{chooser(start=True)}
+{chooser()}
 <h2>{both("More guides","Meer uitleg")}</h2>
 <ul>{others}</ul>
 </div></main>'''
@@ -499,7 +499,7 @@ def service_page(entry):
 <h2>{g['tips'][0]}</h2>
 <ul>{items(g['tips'][1])}</ul>
 <p class="meta">{NOTE[LANG]}</p>
-{chooser(start=True)}
+{chooser()}
 {related}
 </div></main>'''
     howto = {"@context": "https://schema.org", "@type": "HowTo", "name": g['h'], "description": g['desc'], "inLanguage": LANG,
