@@ -472,7 +472,7 @@ join_body = f"""<main class="wrap"><div class="doc" style="text-align:center">
 <span class="pill"><i></i>{both("You're invited","Je bent uitgenodigd")}</span>
 <h1 style="text-align:center;margin-top:18px">{both("Watch together on DuoPlay","Samen kijken met DuoPlay")}</h1>
 <p class="meta" id="j-code-line">{both("Room code","Kamercode")} <b id="j-code" style="font:700 22px ui-monospace,Menlo,monospace;letter-spacing:.15em;color:var(--text)">······</b></p>
-<div id="j-joining" hidden><p>{both("Joining… DuoPlay opens and takes you to the same film.","Je doet mee… DuoPlay opent en brengt je naar dezelfde film.")}</p></div>
+<div id="j-joining" hidden><p>{both("DuoPlay is opening in a new window: click “Join room” there to enter. It then takes you to the same film.","DuoPlay opent in een nieuw venster: klik daar op “Meedoen” om binnen te komen. Daarna ga je mee naar dezelfde film.")}</p></div>
 <div id="j-install">
   <p>{both("Add DuoPlay to Chrome (free), then come back to this tab: you'll join automatically.","Voeg DuoPlay toe aan Chrome (gratis) en kom daarna terug naar dit tabblad: je doet dan vanzelf mee.")}</p>
   <div class="cta"><a class="btn primary" href="{STORE}" target="_blank" rel="noopener">{CHROME}{both("Add to Chrome, it's free","Toevoegen aan Chrome, gratis")}</a>
