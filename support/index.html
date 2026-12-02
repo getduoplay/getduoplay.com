@@ -43,7 +43,50 @@
     <div class="contact">
       <h2>Contact</h2>
       <p style="margin:0;color:var(--secondary)">Describe what happens, on which site, and which browser you use. We usually reply within a few days.</p>
-      <div class="mailrow"><a class="btn primary small" href="mailto:help@getduoplay.com?subject=DuoPlay">help@getduoplay.com</a><button class="copybtn" type="button" data-copy="help@getduoplay.com">Copy</button></div>
+      <style>
+.cform{display:grid;gap:16px;margin-top:18px}
+.cform label{display:grid;gap:6px;font-weight:600;font-size:14px;color:var(--text)}
+.cform input,.cform select,.cform textarea{font:400 16px/1.4 var(--font);color:var(--text);color-scheme:dark;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 12px;width:100%;min-width:0;box-sizing:border-box}
+.cform textarea{resize:vertical}
+.cform :focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.cform ::file-selector-button{font:600 13px var(--font);color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:6px 10px;margin-right:10px;cursor:pointer}
+.cform .btn{justify-self:start;border:0;cursor:pointer}
+.cform .btn:disabled{opacity:.6;cursor:wait}
+.cform .hp{position:absolute;left:-9999px}
+.cform:not(:has([name=problem] [value=other]:checked)) .other,.cform:not(:has([name=site] [value=other]:checked)) .other-site{display:none}
+.cform [role=status]{margin:0}
+.cform [data-state=ok]{color:var(--success)}
+</style><form class="cform" action="https://contact.willemcloud.nl/" method="post" enctype="multipart/form-data"
+ data-busy="Sending…" data-ok="Thanks, your message has been sent. We usually reply within a few days."
+ data-big="That file is larger than 10 MB." data-fail="Sending didn’t work. Please email help@getduoplay.com instead.">
+<label>What is the problem?<select name="problem" required><option value="">Choose…</option><option>The button or DuoPlay window doesn’t appear</option><option>We can’t connect</option><option>The video doesn’t stay in sync</option><option>No picture or sound from my partner</option><option>Camera or microphone gets no access</option><option>My partner hears the film through my microphone</option><option>DuoPlay doesn’t work on this site</option><option value="other">Something else</option></select></label>
+<label class="other">What is it about?<input name="other" maxlength="150"></label>
+<label>On which streaming site?<select name="site"><option value="">Choose…</option><option value="other">Another site, not in this list</option><option>Apple TV+</option><option>ARD & ZDF</option><option>Arte</option><option>BBC iPlayer</option><option>Bilibili</option><option>Canal Digitaal</option><option>Canal+</option><option>Channel 4</option><option>Channel 5</option><option>Cinetree</option><option>Crunchyroll</option><option>CuriosityStream</option><option>Dailymotion</option><option>DAZN</option><option>Discovery+</option><option>Disney+</option><option>DR TV</option><option>France.tv</option><option>Fubo</option><option>HBO Max</option><option>Hulu</option><option>ITVX</option><option>JioHotstar</option><option>Joyn</option><option>Kick</option><option>KIJK</option><option>KPN TV</option><option>M6+</option><option>MUBI</option><option>Nebula</option><option>Netflix</option><option>NLZIET</option><option>NOS</option><option>NOW</option><option>NPO Start</option><option>NRK TV</option><option>Paramount+</option><option>Pathé Thuis</option><option>Peacock</option><option>Pickx</option><option>Picl</option><option>Play</option><option>Plex</option><option>Pluto TV</option><option>Prime Video</option><option>RaiPlay</option><option>Rakuten TV</option><option>RTBF Auvio</option><option>RTL+</option><option>RTLXL</option><option>RTVE Play</option><option>Sky</option><option>SkyShowtime</option><option>Sling</option><option>Starz</option><option>Streamz</option><option>SVT Play</option><option>TED</option><option>Telenet TV</option><option>TF1+</option><option>Tubi</option><option>TV 2 Play</option><option>TV4 Play</option><option>Twitch</option><option>Viaplay</option><option>Videoland</option><option>Vimeo</option><option>VRT MAX</option><option>VTM GO</option><option>Yle Areena</option><option>YouTube</option><option>Ziggo GO</option></select></label>
+<label class="other-site">Which site?<input name="site_other" maxlength="150"></label>
+<label>What happens?<textarea name="message" rows="6" maxlength="5000" required></textarea></label>
+<label>Screenshot or file (optional, max 10 MB)<input type="file" name="file" accept=".png,.jpg,.jpeg,.webp,.gif,.heic,.pdf,.txt,.log,.mp4,.mov,.webm"></label>
+<label>Your email address, so we can reply<input type="email" name="email" maxlength="200" autocomplete="email" required></label>
+<div class="hp" aria-hidden="true"><input name="hp_url" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="lang" value="en">
+<button class="btn primary" type="submit">Send</button>
+<p role="status"></p>
+<p class="meta"><a href="/privacy/#website">What happens with your message</a></p>
+</form><script>(()=>{
+const f=document.querySelector('.cform'),s=f.querySelector('[role=status]'),b=f.querySelector('button');
+const show=k=>{s.textContent=f.dataset[k];s.dataset.state=k};
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const file=f.elements.file.files[0];
+  if(file&&file.size>10*1024*1024)return show('big');
+  b.disabled=true;show('busy');
+  try{
+    const r=await fetch(f.action,{method:'POST',body:new FormData(f)});
+    if(!r.ok)throw 0;
+    f.reset();show('ok');
+  }catch{show('fail')}
+  b.disabled=false;
+});
+})()</script>
     </div>
     
   </div></main><footer><div class="wrap">

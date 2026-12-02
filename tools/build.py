@@ -28,6 +28,8 @@ MAIL = 'help@getduoplay.com'
 # Other stores: fill in the listing URL once it is live; None = no link shown.
 FIREFOX = None   # e.g. 'https://addons.mozilla.org/firefox/addon/duoplay/'
 EDGE = None
+# Support contact form (own server, server-tools/contact.py). Empty = show the mail address instead.
+CONTACT_URL = os.environ.get('DP_CONTACT') or 'https://contact.willemcloud.nl/'
 # Feature section (1.5 features): build with DP_FEATURES=1 to preview; switch on once 1.5.0 is live.
 FEATURES = os.environ.get('DP_FEATURES', '1') == '1'   # DP_FEATURES=0 to hide
 
@@ -367,10 +369,85 @@ def restyle(html):
     html = html.replace('about 70 more', 'about 60 more').replace('zo’n 70 andere', 'zo’n 60 andere')
     return html
 
+FORM_CSS = '''<style>
+.cform{display:grid;gap:16px;margin-top:18px}
+.cform label{display:grid;gap:6px;font-weight:600;font-size:14px;color:var(--text)}
+.cform input,.cform select,.cform textarea{font:400 16px/1.4 var(--font);color:var(--text);color-scheme:dark;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 12px;width:100%;min-width:0;box-sizing:border-box}
+.cform textarea{resize:vertical}
+.cform :focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.cform ::file-selector-button{font:600 13px var(--font);color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:6px 10px;margin-right:10px;cursor:pointer}
+.cform .btn{justify-self:start;border:0;cursor:pointer}
+.cform .btn:disabled{opacity:.6;cursor:wait}
+.cform .hp{position:absolute;left:-9999px}
+.cform:not(:has([name=problem] [value=other]:checked)) .other,.cform:not(:has([name=site] [value=other]:checked)) .other-site{display:none}
+.cform [role=status]{margin:0}
+.cform [data-state=ok]{color:var(--success)}
+</style>'''
+FORM_JS = '''<script>(()=>{
+const f=document.querySelector('.cform'),s=f.querySelector('[role=status]'),b=f.querySelector('button');
+const show=k=>{s.textContent=f.dataset[k];s.dataset.state=k};
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const file=f.elements.file.files[0];
+  if(file&&file.size>10*1024*1024)return show('big');
+  b.disabled=true;show('busy');
+  try{
+    const r=await fetch(f.action,{method:'POST',body:new FormData(f)});
+    if(!r.ok)throw 0;
+    f.reset();show('ok');
+  }catch{show('fail')}
+  b.disabled=false;
+});
+})()</script>'''
+
+def contact_form():
+    problems = (("The button or DuoPlay window doesn’t appear", "De knop of het DuoPlay-venster verschijnt niet"),
+                ("We can’t connect", "Verbinden lukt niet"),
+                ("The video doesn’t stay in sync", "De video loopt niet gelijk"),
+                ("No picture or sound from my partner", "Geen beeld of geluid van mijn partner"),
+                ("Camera or microphone gets no access", "Camera of microfoon krijgt geen toegang"),
+                ("My partner hears the film through my microphone", "Mijn partner hoort de film via mijn microfoon"),
+                ("DuoPlay doesn’t work on this site", "DuoPlay werkt niet op deze site"))
+    options = ''.join(f'<option>{both(*p)}</option>' for p in problems)
+    # the sites built into the extension, A to Z; anything else goes in the free field
+    names = ('Netflix', 'YouTube', 'Prime Video', 'Disney+', 'HBO Max', 'Videoland', 'NPO Start', 'SkyShowtime', 'Viaplay', 'Apple TV+',
+             'ARD & ZDF', 'Arte', 'BBC iPlayer', 'Bilibili', 'Canal Digitaal', 'Canal+', 'Channel 4', 'Channel 5', 'Cinetree', 'Crunchyroll',
+             'CuriosityStream', 'Dailymotion', 'DAZN', 'Discovery+', 'DR TV', 'France.tv', 'Fubo', 'Hulu', 'ITVX', 'JioHotstar', 'Joyn', 'Kick',
+             'KIJK', 'KPN TV', 'M6+', 'MUBI', 'Nebula', 'NLZIET', 'NOS', 'NOW', 'NRK TV', 'Paramount+', 'Pathé Thuis', 'Peacock', 'Pickx', 'Picl',
+             'Play', 'Plex', 'Pluto TV', 'RaiPlay', 'Rakuten TV', 'RTBF Auvio', 'RTL+', 'RTLXL', 'RTVE Play', 'Sky', 'Sling', 'Starz', 'Streamz',
+             'SVT Play', 'TED', 'Telenet TV', 'TF1+', 'Tubi', 'Twitch', 'TV 2 Play', 'TV4 Play', 'Vimeo', 'VRT MAX', 'VTM GO', 'Yle Areena', 'Ziggo GO')
+    sites = ''.join(f'<option>{x}</option>' for x in sorted(names, key=str.lower))
+    return f'''{FORM_CSS}<form class="cform" action="{CONTACT_URL}" method="post" enctype="multipart/form-data"
+ data-busy="{both("Sending…","Versturen…")}" data-ok="{both("Thanks, your message has been sent. We usually reply within a few days.","Bedankt, je bericht is verstuurd. We reageren meestal binnen een paar dagen.")}"
+ data-big="{both("That file is larger than 10 MB.","Dat bestand is groter dan 10 MB.")}" data-fail="{both(f"Sending didn’t work. Please email {MAIL} instead.", f"Versturen lukte niet. Mail dan naar {MAIL}.")}">
+<label>{both("What is the problem?","Wat is het probleem?")}<select name="problem" required><option value="">{both("Choose…","Kies…")}</option>{options}<option value="other">{both("Something else","Anders")}</option></select></label>
+<label class="other">{both("What is it about?","Waar gaat het over?")}<input name="other" maxlength="150"></label>
+<label>{both("On which streaming site?","Op welke streamingsite?")}<select name="site"><option value="">{both("Choose…","Kies…")}</option><option value="other">{both("Another site, not in this list","Andere site, staat er niet bij")}</option>{sites}</select></label>
+<label class="other-site">{both("Which site?","Welke site?")}<input name="site_other" maxlength="150"></label>
+<label>{both("What happens?","Wat gebeurt er?")}<textarea name="message" rows="6" maxlength="5000" required></textarea></label>
+<label>{both("Screenshot or file (optional, max 10 MB)","Screenshot of bestand (niet verplicht, max 10 MB)")}<input type="file" name="file" accept=".png,.jpg,.jpeg,.webp,.gif,.heic,.pdf,.txt,.log,.mp4,.mov,.webm"></label>
+<label>{both("Your email address, so we can reply","Je e-mailadres, zodat we kunnen antwoorden")}<input type="email" name="email" maxlength="200" autocomplete="email" required></label>
+<div class="hp" aria-hidden="true"><input name="hp_url" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="lang" value="{LANG}">
+<button class="btn primary" type="submit">{both("Send","Versturen")}</button>
+<p role="status"></p>
+<p class="meta"><a href="{LP}privacy/#website">{both("What happens with your message","Wat er met je bericht gebeurt")}</a></p>
+</form>{FORM_JS}'''
+
+def contact_privacy():
+    return '<p>' + both("The contact form on the Support page sends what you fill in (including your email address and any file you attach) and your browser type to our own server, through Cloudflare, which emails it to our mailbox using Google (Gmail). We only use it to help you. The copy on the server is deleted after 90 days; copies in our email are removed when no longer needed. Your IP address is used briefly to limit spam and is not stored.",
+                       "Het contactformulier op de Supportpagina stuurt wat je invult (ook je e-mailadres en een eventueel bestand) en je browsertype via Cloudflare naar onze eigen server, die het met Google (Gmail) naar onze mailbox mailt. We gebruiken het alleen om je te helpen. De kopie op de server wordt na 90 dagen verwijderd; kopieën in onze e-mail verwijderen we als ze niet meer nodig zijn. Je IP-adres wordt kort gebruikt om spam te beperken en niet opgeslagen.") + '</p>'
+
 for name, title, desc in (('support', ('DuoPlay Support', 'DuoPlay hulp en support'), ('Help with DuoPlay: answers to common questions and how to contact us.', 'Hulp bij DuoPlay: antwoorden op veelgestelde vragen en contact.')),
                           ('privacy', ('DuoPlay Privacy', 'DuoPlay privacy'), ('How DuoPlay handles your data: no accounts, no tracking, peer-to-peer.', 'Hoe DuoPlay met je gegevens omgaat: geen accounts, geen tracking, peer-to-peer.'))):
     a = articles(f'{name}.html')
-    body = f'<main class="wrap"><div class="doc">{restyle(a[LANG])}</div></main>'
+    doc = restyle(a[LANG])
+    if CONTACT_URL:
+        pat, repl = ((r'<div class="mailrow">.*?</div>', lambda m: contact_form()) if name == 'support'
+                     else (r'<h2 id="website">.*?</p>', lambda m: m.group(0) + contact_privacy()))
+        doc, n = re.subn(pat, repl, doc, count=1, flags=re.S)
+        assert n == 1, f'contact form: nothing to replace on {name}'
+    body = f'<main class="wrap"><div class="doc">{doc}</div></main>'
     (OUT / name).mkdir(exist_ok=True)
     page = head(title, desc, '../', f'{name}/') + header('../') + body + footer('../')
     if name == 'support':
