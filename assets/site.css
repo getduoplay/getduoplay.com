@@ -87,6 +87,7 @@ html[lang="nl"] .l-en, html[lang="en"] .l-nl { display: none !important; }
 @property --b1 { syntax: '<color>'; inherits: true; initial-value: #6555ed; }
 @property --b2 { syntax: '<color>'; inherits: true; initial-value: #7466f2; }
 .hero, .closing, .top { --b1: #6555ed; --b2: #a99fff; transition: --b1 .5s, --b2 .5s; }
+:where(.doc .chooser) { --b1: #6555ed; --b2: #a99fff; }
 [data-b="chrome"] { --b1: #f4b400; --b2: #4285f4; }
 [data-b="edge"] { --b1: #1273c9; --b2: #2fd0a8; }
 [data-b="firefox"] { --b1: #f0561c; --b2: #b8268f; }

@@ -3,81 +3,161 @@
   "date": "2026-12-02",
   "hash": "5521003715c19805183cb497a693723219072b45"
  },
+ "de/guides/ard-zdf-mediathek-gemeinsam-schauen/": {
+  "date": "2026-12-02",
+  "hash": "71344f4d29168d7d682119e9c4b5b05b3f124b57"
+ },
+ "es/guides/ver-rtve-play-juntos/": {
+  "date": "2026-12-02",
+  "hash": "7996bab3b0f569e1d47ac7e3fa00eb1e02760cae"
+ },
+ "fr/guides/regarder-tf1-plus-a-distance/": {
+  "date": "2026-12-02",
+  "hash": "5e85337e92938685c6eb2dea14a4c3a87f3c2988"
+ },
+ "guides/apple-tv-watch-party/": {
+  "date": "2026-12-02",
+  "hash": "1d691d523056537c0de1f350e8d196f98e3c091e"
+ },
+ "guides/crunchyroll-watch-party/": {
+  "date": "2026-12-02",
+  "hash": "b6a740c0e833c1b4b12c4886379e43aef611f8db"
+ },
  "guides/disney-plus-samen-kijken/": {
   "date": "2026-12-02",
-  "hash": "4ab1c7e062a9515da226d1c9afc82432c136317e"
+  "hash": "4a43bdf18e20f5ddd3c13a4752446a0629473490"
  },
  "guides/film-kijken-met-vrienden-op-afstand/": {
   "date": "2026-12-02",
-  "hash": "4811cc011a5819fd86f50dad7f8a4c5018e31a60"
+  "hash": "7745f07c61c9e2f55f3e21e722498a10c9f1b8a6"
  },
  "guides/npo-start-samen-kijken/": {
   "date": "2026-12-02",
-  "hash": "4b36564e9aec36b6fc62d3a7cb8060f5cf1e5712"
+  "hash": "da10b4198812385e9c14cb7adea5fb74f13e7cff"
+ },
+ "guides/paramount-plus-watch-party/": {
+  "date": "2026-12-02",
+  "hash": "c9d964ed7a447dc79adf5c7dd2c9415b5c2ca917"
+ },
+ "guides/peacock-watch-party/": {
+  "date": "2026-12-02",
+  "hash": "2f1511652ac346e63dad0455bdc04223c61af1ba"
  },
  "guides/prime-video-watch-party/": {
   "date": "2026-12-02",
-  "hash": "24509aec34aaf603f2e823a5a75d7df5549e7d5f"
+  "hash": "7620cfe1f2f71dde75f74490bf933241e1aebb0d"
  },
  "guides/skyshowtime-hbo-max-samen-kijken/": {
   "date": "2026-12-02",
-  "hash": "8398cf0e39d95556abc7a0b97e6b9c9d3c97dbec"
+  "hash": "3903a8f50efa43edb9eed0d95a862b6a6225d493"
  },
  "guides/teleparty-alternative/": {
   "date": "2026-12-02",
-  "hash": "3990749b787977509a534807f34d825adaf02055"
+  "hash": "4e155fff751cdd18204fd7f23574c86527dabef5"
+ },
+ "guides/viaplay-samen-kijken/": {
+  "date": "2026-12-02",
+  "hash": "047f40e396acf40ec236021a9bdb1c8a8a5313dd"
  },
  "guides/videoland-samen-kijken/": {
   "date": "2026-12-02",
-  "hash": "738640b6dcd62b78a58a2602a2feac48149aa32c"
+  "hash": "e9e710b94593ff1602654d3d70432836528d277b"
+ },
+ "guides/watch-ard-zdf-mediathek-together/": {
+  "date": "2026-12-02",
+  "hash": "df3a139e3b5a634a87361175806459d294bddd1e"
+ },
+ "guides/watch-bbc-iplayer-together/": {
+  "date": "2026-12-02",
+  "hash": "d6c3bb3c6a74629bb33356c25ded6ff48538f124"
+ },
+ "guides/watch-channel-4-together/": {
+  "date": "2026-12-02",
+  "hash": "9abbdb1fedfd8cc46e65304ef545e1a656fef427"
+ },
+ "guides/watch-itvx-together/": {
+  "date": "2026-12-02",
+  "hash": "c3fdfb484831bd59f7c82b639c10e0770f44e526"
  },
  "guides/watch-netflix-together-long-distance/": {
   "date": "2026-12-02",
-  "hash": "24fbe6b947e5c8bcc63acbad581ea991b6079a22"
+  "hash": "fdbad14c4e2d7fffffbe586514a08a7d5bdd4c3e"
+ },
+ "guides/watch-raiplay-together/": {
+  "date": "2026-12-02",
+  "hash": "270cc5eef2997b4b23514c048e14be50ec1958aa"
+ },
+ "guides/watch-rtve-play-together/": {
+  "date": "2026-12-02",
+  "hash": "217bcc41ecd717831820578787f318986f2c9540"
+ },
+ "guides/watch-svt-play-together/": {
+  "date": "2026-12-02",
+  "hash": "d769ebfee2ceb2376b1b977c5b8f1cd56814853b"
+ },
+ "guides/watch-tf1-together/": {
+  "date": "2026-12-02",
+  "hash": "ec6c49ef82e0bde200b040520d89717e4884692c"
  },
  "guides/youtube-samen-kijken/": {
   "date": "2026-12-02",
-  "hash": "e4199ffae4bc7e5784c9f0013e46d273fb5c9fcd"
+  "hash": "4b2da193f22643ffc4254f9eeeef851364fc123d"
+ },
+ "it/guides/guardare-raiplay-insieme/": {
+  "date": "2026-12-02",
+  "hash": "8a5d8a2b3a72786f7bdafb9bf1fa75f5bfc9cb9f"
  },
  "nl/": {
   "date": "2026-12-02",
   "hash": "4ca8dbba8fc8c1acc1d3f6dad493334ff7abf9d3"
  },
+ "nl/guides/apple-tv-watch-party/": {
+  "date": "2026-12-02",
+  "hash": "8e47254e0e6e709668a3ffd3393d3470661fbd91"
+ },
+ "nl/guides/crunchyroll-watch-party/": {
+  "date": "2026-12-02",
+  "hash": "4f299886127835a47e3f2711df4e0151a79e8925"
+ },
  "nl/guides/disney-plus-samen-kijken/": {
   "date": "2026-12-02",
-  "hash": "1f6e16b108e61d326f96db297f15b0a2812bf6da"
+  "hash": "36dcbc51dcf61f671c41f93ab292d7520a740f1e"
  },
  "nl/guides/film-kijken-met-vrienden-op-afstand/": {
   "date": "2026-12-02",
-  "hash": "b84d1e0c9a1b71de2011d40a61e432ebcb9c26e1"
+  "hash": "019769784013dc37941f128bf178594f29234d6f"
  },
  "nl/guides/npo-start-samen-kijken/": {
   "date": "2026-12-02",
-  "hash": "0b8859ba861f029133e1a6118053be76dfed5d96"
+  "hash": "ed5e6d14e08bd5a3ad5d1958efe0d1c74f19f4a2"
  },
  "nl/guides/prime-video-watch-party/": {
   "date": "2026-12-02",
-  "hash": "b983f312f11096ade15cffbe6679162f22a72981"
+  "hash": "41dcff78976fd81efbd09ef252835e5a544a2214"
  },
  "nl/guides/skyshowtime-hbo-max-samen-kijken/": {
   "date": "2026-12-02",
-  "hash": "6d4f41868a55f0dacfeb8b900f4a23ec5a054f77"
+  "hash": "a77de3d7ad7966de33997cf4ac499152e2514e4d"
  },
  "nl/guides/teleparty-alternative/": {
   "date": "2026-12-02",
-  "hash": "cfc6b05f24c1ea8a1c15f41a5a82a60e932142a7"
+  "hash": "55399d5647c151695b25eea6b21da8e61540de55"
+ },
+ "nl/guides/viaplay-samen-kijken/": {
+  "date": "2026-12-02",
+  "hash": "0d3d5f7da8a1bcfc727a3ea6e05f9cad941468b3"
  },
  "nl/guides/videoland-samen-kijken/": {
   "date": "2026-12-02",
-  "hash": "d47d5e095f8d9bd7f547e9c785cf4bfeee0fe707"
+  "hash": "37f73f7a236c0496b74c3e71cb5ed21570fdb0ac"
  },
  "nl/guides/watch-netflix-together-long-distance/": {
   "date": "2026-12-02",
-  "hash": "a52b25c4f5220cf25179fed69e3f313ca42fbe90"
+  "hash": "1fa53eb12696eb0204d9a4ea0bc83422b6c5d749"
  },
  "nl/guides/youtube-samen-kijken/": {
   "date": "2026-12-02",
-  "hash": "cad9529a8085d25ac5f290324c78b010867ca444"
+  "hash": "02975b6e9be79f1a9e187f9508a8537d2c3b981e"
  },
  "nl/privacy/": {
   "date": "2026-12-02",
@@ -94,5 +174,9 @@
  "support/": {
   "date": "2026-12-02",
   "hash": "2fb246c7835e4908d9a788b9e0a07789f0f29e56"
+ },
+ "sv/guides/titta-pa-svt-play-tillsammans/": {
+  "date": "2026-12-02",
+  "hash": "d3048e8fddfd1770c7cada161bc37a5830d1dbae"
  }
 }

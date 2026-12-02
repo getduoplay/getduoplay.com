@@ -4,6 +4,7 @@ Shared header and footer live here; page texts are in EN and NL side by side (.l
 Run: python3 website/tools/build.py"""
 import os, re, subprocess, sys
 from pathlib import Path
+from guides_more import PAGES, UI, NOTE
 
 # Built twice: English at /, Dutch at /nl/ (each page in one language, so search engines see real pages)
 LANG = os.environ.get('DP_LANG')
@@ -12,7 +13,7 @@ if not LANG:
         subprocess.run([sys.executable, __file__], env={**os.environ, 'DP_LANG': l}, check=True)
     sys.exit(0)
 LP = '/' if LANG == 'en' else '/nl/'   # root of this language
-CUR_PATH = ''                          # path of the page being built (set by head)
+ALTS = {}                              # {lang: path} of the page being built: only versions that exist (set by head)
 
 SITE = Path(__file__).resolve().parent.parent
 import hashlib
@@ -37,6 +38,8 @@ def store_links(sep=' · '):
 GA_ID = 'GTM-MPTQX4SJ'   # Google tag of the getduoplay.com property (own account)
 
 def both(en, nl, tag='span'):
+    if LANG in UI:                     # extra guide-only languages: translated chrome, English as fallback
+        return UI[LANG].get(en, en)
     return en if LANG == 'en' else nl
 
 def pick(x):
@@ -62,18 +65,20 @@ def cookiebar():
     if not GA_ID:
         return ''
     return f'''<div class="consent" id="consent" hidden role="dialog" aria-label="Cookies">
-  <p>{both("We use cookies for anonymous visitor statistics (in Europe only if you agree; elsewhere you can decline). The DuoPlay extension itself doesn't track you.","We gebruiken cookies voor anonieme bezoekersstatistieken (in Europa alleen als je dat goed vindt, elders kun je weigeren). De DuoPlay-extensie zelf volgt je niet.")} <a href="{LP}privacy/#website">{both("More","Meer")}</a></p>
+  <p>{UI[LANG]["cookie"] if LANG in UI else both("We use cookies for anonymous visitor statistics (in Europe only if you agree; elsewhere you can decline). The DuoPlay extension itself doesn't track you.","We gebruiken cookies voor anonieme bezoekersstatistieken (in Europa alleen als je dat goed vindt, elders kun je weigeren). De DuoPlay-extensie zelf volgt je niet.")} <a href="{LP}privacy/#website">{both("More","Meer")}</a></p>
   <div class="consent-actions"><button type="button" class="copybtn" data-consent="denied">{both("Decline","Weigeren")}</button><button type="button" class="btn primary small" data-consent="granted">{both("Accept","Accepteren")}</button></div>
 </div>
 '''
 
-def head(title, desc, prefix, path=''):
-    global CUR_PATH
-    CUR_PATH = path
+def head(title, desc, prefix, path='', alts=None):
+    global ALTS
+    ALTS = alts or {'en': path, 'nl': 'nl/' + path}
     title, desc = pick(title), pick(desc)
-    here = 'https://getduoplay.com' + LP + path
+    here = 'https://getduoplay.com/' + ALTS[LANG].lstrip('/')
+    hreflang = ''.join(f'<link rel="alternate" hreflang="{l}" href="https://getduoplay.com/{u}">\n'
+                       for l, u in list(ALTS.items()) + [('x-default', ALTS['en'])])
     redirect = ("<script>(function(){try{if(!localStorage.getItem('lang')&&(navigator.language||'').toLowerCase().indexOf('nl')===0)"
-                "location.replace('/nl'+location.pathname+location.search+location.hash)}catch(e){}})()</script>") if LANG == 'en' else ''
+                "location.replace('/nl'+location.pathname+location.search+location.hash)}catch(e){}})()</script>") if LANG == 'en' and 'nl' in ALTS else ''
     return f'''<!doctype html>
 <html lang="{LANG}">
 <head>
@@ -90,29 +95,32 @@ def head(title, desc, prefix, path=''):
 <meta property="og:image" content="https://getduoplay.com/img/og.jpg">
 <meta property="og:url" content="{here}">
 <link rel="canonical" href="{here}">
-<link rel="alternate" hreflang="en" href="https://getduoplay.com/{path}">
-<link rel="alternate" hreflang="nl" href="https://getduoplay.com/nl/{path}">
-<link rel="alternate" hreflang="x-default" href="https://getduoplay.com/{path}">
-<meta name="twitter:card" content="summary_large_image">
+{hreflang}<meta name="twitter:card" content="summary_large_image">
 {analytics()}<link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={VCSS}">
 {redirect}
 </head>
 <body>'''
 
-def hdr_btn(home):
-    # On the homepage this button follows the browser chosen in the hero (Chrome by default); elsewhere it is the plain Chrome button.
-    attrs = f' data-add="{both("Add to {b}","Toevoegen")}" data-soon="{both("Soon","Binnenkort")}"' if home else ''
-    return f'<a class="btn primary small{" hdr-cta" if home else ""}" href="{STORE}" rel="noopener"{attrs}>{CHROME}<span>{both("Add to Chrome","Toevoegen")}</span></a>'
+def hdr_btn(follow):
+    # On pages with a browser chooser this button follows the chosen browser (Chrome by default); elsewhere it is the plain Chrome button.
+    attrs = f' data-add="{both("Add to {b}","Toevoegen")}" data-soon="{both("Soon","Binnenkort")}"' if follow else ''
+    return f'<a class="btn primary small{" hdr-cta" if follow else ""}" href="{STORE}" rel="noopener"{attrs}>{CHROME}<span>{both("Add to Chrome","Toevoegen")}</span></a>'
 
-def header(prefix, home=False):
+def lang_switch():
+    if len(ALTS) < 2:
+        return ''
+    links = ''.join(f'<a href="/{u.lstrip("/")}" data-lang="{l}"' + (' aria-current="true"' if l == LANG else '') + f'>{l.upper()}</a>' for l, u in ALTS.items())
+    return f'<div class="lang" role="group" aria-label="Language">{links}</div>'
+
+def header(prefix, home=False, chooser=False):
     nav = (f'<a href="#how">{both("How it works","Hoe het werkt")}</a><a href="#services">{both("Services","Diensten")}</a>' if home
            else f'<a href="{LP}">{both("Home","Home")}</a>')
     return f'''<header class="top"><div class="wrap">
   <a class="brand" href="{LP}"><img src="/img/logo.svg" alt="" width="30" height="30">DuoPlay</a>
   <nav class="nav" aria-label="Main">{nav}<a href="{LP}support/">{both("Support","Support")}</a></nav>
-  <div class="lang" role="group" aria-label="Language"><a href="/{CUR_PATH}" data-lang="en"{' aria-current="true"' if LANG == 'en' else ''}>EN</a><a href="/nl/{CUR_PATH}" data-lang="nl"{' aria-current="true"' if LANG == 'nl' else ''}>NL</a></div>
-  {hdr_btn(home)}
+  {lang_switch()}
+  {hdr_btn(home or chooser)}
 </div></header>'''
 
 def footer(prefix):
@@ -258,8 +266,8 @@ BROWSERS = [('chrome', 'Chrome', STORE), ('edge', 'Edge', EDGE), ('firefox', 'Fi
 # Chips choose the browser; a browser without a listing URL yet shows "coming soon" instead of a link.
 browser_chips = ''.join(f'<button type="button" class="chip" data-b="{k}" data-name="{n}" data-url="{u or ""}" aria-pressed="false">{n}</button>' for k, n, u in BROWSERS)
 
-def chooser(anchor=''):
-    return f'''<div class="cta chooser"{(' id="' + anchor + '"') if anchor else ''} data-add="{both("Add to {b}, it's free","Toevoegen aan {b}, gratis")}" data-soon="{both("{b}: coming soon","{b}: binnenkort")}">
+def chooser(anchor='', start=False):
+    return f'''<div class="cta chooser"{(' id="' + anchor + '"') if anchor else ''}{' style="justify-items:start"' if start else ''} data-add="{both("Add to {b}, it's free","Toevoegen aan {b}, gratis")}" data-soon="{both("{b}: coming soon","{b}: binnenkort")}">
     <div class="browsers" role="group" aria-label="{both("Choose your browser","Kies je browser")}">{browser_chips}</div>
     <a class="btn primary cta-main" href="{STORE}" rel="noopener">{CHROME}<span>{both("Add to Chrome, it's free","Toevoegen aan Chrome, gratis")}</span></a>
     <small>{both("Brave and Arc: install from the Chrome Web Store","Brave en Arc: installeer via de Chrome Web Store")}</small>
@@ -444,10 +452,13 @@ STEPS = [(("Install DuoPlay","Installeer DuoPlay"),("Add the free extension to C
          (("Open the same title","Open dezelfde titel"),("Both open the film or episode you want to watch, each on your own account.","Open allebei de film of aflevering die je wilt kijken, ieder op een eigen account.")),
          (("Share the room code","Deel de kamercode"),("Click the DuoPlay icon, create a room and send the code. Your friend enters it.","Klik op het DuoPlay-icoon, maak een kamer en stuur de code. De ander vult hem in.")),
          (("Press play","Druk op afspelen"),("Play, pause and skip now happen on both screens, with video chat beside the picture.","Afspelen, pauzeren en doorspoelen gebeurt nu op beide schermen, met videobellen naast het beeld."))]
+def more_links(skip=''):
+    return ''.join(f'<li><a href="/{p[LANG]["path"]}">{p[LANG]["h"]}</a></li>' for p in PAGES if LANG in p and p[LANG]['path'] != skip)
+
 (OUT / 'guides').mkdir(exist_ok=True)
 for slug, h, desc, intro, note in GUIDES:
     steps = ''.join(f'<li><b>{both(*t)}</b> {both(*d)}</li>' for t, d in STEPS)
-    others = ''.join(f'<li><a href="../{g[0]}/">{both(*g[1])}</a></li>' for g in GUIDES if g[0] != slug)
+    others = ''.join(f'<li><a href="../{g[0]}/">{both(*g[1])}</a></li>' for g in GUIDES if g[0] != slug) + more_links()
     body = f'''<main class="wrap"><div class="doc">
 <h1>{both(*h)}</h1>
 <p class="meta">{both(*desc)}</p>
@@ -455,7 +466,7 @@ for slug, h, desc, intro, note in GUIDES:
 <h2>{both("How it works","Zo werkt het")}</h2>
 <ol>{steps}</ol>
 <p>{both(*note)}</p>
-<div class="cta" style="justify-items:start"><a class="btn primary" href="{STORE}" rel="noopener">{CHROME}{both("Add to Chrome, it's free","Toevoegen aan Chrome, gratis")}</a></div>
+{chooser(start=True)}
 <h2>{both("More guides","Meer uitleg")}</h2>
 <ul>{others}</ul>
 </div></main>'''
@@ -464,9 +475,51 @@ for slug, h, desc, intro, note in GUIDES:
     howto = {"@context": "https://schema.org", "@type": "HowTo", "name": pick(h), "description": pick(desc), "inLanguage": LANG,
              "tool": [{"@type": "HowToTool", "name": "DuoPlay"}],
              "step": [{"@type": "HowToStep", "position": i + 1, "name": pick(t), "text": pick(d)} for i, (t, d) in enumerate(STEPS)]}
-    gpage = head((f'{h[0]} | DuoPlay', f'{h[1]} | DuoPlay'), desc, '../../', f'guides/{slug}/') + header('../../') + body + footer('../../')
+    gpage = head((f'{h[0]} | DuoPlay', f'{h[1]} | DuoPlay'), desc, '../../', f'guides/{slug}/') + header('../../', chooser=True) + body + footer('../../')
     gpage = gpage.replace('</head>', '<script type="application/ld+json">' + _j.dumps(howto, ensure_ascii=False) + '</script>\n</head>', 1)
     (OUT / 'guides' / slug / 'index.html').write_text(gpage)
+
+# ------------------------------------------------------------------ one page per service, own text (guides_more.py)
+def service_page(entry):
+    import json as _j
+    g = entry[LANG]
+    alts = {l: v['path'] for l, v in entry.items()}
+    items = lambda xs: ''.join(f'<li>{x}</li>' for x in xs)
+    others = ''.join(f'<li><a href="{LP}guides/{x[0]}/">{both(*x[1])}</a></li>' for x in GUIDES) if LANG not in UI else ''
+    others += more_links(g['path'])
+    related = f'<h2>{both("More guides","Meer uitleg")}</h2>\n<ul>{others}</ul>' if others else ''
+    body = f'''<main class="wrap"><div class="doc">
+<h1>{g['h']}</h1>
+<p class="meta">{g['desc']}</p>
+<p>{g['intro']}</p>
+<h2>{g['about'][0]}</h2>
+<p>{g['about'][1]}</p>
+<h2>{g['steps'][0]}</h2>
+<ol>{items(f'<b>{b}</b> {t}' for b, t in g['steps'][1])}</ol>
+<h2>{g['tips'][0]}</h2>
+<ul>{items(g['tips'][1])}</ul>
+<p class="meta">{NOTE[LANG]}</p>
+{chooser(start=True)}
+{related}
+</div></main>'''
+    howto = {"@context": "https://schema.org", "@type": "HowTo", "name": g['h'], "description": g['desc'], "inLanguage": LANG,
+             "tool": [{"@type": "HowToTool", "name": "DuoPlay"}],
+             "step": [{"@type": "HowToStep", "position": i + 1, "name": b.rstrip(' .,:'), "text": f'{b} {t}'} for i, (b, t) in enumerate(g['steps'][1])]}
+    page = head(f"{g['h']} | DuoPlay", g['desc'], '../../', g['path'], alts) + header('../../', chooser=True) + body + footer('../../')
+    page = page.replace('</head>', '<script type="application/ld+json">' + _j.dumps(howto, ensure_ascii=False) + '</script>\n</head>', 1)
+    out = SITE / g['path']
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'index.html').write_text(page)
+
+for entry in PAGES:
+    if LANG in entry:
+        service_page(entry)
+if LANG == 'en':                       # the extra languages only have these guide pages; their nav goes to the English site
+    for LANG in UI:
+        for entry in PAGES:
+            if LANG in entry:
+                service_page(entry)
+    LANG = 'en'
 
 # ------------------------------------------------------------------ invite link: getduoplay.com/j/#k7mpq3
 EXT_ID = 'dcbmbckjdffkmjcbmlkfncogaeiaokho'
@@ -537,17 +590,19 @@ if LANG == 'en':
     lm_file = SITE / 'tools' / 'lastmod.json'
     lm = json.loads(lm_file.read_text()) if lm_file.exists() else {}
     today = datetime.date.today().isoformat()
-    urls = []
+    urls, keys = [], []
     for l in ('', 'nl/'):
         for p in ['', 'support/', 'privacy/'] + [f'guides/{g[0]}/' for g in GUIDES]:
-            f = SITE / l / p / 'index.html'
-            if not f.exists():
-                continue
-            h = hashlib.sha1(re.sub(r'\?v=[0-9a-f]+', '', f.read_text()).encode()).hexdigest()
-            key = l + p
-            if lm.get(key, {}).get('hash') != h:
-                lm[key] = {'hash': h, 'date': today}
-            urls.append(f'  <url><loc>https://getduoplay.com/{key}</loc><lastmod>{lm[key]["date"]}</lastmod></url>\n')
+            keys.append(l + p)
+    keys += [v['path'] for entry in PAGES for v in entry.values()]
+    for key in keys:
+        f = SITE / key / 'index.html'
+        if not f.exists():
+            continue
+        h = hashlib.sha1(re.sub(r'\?v=[0-9a-f]+', '', f.read_text()).encode()).hexdigest()
+        if lm.get(key, {}).get('hash') != h:
+            lm[key] = {'hash': h, 'date': today}
+        urls.append(f'  <url><loc>https://getduoplay.com/{key}</loc><lastmod>{lm[key]["date"]}</lastmod></url>\n')
     lm_file.write_text(json.dumps(lm, indent=1, sort_keys=True))
     (SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(urls) + '</urlset>\n')
 

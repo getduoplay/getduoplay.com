@@ -11,7 +11,7 @@
   };
   // remember an explicit language choice (the English pages send Dutch browsers to /nl/ otherwise)
   document.querySelectorAll('.lang a').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.lang); } catch {} }));
-  set(root.lang === 'nl' ? 'nl' : 'en');
+  set(root.lang); // keeps de/fr/it/es/sv on the guide pages that have them
 
   const top = document.querySelector('.top');
   const onScroll = () => top && top.classList.toggle('scrolled', window.scrollY > 8);
@@ -86,7 +86,7 @@
 (() => {
   const boxes = [...document.querySelectorAll('.chooser')];
   if (!boxes.length) return;
-  const scopes = [document.querySelector('.hero'), document.querySelector('.closing'), document.querySelector('.top')].filter(Boolean);
+  const scopes = [document.querySelector('.hero'), document.querySelector('.closing'), document.querySelector('.top'), ...document.querySelectorAll('.doc .chooser')].filter(Boolean);
   const hdr = document.querySelector('.hdr-cta');
   const pick = b => boxes.forEach(box => {
     const btn = box.querySelector('.cta-main'), label = btn.querySelector('span');
