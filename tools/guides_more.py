@@ -3,7 +3,8 @@
 PAGES: one dict per service, {lang: page}. A service only gets the languages listed here:
 Dutch + English if it is used in the Netherlands, English only for other English-speaking markets,
 local language + English for other local services.
-A page: path, h (title), desc (meta), intro, about (heading, text), steps (heading, [(bold, text)]), tips (heading, [text]).
+A page: path, h (title), desc (meta), intro, about (heading, text), steps (heading, [(bold, text)]), tips (heading, [text]),
+and optionally note (replaces the NOTE line, for sites not on the built-in list).
 Facts checked 2 Dec 2026; recheck prices-free claims before editing (no prices are mentioned on purpose).
 """
 
@@ -79,7 +80,6 @@ PAGES = [
 'en': {
  'path': 'guides/apple-tv-watch-party/',
  'h': 'Watch Apple TV together while apart',
- 'card': 'Apple TV',
  'desc': 'Watch Apple TV series and films in sync with your partner on two screens, with video chat. Works between Mac and Windows. Free extension.',
  'intro': 'Severance, Ted Lasso, Slow Horses: Apple TV (called Apple TV+ until 2025) is full of series you want to react to together. With DuoPlay you each play the same episode at tv.apple.com, and play, pause and skip stay together while you see each other beside the picture.',
  'about': ('Good to know about Apple TV', 'Much of the catalogue is Apple’s own productions, so a couple in two different countries has a good chance of finding the same title on both sides. Because DuoPlay runs in a desktop browser, it does not matter if one of you has a Mac and the other a Windows PC.'),
@@ -97,7 +97,6 @@ PAGES = [
 'nl': {
  'path': 'nl/guides/apple-tv-watch-party/',
  'h': 'Apple TV samen kijken op afstand',
- 'card': 'Apple TV',
  'desc': 'Kijk series en films op Apple TV precies gelijk met je partner, ieder op een eigen scherm, met videobellen. Ook tussen Mac en Windows. Gratis extensie.',
  'intro': 'Severance, Ted Lasso, Slow Horses: op Apple TV (tot 2025 Apple TV+) staan series waar je samen op wilt reageren. Met DuoPlay speelt ieder dezelfde aflevering af op tv.apple.com, en blijven afspelen, pauzeren en doorspoelen gelijk terwijl je elkaar naast het beeld ziet.',
  'about': ('Handig om te weten', 'Een groot deel van het aanbod maakt Apple zelf. Woont je partner in een ander land, dan is de kans dus groot dat jullie allebei dezelfde titel hebben. DuoPlay draait in de browser op de computer, dus de een mag een Mac hebben en de ander een Windows-pc.'),
@@ -117,7 +116,6 @@ PAGES = [
 'en': {
  'path': 'guides/viaplay-samen-kijken/',
  'h': 'Watch Viaplay together while apart',
- 'card': 'Viaplay',
  'desc': 'Watch Viaplay series and films in sync on two screens, with video chat beside the picture. For the Nordics and the Netherlands. Free extension.',
  'intro': 'Nordic crime series are made for guessing along with someone. DuoPlay keeps Viaplay in step on two computers, so your “did you see that?” arrives at the right moment.',
  'about': ('Where Viaplay works', 'Viaplay is offered in the Nordic countries and the Netherlands, and what you can watch differs per country and per package. In the Netherlands it has belonged to DPG Media, the owner of Videoland, since 30 October 2026; for now it remains a separate app with its own subscription.'),
@@ -135,7 +133,6 @@ PAGES = [
 'nl': {
  'path': 'nl/guides/viaplay-samen-kijken/',
  'h': 'Viaplay samen kijken op afstand',
- 'card': 'Viaplay',
  'desc': 'Kijk series en films op Viaplay precies gelijk op twee schermen, met videobellen naast het beeld. Gratis Chrome-extensie.',
  'intro': 'Scandinavische misdaadseries zijn gemaakt om met iemand mee te raden. DuoPlay houdt Viaplay gelijk op twee computers, zodat je “zag je dat?” op het goede moment aankomt.',
  'about': ('Viaplay en Videoland', 'Viaplay Nederland hoort sinds 30 oktober 2026 bij DPG Media, het bedrijf achter Videoland. Voorlopig blijven het twee aparte apps met elk een eigen abonnement. Woont je partner in een ander land, bijvoorbeeld in Scandinavië, dan kan het aanbod anders zijn dan hier.'),
@@ -155,7 +152,6 @@ PAGES = [
 'en': {
  'path': 'guides/crunchyroll-watch-party/',
  'h': 'Crunchyroll watch party for two',
- 'card': 'Crunchyroll',
  'desc': 'Watch anime on Crunchyroll in sync with your partner or friend far away, each with your own subtitles, with video chat. Free extension.',
  'intro': 'Watching a new episode alone and then waiting for the other one to catch up is the worst way to follow anime. With DuoPlay you open the same episode on Crunchyroll and see the twist at the same moment.',
  'about': ('Subtitles and dubs can differ', 'DuoPlay only shares play, pause and skip. Picture, sound and subtitles come from your own Crunchyroll player, so one of you can read English subtitles while the other reads another language. Some dubbed versions have their own page, so check your audio choice when you move to a new episode.'),
@@ -172,7 +168,6 @@ PAGES = [
 'nl': {
  'path': 'nl/guides/crunchyroll-watch-party/',
  'h': 'Crunchyroll samen kijken op afstand',
- 'card': 'Crunchyroll',
  'desc': 'Kijk anime op Crunchyroll precies gelijk met je partner of vriend ver weg, ieder met eigen ondertitels, met videobellen. Gratis extensie.',
  'intro': 'Een nieuwe aflevering alleen kijken en dan wachten tot de ander bij is, is de slechtste manier om anime te volgen. Met DuoPlay openen jullie dezelfde aflevering op Crunchyroll en zien jullie de wending op hetzelfde moment.',
  'about': ('Ondertitels en dubs mogen verschillen', 'DuoPlay deelt alleen afspelen, pauzeren en doorspoelen. Beeld, geluid en ondertitels komen uit je eigen speler, dus de een kan Engelse ondertitels lezen en de ander een andere taal. Sommige ingesproken versies hebben een eigen pagina; kijk bij een nieuwe aflevering even of je geluidskeuze nog klopt.'),
@@ -187,12 +182,150 @@ PAGES = [
    'Gebruik een koptelefoon, zodat de muziek niet door het gesprek galmt.']),
 },
 },
+# ------------------------------------------------------------------ Flemish: Dutch + English
+{
+'en': {
+ 'path': 'guides/vrt-max-samen-kijken/',
+ 'h': 'Watch VRT MAX together while apart',
+ 'desc': 'Watch Thuis and other VRT MAX programmes in sync on two screens, with video chat. Also with a partner outside Belgium for VRT’s own productions.',
+ 'intro': 'Catching up on Thuis with someone who lives elsewhere: with DuoPlay you each play the same episode on VRT MAX, and play, pause and skip stay together while you see each other.',
+ 'about': ('What each of you can see depends on where you live', 'According to VRT: if you are registered as living in Belgium and are inside the EU, you get the full offer and the livestream, apart from a few programmes with stricter rights. Outside the EU, or without a Belgian address, you can only watch VRT’s own productions, not bought-in films and series. So a couple split between Belgium and the Netherlands should pick a VRT production.'),
+ 'steps': ('How to set it up', [
+   ('Make a free VRT profile', 'each. VRT asks for it, certainly abroad, and may ask you to confirm your residence.'),
+   ('Open the same episode', 'on vrt.be/vrtmax in Chrome, Edge, Brave or Arc.'),
+   ('Start a room', 'with the “Watch together” button or the DuoPlay icon, then “Create room”.'),
+   ('Send the link', 'with “Copy link” and press play when your partner has joined.')]),
+ 'tips': ('Things that can go wrong', [
+   'The title is bought-in and one of you has no Belgian address: choose a VRT production.',
+   'The VRT 1, Canvas and Ketnet livestreams are not available without a Belgian address, and live streams may not sync anyway.',
+   'DuoPlay does not send the picture from one to the other and does not get around these limits.']),
+},
+'nl': {
+ 'path': 'nl/guides/vrt-max-samen-kijken/',
+ 'h': 'VRT MAX samen kijken op afstand',
+ 'desc': 'Kijk Thuis en andere programma’s op VRT MAX precies gelijk op twee schermen, met videobellen. Ook met een partner buiten België bij eigen VRT-producties.',
+ 'intro': 'Samen Thuis inhalen terwijl een van jullie ergens anders woont: met DuoPlay speelt ieder dezelfde aflevering op VRT MAX af, en blijven afspelen, pauzeren en doorspoelen gelijk terwijl jullie elkaar zien.',
+ 'about': ('Wat je ziet hangt af van waar je woont', 'Volgens VRT: heb je een Belgische woonplaats en ben je in de EU, dan krijg je het volledige aanbod en de livestream, op enkele programma’s met strengere rechten na. Buiten de EU, of zonder Belgische woonplaats, kun je alleen de eigen producties van VRT kijken, geen aangekochte films en series. Woont de een in België en de ander in Nederland, kies dan een eigen VRT-productie.'),
+ 'steps': ('Zo stel je het in', [
+   ('Maak ieder een gratis VRT-profiel.', 'Dat heb je nodig, zeker in het buitenland, en VRT kan vragen je woonplaats te bevestigen.'),
+   ('Open dezelfde aflevering', 'op vrt.be/vrtmax in Chrome, Edge, Brave of Arc.'),
+   ('Start een kamer', 'met de knop “Samen kijken” of het DuoPlay-icoon, daarna “Kamer starten”.'),
+   ('Stuur de link', 'met “Kopieer link” en druk op afspelen als je partner binnen is.')]),
+ 'tips': ('Waar het mis kan gaan', [
+   'De titel is aangekocht en een van jullie heeft geen Belgische woonplaats: kies een productie van VRT zelf.',
+   'De livestreams van VRT 1, Canvas en Ketnet zijn er niet zonder Belgische woonplaats, en livestreams lopen mogelijk toch niet gelijk.',
+   'DuoPlay stuurt het beeld niet van de een naar de ander en omzeilt deze beperkingen niet.']),
+},
+},
+{
+'en': {
+ 'path': 'guides/vtm-go-samen-kijken/',
+ 'h': 'Watch VTM GO together while apart',
+ 'desc': 'Watch Familie, Blind Getrouwd and more on VTM GO in sync with your partner, with video chat beside the programme. Free extension.',
+ 'intro': 'A new episode of Familie or Blind Getrouwd is made for commenting on. DuoPlay keeps VTM GO in step on two computers and puts your video call next to it.',
+ 'about': ('Free with adverts, or VTM GO+', 'VTM GO is the streaming service of DPG Media. It is free with an account and adverts; VTM GO+ is the paid version without adverts. It is meant for Belgium, and much of it cannot be watched abroad.'),
+ 'steps': ('How to set it up', [
+   ('Create a VTM GO account', 'each and sign in on vtmgo.be in your desktop browser.'),
+   ('Open the same episode.', 'Check the date or episode number of daily series.'),
+   ('Click “Watch together”', 'or the DuoPlay icon and create a room.'),
+   ('Send the link', 'and press play.')]),
+ 'tips': ('Things that can go wrong', [
+   'With free accounts you each get your own adverts. DuoPlay tries to notice them and let the other wait; check the picture after a break.',
+   'If one of you is abroad, try the programme first.',
+   'Live channels may not sync.']),
+},
+'nl': {
+ 'path': 'nl/guides/vtm-go-samen-kijken/',
+ 'h': 'VTM GO samen kijken op afstand',
+ 'desc': 'Kijk Familie, Blind Getrouwd en meer op VTM GO precies gelijk met je partner, met videobellen naast het programma. Gratis extensie.',
+ 'intro': 'Een nieuwe aflevering van Familie of Blind Getrouwd vraagt om commentaar. DuoPlay houdt VTM GO gelijk op twee computers en zet jullie videogesprek ernaast.',
+ 'about': ('Gratis met reclame, of VTM GO+', 'VTM GO is de streamingdienst van DPG Media. Met een account kijk je gratis, met reclame; VTM GO+ is de betaalde versie zonder reclame. De dienst is bedoeld voor België en veel is in het buitenland niet te zien.'),
+ 'steps': ('Zo stel je het in', [
+   ('Maak ieder een VTM GO-account', 'en log in op vtmgo.be in de browser op je computer.'),
+   ('Open dezelfde aflevering.', 'Kijk bij dagelijkse series even naar de datum of het nummer.'),
+   ('Klik op “Samen kijken”', 'of op het DuoPlay-icoon en start een kamer.'),
+   ('Stuur de link', 'en druk op afspelen.')]),
+ 'tips': ('Waar het mis kan gaan', [
+   'Met een gratis account krijgt ieder eigen reclame. DuoPlay probeert die te herkennen en de ander te laten wachten; kijk na een blok even of jullie gelijk zitten.',
+   'Is een van jullie in het buitenland, probeer het programma dan eerst.',
+   'Live zenders lopen mogelijk niet gelijk.']),
+},
+},
+{
+'en': {
+ 'path': 'guides/streamz-samen-kijken/',
+ 'h': 'Watch Streamz together while apart',
+ 'desc': 'Watch Flemish and international series on Streamz in sync on two screens, with video chat. Free browser extension.',
+ 'intro': 'Saving the new Flemish series until you can both watch it: with DuoPlay “together” no longer has to mean in the same living room.',
+ 'about': ('The Belgian subscription service', 'Streamz offers Flemish series, often before they are on TV, next to international series and films. It plays in a web browser. There are plans with and without adverts, and they differ in how many screens can watch at once.'),
+ 'steps': ('How to set it up', [
+   ('Sign in on streamz.be', 'in Chrome, Edge, Brave or Arc, each with your own access.'),
+   ('Choose the same episode', 'in the web player, not on the TV box.'),
+   ('Start DuoPlay', 'with the “Watch together” button or the icon and create a room.'),
+   ('Share the link,', 'wait until your partner has joined and press play.')]),
+ 'tips': ('Things that can go wrong', [
+   'Watching through a TV box does not work with DuoPlay; use the browser, also if you subscribe through Telenet.',
+   'On the plan with adverts you may be shown different ads.',
+   'Streamz is a Belgian service. If one of you is outside Belgium, check beforehand that it plays there.']),
+},
+'nl': {
+ 'path': 'nl/guides/streamz-samen-kijken/',
+ 'h': 'Streamz samen kijken op afstand',
+ 'desc': 'Kijk Vlaamse en internationale series op Streamz precies gelijk op twee schermen, met videobellen. Gratis browserextensie.',
+ 'intro': 'Die nieuwe Vlaamse reeks bewaren tot jullie allebei kunnen: met DuoPlay hoeft samen kijken niet in dezelfde zetel.',
+ 'about': ('De Belgische abonnementsdienst', 'Streamz heeft Vlaamse series, vaak voordat ze op tv komen, naast internationale series en films. Je kunt gewoon in de webbrowser kijken. Er zijn abonnementen met en zonder reclame, en ze verschillen in het aantal schermen dat tegelijk kan kijken.'),
+ 'steps': ('Zo stel je het in', [
+   ('Log in op streamz.be', 'in Chrome, Edge, Brave of Arc, ieder met eigen toegang.'),
+   ('Kies dezelfde aflevering', 'in de webspeler, niet op de tv-box.'),
+   ('Start DuoPlay', 'met de knop “Samen kijken” of het icoon en start een kamer.'),
+   ('Deel de link,', 'wacht tot je partner binnen is en druk op afspelen.')]),
+ 'tips': ('Waar het mis kan gaan', [
+   'Kijken via een tv-box werkt niet met DuoPlay; gebruik de browser, ook als je het abonnement via Telenet hebt.',
+   'In het abonnement met reclame kunnen jullie verschillende spotjes krijgen.',
+   'Streamz is een Belgische dienst. Is een van jullie buiten België, controleer dan vooraf of het daar speelt.']),
+},
+},
+{
+'en': {
+ 'path': 'guides/play-goplay-samen-kijken/',
+ 'h': 'Watch Play (formerly GoPlay) together',
+ 'desc': 'Watch De Mol, De Slimste Mens and more on play.tv, formerly GoPlay, in sync with someone elsewhere, with video chat.',
+ 'intro': 'Guessing who the mole is works best with two. Open the same episode of De Mol on Play and DuoPlay keeps both players together.',
+ 'about': ('GoPlay is now called Play', 'Play Media merged the channel Play4 and the streaming service GoPlay under one name, Play. The old goplay.be address now leads to play.tv.'),
+ 'steps': ('How to set it up', [
+   ('Open the episode on play.tv', 'in Chrome, Edge, Brave or Arc, and sign in if the site asks.'),
+   ('Click the DuoPlay icon', 'next to the address bar. On play.tv you start it yourself; allow it when the browser asks.'),
+   ('Create a room', 'and copy the link.'),
+   ('Send it to your partner,', 'who opens it, joins and does the same on their side.')]),
+ 'tips': ('Things that can go wrong', [
+   'Adverts can differ per viewer. If you drift apart after a break, pause and press play again.',
+   'Play is made for viewers in Belgium. If one of you is abroad, test first.',
+   'Do not talk about the mole before the other has seen the episode. That one DuoPlay cannot fix.']),
+ 'note': 'play.tv is not yet on DuoPlay’s built-in site list, so you start DuoPlay with its icon. We cannot test every title, so try it once before your evening. Not in sync? Mail help@getduoplay.com.',
+},
+'nl': {
+ 'path': 'nl/guides/play-goplay-samen-kijken/',
+ 'h': 'Play (vroeger GoPlay) samen kijken',
+ 'desc': 'Kijk De Mol, De Slimste Mens en meer op play.tv, vroeger GoPlay, precies gelijk met iemand op afstand, met videobellen.',
+ 'intro': 'Raden wie de Mol is gaat het best met z’n tweeën. Open dezelfde aflevering van De Mol op Play en DuoPlay houdt beide spelers bij elkaar.',
+ 'about': ('GoPlay heet nu Play', 'Play Media heeft de zender Play4 en de streamingdienst GoPlay samengebracht onder één naam: Play. Het oude adres goplay.be leidt nu naar play.tv.'),
+ 'steps': ('Zo stel je het in', [
+   ('Open de aflevering op play.tv', 'in Chrome, Edge, Brave of Arc en log in als de site erom vraagt.'),
+   ('Klik op het DuoPlay-icoon', 'naast de adresbalk. Op play.tv start je het zelf; geef toestemming als de browser erom vraagt.'),
+   ('Start een kamer', 'en kopieer de link.'),
+   ('Stuur hem naar je partner,', 'die hem opent, meedoet en aan de eigen kant hetzelfde doet.')]),
+ 'tips': ('Waar het mis kan gaan', [
+   'Reclame kan per kijker verschillen. Lopen jullie na een blok uit de pas, pauzeer en druk opnieuw op afspelen.',
+   'Play is gemaakt voor kijkers in België. Is een van jullie in het buitenland, test dan eerst.',
+   'Praat niet over de Mol voordat de ander de aflevering heeft gezien. Dat kan DuoPlay niet voor je oplossen.']),
+ 'note': 'play.tv staat nog niet in de ingebouwde sitelijst van DuoPlay; je start DuoPlay met het icoon. We kunnen niet elke titel testen, dus probeer het even vóór jullie avond. Loopt het niet gelijk? Mail help@getduoplay.com.',
+},
+},
 # ------------------------------------------------------------------ English-speaking markets: English only
 {
 'en': {
  'path': 'guides/peacock-watch-party/',
  'h': 'Peacock watch party with video chat',
- 'card': 'Peacock (US)',
  'desc': 'Watch Peacock in sync with someone in another US city, with video chat beside the show. Free browser extension.',
  'intro': 'Peacock carries NBC and Bravo shows, Universal films and live sport. With DuoPlay two people in different homes can play the same episode in step and talk about it face to face.',
  'about': ('United States only', 'Peacock is available in the United States and in American Samoa, Guam, the Northern Mariana Islands, Puerto Rico and the U.S. Virgin Islands. Both of you need to be there: it works for New York and Los Angeles, not for a partner living abroad.'),
@@ -212,7 +345,6 @@ PAGES = [
 'en': {
  'path': 'guides/paramount-plus-watch-party/',
  'h': 'Paramount+ watch party for long distance',
- 'card': 'Paramount+',
  'desc': 'Watch Paramount+ series and films in sync on two screens with video chat, for example Star Trek or Tulsa King. Free extension.',
  'intro': 'A new Star Trek episode or the next chapter of Tulsa King is better with someone to talk to. DuoPlay keeps two Paramount+ players in step and puts your video call next to them.',
  'about': ('Check both countries', 'Paramount+ is offered in the US, Canada, the UK, Australia, Latin America and several European countries, with different plans and a different library in each. In a number of other European countries Paramount’s shows are on SkyShowtime instead, which DuoPlay also supports, but the two of you can only sync if you open the same title in a player.'),
@@ -232,7 +364,6 @@ PAGES = [
 'en': {
  'path': 'guides/watch-bbc-iplayer-together/',
  'h': 'Watch BBC iPlayer together',
- 'card': 'BBC iPlayer (UK)',
  'desc': 'Watch BBC iPlayer dramas and documentaries in sync with someone elsewhere in the UK, with video chat. Free extension.',
  'intro': 'A Sunday night drama with your partner in another city: DuoPlay plays BBC iPlayer in step on both computers while you see and hear each other.',
  'about': ('UK rules apply to both of you', 'iPlayer is for viewers in the UK. You need to be covered by a TV Licence and to sign in with a free BBC account. The BBC’s terms do not allow using a VPN to watch from abroad, so this is for two homes within the UK.'),
@@ -252,7 +383,6 @@ PAGES = [
 'en': {
  'path': 'guides/watch-itvx-together/',
  'h': 'Watch ITVX together while apart',
- 'card': 'ITVX (UK)',
  'desc': 'Watch ITVX dramas and reality shows in sync on two screens with video chat, for free viewers and Premium. Free extension.',
  'intro': 'Half the fun of an ITV reality show is the commentary. With DuoPlay you each play the same ITVX episode and judge it together on video.',
  'about': ('Free or Premium', 'ITVX is free with adverts, and ITVX Premium removes the adverts from most on-demand shows and films. It is made for viewers in the UK. If you can both use Premium, you will have the fewest interruptions.'),
@@ -271,7 +401,6 @@ PAGES = [
 'en': {
  'path': 'guides/watch-channel-4-together/',
  'h': 'Watch Channel 4 together online',
- 'card': 'Channel 4 (UK)',
  'desc': 'Watch Taskmaster, Bake Off and more on Channel 4 in sync with a friend, with video chat beside the show. Free extension.',
  'intro': 'Taskmaster or The Great British Bake Off with a friend who moved to the other end of the country: play the same episode on Channel 4 and laugh at the same second.',
  'about': ('A free account each', 'Channel 4 streaming is free, but you have to register to watch and be over 16. Episodes come with adverts, and the service is aimed at viewers in the UK.'),
@@ -291,7 +420,6 @@ PAGES = [
 'en': {
  'path': 'guides/watch-ard-zdf-mediathek-together/',
  'h': 'Watch ARD and ZDF Mediathek together',
- 'card': 'ARD & ZDF Mediathek',
  'desc': 'Watch German TV from the ARD Mediathek or ZDF in sync with someone far away, with video chat. Free extension.',
  'intro': 'A new Tatort, a documentary or a series to practise your German: DuoPlay plays the ARD Mediathek or ZDF in step for two people.',
  'about': ('Free, with limits abroad', 'Both are free public-service libraries. Outside Germany, news, magazines and many documentaries can often be watched, while films, bought-in series and sport are frequently blocked.'),
@@ -327,7 +455,6 @@ PAGES = [
 'en': {
  'path': 'guides/watch-tf1-together/',
  'h': 'Watch TF1+ together while apart',
- 'card': 'TF1+ (France)',
  'desc': 'Watch French series and shows on TF1+ in sync with someone in another city, with video chat. Free extension.',
  'intro': 'HPI, Koh-Lanta or The Voice with someone who is not on your sofa: DuoPlay keeps TF1+ in step on two computers.',
  'about': ('Free with ads, mainly for France', 'TF1+ is free with adverts, with a paid Premium option that removes adverts from catch-up programmes but not from live channels. It may ask you to create an account. Availability outside France is limited.'),
@@ -363,7 +490,6 @@ PAGES = [
 'en': {
  'path': 'guides/watch-raiplay-together/',
  'h': 'Watch RaiPlay together while apart',
- 'card': 'RaiPlay (Italy)',
  'desc': 'Watch Italian series and films on RaiPlay in sync with family or a partner far away, with video chat. Free extension.',
  'intro': 'Mare fuori or Il commissario Montalbano with someone who lives in another city: DuoPlay keeps RaiPlay in step and shows you each other beside it.',
  'about': ('Free, with some blocks abroad', 'RaiPlay is the free streaming service of the Italian public broadcaster. A free registration is needed for part of the catalogue. Outside Italy the site works, but titles with Italy-only rights are blocked.'),
@@ -399,7 +525,6 @@ PAGES = [
 'en': {
  'path': 'guides/watch-rtve-play-together/',
  'h': 'Watch RTVE Play together while apart',
- 'card': 'RTVE Play (Spain)',
  'desc': 'Watch Spanish series and programmes on RTVE Play in sync with someone far away, with video chat. Free extension.',
  'intro': 'A Spanish series with your partner, or with a friend you are practising Spanish with: DuoPlay keeps RTVE Play in step on two screens.',
  'about': ('A free account, and less abroad', 'RTVE Play has required a free account since 30 June 2025. Outside Spain you get a different, international selection and much of the Spanish catalogue is blocked.'),
@@ -435,7 +560,6 @@ PAGES = [
 'en': {
  'path': 'guides/watch-svt-play-together/',
  'h': 'Watch SVT Play together while apart',
- 'card': 'SVT Play (Sweden)',
  'desc': 'Watch Swedish drama and documentaries on SVT Play in sync with someone far away, with video chat. Free extension.',
  'intro': 'Swedish drama with a partner in another town, or with someone you are learning Swedish with: DuoPlay keeps SVT Play in step on both screens.',
  'about': ('Free on the web', 'SVT Play is the free streaming service of Sweden’s public broadcaster. SVT announced in October 2026 that its apps will start requiring a login, but watching on svtplay.se stays possible without one. Some programmes can only be watched in Sweden.'),

@@ -498,7 +498,7 @@ def service_page(entry):
 <ol>{items(f'<b>{b}</b> {t}' for b, t in g['steps'][1])}</ol>
 <h2>{g['tips'][0]}</h2>
 <ul>{items(g['tips'][1])}</ul>
-<p class="meta">{NOTE[LANG]}</p>
+<p class="meta">{g.get('note') or NOTE[LANG]}</p>
 {chooser()}
 {related}
 </div></main>'''
