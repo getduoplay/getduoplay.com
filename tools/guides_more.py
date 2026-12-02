@@ -65,13 +65,13 @@ UI = {
 
 # one honest line on every service page: on the built-in list, but not a promise that every title was tried
 NOTE = {
-    'en': 'This service is on DuoPlay’s built-in site list. We cannot test every title and country, so try it once before your evening. Not in sync? Mail help@getduoplay.com.',
-    'nl': 'Deze dienst staat in de ingebouwde sitelijst van DuoPlay. We kunnen niet elke titel en elk land testen, dus probeer het even vóór jullie avond. Loopt het niet gelijk? Mail help@getduoplay.com.',
-    'de': 'Dieser Dienst steht auf der eingebauten Seitenliste von DuoPlay. Wir können nicht jeden Titel und jedes Land testen, probiert es also vor eurem Abend kurz aus. Läuft es nicht synchron? Mail an help@getduoplay.com.',
-    'fr': 'Ce service figure dans la liste de sites intégrée à DuoPlay. Nous ne pouvons pas tester chaque programme ni chaque pays : faites un essai avant votre soirée. Pas synchronisé ? Écrivez à help@getduoplay.com.',
-    'it': 'Questo servizio è nell’elenco dei siti integrato in DuoPlay. Non possiamo provare ogni titolo e ogni paese: fate una prova prima della serata. Non è sincronizzato? Scrivete a help@getduoplay.com.',
-    'es': 'Este servicio está en la lista de sitios integrada de DuoPlay. No podemos probar todos los títulos ni países, así que haced una prueba antes de vuestra noche. ¿No va a la par? Escribid a help@getduoplay.com.',
-    'sv': 'Tjänsten finns i DuoPlays inbyggda lista över webbplatser. Vi kan inte testa varje program och land, så prova en gång före er filmkväll. Inte i takt? Mejla help@getduoplay.com.',
+    'en': 'This service is on DuoPlay’s built-in site list. We cannot test every title and country, so try it once before your evening. Not in sync? Tell us via the <a href="/support/#contact">contact form</a>.',
+    'nl': 'Deze dienst staat in de ingebouwde sitelijst van DuoPlay. We kunnen niet elke titel en elk land testen, dus probeer het even vóór jullie avond. Loopt het niet gelijk? Laat het weten via het <a href="/nl/support/#contact">contactformulier</a>.',
+    'de': 'Dieser Dienst steht auf der eingebauten Seitenliste von DuoPlay. Wir können nicht jeden Titel und jedes Land testen, probiert es also vor eurem Abend kurz aus. Läuft es nicht synchron? Schreibt uns über das <a href="/support/#contact">Kontaktformular</a>.',
+    'fr': 'Ce service figure dans la liste de sites intégrée à DuoPlay. Nous ne pouvons pas tester chaque programme ni chaque pays : faites un essai avant votre soirée. Pas synchronisé ? Écrivez-nous via le <a href="/support/#contact">formulaire de contact</a>.',
+    'it': 'Questo servizio è nell’elenco dei siti integrato in DuoPlay. Non possiamo provare ogni titolo e ogni paese: fate una prova prima della serata. Non è sincronizzato? Scriveteci tramite il <a href="/support/#contact">modulo di contatto</a>.',
+    'es': 'Este servicio está en la lista de sitios integrada de DuoPlay. No podemos probar todos los títulos ni países, así que haced una prueba antes de vuestra noche. ¿No va a la par? Escribidnos con el <a href="/support/#contact">formulario de contacto</a>.',
+    'sv': 'Tjänsten finns i DuoPlays inbyggda lista över webbplatser. Vi kan inte testa varje program och land, så prova en gång före er filmkväll. Inte i takt? Skriv till oss via <a href="/support/#contact">kontaktformuläret</a>.',
 }
 
 PAGES = [
@@ -301,7 +301,7 @@ PAGES = [
    'Adverts can differ per viewer. If you drift apart after a break, pause and press play again.',
    'Play is made for viewers in Belgium. If one of you is abroad, test first.',
    'Do not talk about the mole before the other has seen the episode. That one DuoPlay cannot fix.']),
- 'note': 'play.tv is not yet on DuoPlay’s built-in site list, so you start DuoPlay with its icon. We cannot test every title, so try it once before your evening. Not in sync? Mail help@getduoplay.com.',
+ 'note': 'play.tv is not yet on DuoPlay’s built-in site list, so you start DuoPlay with its icon. We cannot test every title, so try it once before your evening. Not in sync? Tell us via the <a href="/support/#contact">contact form</a>.',
 },
 'nl': {
  'path': 'nl/guides/play-goplay-samen-kijken/',
@@ -318,7 +318,7 @@ PAGES = [
    'Reclame kan per kijker verschillen. Lopen jullie na een blok uit de pas, pauzeer en druk opnieuw op afspelen.',
    'Play is gemaakt voor kijkers in België. Is een van jullie in het buitenland, test dan eerst.',
    'Praat niet over de Mol voordat de ander de aflevering heeft gezien. Dat kan DuoPlay niet voor je oplossen.']),
- 'note': 'play.tv staat nog niet in de ingebouwde sitelijst van DuoPlay; je start DuoPlay met het icoon. We kunnen niet elke titel testen, dus probeer het even vóór jullie avond. Loopt het niet gelijk? Mail help@getduoplay.com.',
+ 'note': 'play.tv staat nog niet in de ingebouwde sitelijst van DuoPlay; je start DuoPlay met het icoon. We kunnen niet elke titel testen, dus probeer het even vóór jullie avond. Loopt het niet gelijk? Laat het weten via het <a href="/nl/support/#contact">contactformulier</a>.',
 },
 },
 # ------------------------------------------------------------------ English-speaking markets: English only

@@ -44,7 +44,7 @@
       <h2>Contact</h2>
       <p style="margin:0;color:var(--secondary)">Describe what happens, on which site, and which browser you use. We usually reply within a few days.</p>
       <style>
-.cform{display:grid;gap:16px;margin-top:18px}
+.cform{display:grid;gap:16px;margin-top:18px;scroll-margin-top:90px}
 .cform label{display:grid;gap:6px;font-weight:600;font-size:14px;color:var(--text)}
 .cform input,.cform select,.cform textarea{font:400 16px/1.4 var(--font);color:var(--text);color-scheme:dark;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 12px;width:100%;min-width:0;box-sizing:border-box}
 .cform textarea{resize:vertical}
@@ -56,7 +56,7 @@
 .cform:not(:has([name=problem] [value=other]:checked)) .other,.cform:not(:has([name=site] [value=other]:checked)) .other-site{display:none}
 .cform [role=status]{margin:0}
 .cform [data-state=ok]{color:var(--success)}
-</style><form class="cform" action="https://contact.willemcloud.nl/" method="post" enctype="multipart/form-data"
+</style><form class="cform" id="contact" action="https://contact.willemcloud.nl/" method="post" enctype="multipart/form-data"
  data-busy="Sending…" data-ok="Thanks, your message has been sent. We usually reply within a few days."
  data-big="That file is larger than 10 MB." data-fail="Sending didn’t work. Please email help@getduoplay.com instead.">
 <label>What is the problem?<select name="problem" required><option value="">Choose…</option><option>The button or DuoPlay window doesn’t appear</option><option>We can’t connect</option><option>The video doesn’t stay in sync</option><option>No picture or sound from my partner</option><option>Camera or microphone gets no access</option><option>My partner hears the film through my microphone</option><option>DuoPlay doesn’t work on this site</option><option value="other">Something else</option></select></label>
@@ -95,7 +95,7 @@ f.addEventListener('submit',async e=>{
   <a href="/guides/watch-netflix-together-long-distance/">Guides</a>
   <a href="https://chromewebstore.google.com/detail/dcbmbckjdffkmjcbmlkfncogaeiaokho" rel="noopener">Chrome Web Store</a>
   
-  <span>help@getduoplay.com</span>
+  <a href="/support/#contact">Contact</a>
   <button type="button" class="linkbtn" data-consent-open>Cookie settings</button>
   <span class="copy">© 2026 DuoPlay</span>
 </div></footer>

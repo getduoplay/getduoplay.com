@@ -132,7 +132,7 @@ def footer(prefix):
   <a href="{LP}guides/watch-netflix-together-long-distance/">{both("Guides","Uitleg")}</a>
   <a href="{STORE}" rel="noopener">Chrome Web Store</a>
   {store_links(chr(10) + '  ')}
-  <span>{MAIL}</span>
+  <a href="{LP}support/#contact">Contact</a>
   {('<button type="button" class="linkbtn" data-consent-open>' + both("Cookie settings","Cookie-instellingen") + '</button>') if GA_ID else ''}
   <span class="copy">© 2026 DuoPlay</span>
 </div></footer>
@@ -339,7 +339,7 @@ _ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name":
                             "Kijk samen Netflix, Videoland, NPO Start, Disney+ en meer, precies gelijk en met videobellen.")),
        "url": "https://getduoplay.com" + LP, "downloadUrl": STORE, "inLanguage": LANG,
        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
-       "publisher": {"@type": "Organization", "name": "DuoPlay", "email": MAIL, "url": "https://getduoplay.com/"}}
+       "publisher": {"@type": "Organization", "name": "DuoPlay", "url": "https://getduoplay.com/"}}
 _faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": LANG,
            "mainEntity": [{"@type": "Question", "name": pick(q), "acceptedAnswer": {"@type": "Answer", "text": pick(a)}} for q, a in FAQ]}
 home = home.replace('</head>', ''.join('<script type="application/ld+json">' + _json.dumps(x, ensure_ascii=False) + '</script>\n' for x in (_site_ld, _ld, _faq_ld)) + '</head>', 1)
@@ -366,11 +366,14 @@ def restyle(html):
                   rf'<button class="copybtn" type="button" data-copy="{MAIL}">\2</button>', html)
     html = html.replace('<a class="mail" href="mailto:help@getduoplay.com?subject=DuoPlay">help@getduoplay.com</a>',
                         '<a class="btn primary small" href="mailto:help@getduoplay.com?subject=DuoPlay">help@getduoplay.com</a>')
+    # the address only shows when the form fails; elsewhere we link to the form
+    for word, label in (('Questions', 'use the contact form'), ('Vragen', 'gebruik het contactformulier')):
+        html = html.replace(f'{word}: <b>{MAIL}</b>', f'{word}: <a href="{LP}support/#contact">{label}</a>')
     html = html.replace('about 70 more', 'about 60 more').replace('zo’n 70 andere', 'zo’n 60 andere')
     return html
 
 FORM_CSS = '''<style>
-.cform{display:grid;gap:16px;margin-top:18px}
+.cform{display:grid;gap:16px;margin-top:18px;scroll-margin-top:90px}
 .cform label{display:grid;gap:6px;font-weight:600;font-size:14px;color:var(--text)}
 .cform input,.cform select,.cform textarea{font:400 16px/1.4 var(--font);color:var(--text);color-scheme:dark;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 12px;width:100%;min-width:0;box-sizing:border-box}
 .cform textarea{resize:vertical}
@@ -417,7 +420,7 @@ def contact_form():
              'Play', 'Plex', 'Pluto TV', 'RaiPlay', 'Rakuten TV', 'RTBF Auvio', 'RTL+', 'RTLXL', 'RTVE Play', 'Sky', 'Sling', 'Starz', 'Streamz',
              'SVT Play', 'TED', 'Telenet TV', 'TF1+', 'Tubi', 'Twitch', 'TV 2 Play', 'TV4 Play', 'Vimeo', 'VRT MAX', 'VTM GO', 'Yle Areena', 'Ziggo GO')
     sites = ''.join(f'<option>{x}</option>' for x in sorted(names, key=str.lower))
-    return f'''{FORM_CSS}<form class="cform" action="{CONTACT_URL}" method="post" enctype="multipart/form-data"
+    return f'''{FORM_CSS}<form class="cform" id="contact" action="{CONTACT_URL}" method="post" enctype="multipart/form-data"
  data-busy="{both("Sending…","Versturen…")}" data-ok="{both("Thanks, your message has been sent. We usually reply within a few days.","Bedankt, je bericht is verstuurd. We reageren meestal binnen een paar dagen.")}"
  data-big="{both("That file is larger than 10 MB.","Dat bestand is groter dan 10 MB.")}" data-fail="{both(f"Sending didn’t work. Please email {MAIL} instead.", f"Versturen lukte niet. Mail dan naar {MAIL}.")}">
 <label>{both("What is the problem?","Wat is het probleem?")}<select name="problem" required><option value="">{both("Choose…","Kies…")}</option>{options}<option value="other">{both("Something else","Anders")}</option></select></label>
@@ -653,8 +656,8 @@ _home = _home.replace('</main>', f'''<section class="guides"><div class="wrap">
 bye = f'''<main class="wrap"><div class="doc">
 <h1>{both("Sorry to see you go","Jammer dat je stopt")}</h1>
 <p class="meta">{both("DuoPlay has been removed.","DuoPlay is verwijderd.")}</p>
-<p>{both("Did something not work, or was something missing? A one-line email helps us make DuoPlay better.","Werkte er iets niet, of miste je iets? Een mailtje van één regel helpt ons DuoPlay beter te maken.")}</p>
-<div class="mailrow"><a class="btn primary small" href="mailto:{MAIL}?subject=DuoPlay%20feedback">{MAIL}</a><button class="copybtn" type="button" data-copy="{MAIL}">{both("Copy","Kopiëren")}</button></div>
+<p>{both("Did something not work, or was something missing? A short message helps us make DuoPlay better.","Werkte er iets niet, of miste je iets? Een kort bericht helpt ons DuoPlay beter te maken.")}</p>
+<div class="mailrow"><a class="btn primary small" href="{LP}support/#contact">{both("Tell us what happened","Vertel wat er misging")}</a></div>
 <p style="margin-top:28px"><a href="{STORE}" rel="noopener">{both("Changed your mind? Add DuoPlay again","Toch weer proberen? Voeg DuoPlay opnieuw toe")}</a></p>
 </div></main>'''
 (OUT / 'bye').mkdir(exist_ok=True)
