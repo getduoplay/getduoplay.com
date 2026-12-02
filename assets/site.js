@@ -29,21 +29,32 @@
   };
   if (bar && !choice && inEurope()) bar.hidden = false;
   document.querySelectorAll('[data-consent]').forEach((b) => b.addEventListener('click', () => {
-    const v = b.dataset.consent;
+    const v = choice = b.dataset.consent;
     try { localStorage.setItem('consent', v); } catch {}
     if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: v });
     if (bar) bar.hidden = true;
   }));
   document.querySelectorAll('[data-consent-open]').forEach((b) => b.addEventListener('click', () => { if (bar) bar.hidden = false; }));
 
-  // Analytics: which button sends people to the Chrome Web Store (only counted after consent, see head)
+  const stores = [
+    ['chrome', 'chromewebstore.google.com', '/detail/'],
+    ['edge', 'microsoftedge.microsoft.com', '/addons/detail/'],
+    ['firefox', 'addons.mozilla.org', '/firefox/addon/'],
+    ['opera', 'addons.opera.com', '/extensions/details/'],
+  ];
+
   document.addEventListener('click', (e) => {
-    const a = e.target.closest && e.target.closest('a[href*="chromewebstore.google.com"]');
-    if (!a || typeof gtag !== 'function') return;
+    const a = e.target.closest?.('a[href]');
+    if (!a || a.getAttribute('aria-disabled') === 'true' || typeof gtag !== 'function') return;
+    if (choice !== 'granted' && (choice === 'denied' || inEurope())) return;
+
+    const store = stores.find(([, host, path]) => a.hostname === host && a.pathname.includes(path));
+    if (!store) return;
+    const [browser] = store;
     const p = location.pathname;
     const placement = a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : a.closest('.hero') ? 'hero'
       : a.closest('.closing') ? 'closing' : p.includes('/guides/') ? 'guide' : p.includes('/j/') ? 'invite' : p.includes('/bye/') ? 'bye' : 'other';
-    gtag('event', 'add_to_chrome', { placement, page_language: root.lang, transport_type: 'beacon' });
+    gtag('event', `add_to_${browser}`, { browser, placement, page_language: root.lang, transport_type: 'beacon' });
   });
 
   document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
