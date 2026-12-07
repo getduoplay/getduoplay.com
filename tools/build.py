@@ -48,6 +48,13 @@ def pick(x):
     return x if isinstance(x, str) else (x[0] if LANG == 'en' else x[1])
 
 CHROME = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.5M8.97 13.75 4.7 6.35M15.03 13.75l-4.26 7.38"/></svg>'
+# Chooser buttons carry an icon per browser (same line style as CHROME); site.js shows the chosen one
+_HIDE = ' style="display:none"'
+BICONS = CHROME.replace('<svg ', '<svg data-i="chrome" ', 1) + ''.join(
+    f'<svg data-i="{k}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"{_HIDE}>{d}</svg>' for k, d in (
+        ('edge', '<path d="M20.5 12a8.5 8.5 0 1 0-4.2 7.4"/><path d="M20.5 12c0 2.3-2 4-4.6 4-3 0-4.9-1.8-4.9-4s1.9-3.8 4.2-3.8"/>'),
+        ('firefox', '<path d="M20.5 12A8.5 8.5 0 1 1 6 6"/><path d="M6 6c-.4 2 .4 3.4 1.8 4"/><circle cx="13" cy="12.5" r="3.6"/><path d="M12 3.6c3 .2 5.6 2 6.9 4.6"/>'),
+        ('opera', '<ellipse cx="12" cy="12" rx="8.5" ry="9"/><ellipse cx="12" cy="12" rx="3.6" ry="6.8"/>')))
 
 def analytics():
     # Consent Mode: nothing is stored until the visitor clicks Accept in the cookie bar
@@ -107,7 +114,7 @@ def head(title, desc, prefix, path='', alts=None):
 def hdr_btn(follow):
     # On pages with a browser chooser this button follows the chosen browser (Chrome by default); elsewhere it is the plain Chrome button.
     attrs = f' data-add="{both("Add to {b}","Toevoegen")}" data-soon="{both("Soon","Binnenkort")}"' if follow else ''
-    return f'<a class="btn primary small{" hdr-cta" if follow else ""}" href="{STORE}" rel="noopener"{attrs}>{CHROME}<span>{both("Add to Chrome","Toevoegen")}</span></a>'
+    return f'<a class="btn primary small{" hdr-cta" if follow else ""}" href="{STORE}" rel="noopener"{attrs}>{BICONS if follow else CHROME}<span>{both("Add to Chrome","Toevoegen")}</span></a>'
 
 def lang_switch():
     if len(ALTS) < 2:
@@ -271,7 +278,7 @@ browser_chips = ''.join(f'<button type="button" class="chip" data-b="{k}" data-n
 def chooser(anchor=''):
     return f'''<div class="cta chooser"{(' id="' + anchor + '"') if anchor else ''} data-add="{both("Add to {b}, it's free","Toevoegen aan {b}, gratis")}" data-soon="{both("{b}: coming soon","{b}: binnenkort")}">
     <div class="browsers" role="group" aria-label="{both("Choose your browser","Kies je browser")}">{browser_chips}</div>
-    <a class="btn primary cta-main" href="{STORE}" rel="noopener">{CHROME}<span>{both("Add to Chrome, it's free","Toevoegen aan Chrome, gratis")}</span></a>
+    <a class="btn primary cta-main" href="{STORE}" rel="noopener">{BICONS}<span>{both("Add to Chrome, it's free","Toevoegen aan Chrome, gratis")}</span></a>
     <small>{both("Brave and Arc: install from the Chrome Web Store","Brave en Arc: installeer via de Chrome Web Store")}</small>
   </div>'''
 

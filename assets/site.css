@@ -309,7 +309,6 @@ details > :not(summary) { margin: 10px 0 0; }
 .chip:hover { color: #fff; }
 .chip.on { background: var(--brand); color: #fff; }
 .btn.soon { background: var(--surface); color: var(--muted); border: 1px solid var(--border); box-shadow: none; pointer-events: none; }
-.btn.noicon svg { display: none; }
 @media (max-width: 420px) { .chip { padding: 7px 11px; font-size: 13px; } }
 
 /* the hero buttons take on the colours of the chosen browser: translucent, tinted, with a glow, so the purple theme stays */

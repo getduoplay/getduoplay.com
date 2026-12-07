@@ -106,13 +106,13 @@
     box.querySelectorAll('.chip').forEach(c => { c.classList.toggle('on', c === chip); c.setAttribute('aria-pressed', c === chip); });
     scopes.forEach(sc => { sc.dataset.b = b; });
     btn.classList.toggle('soon', !ok);
-    btn.classList.toggle('noicon', b !== 'chrome');
+    btn.querySelectorAll('svg[data-i]').forEach(s => { s.style.display = s.dataset.i === b ? '' : 'none'; });
     if (ok) { btn.href = chip.dataset.url; btn.removeAttribute('aria-disabled'); btn.removeAttribute('tabindex'); }
     else { btn.removeAttribute('href'); btn.setAttribute('aria-disabled', 'true'); btn.tabIndex = -1; }
     label.textContent = b === 'chrome' ? box._first : (ok ? box.dataset.add : box.dataset.soon).replace('{b}', chip.dataset.name);
 
     if (hdr) {
-      hdr.classList.toggle('soon', !ok); hdr.classList.toggle('noicon', b !== 'chrome'); 
+      hdr.classList.toggle('soon', !ok); hdr.querySelectorAll('svg[data-i]').forEach(s => { s.style.display = s.dataset.i === b ? '' : 'none'; });
       if (ok) { hdr.href = chip.dataset.url; hdr.removeAttribute('aria-disabled'); hdr.removeAttribute('tabindex'); }
       else { hdr.removeAttribute('href'); hdr.setAttribute('aria-disabled', 'true'); hdr.tabIndex = -1; }
       hdr.querySelector('span').textContent = (ok ? hdr.dataset.add : hdr.dataset.soon).replace('{b}', chip.dataset.name);
