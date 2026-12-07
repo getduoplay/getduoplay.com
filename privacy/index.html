@@ -30,14 +30,14 @@
   <div class="lang" role="group" aria-label="Language"><a href="/privacy/" data-lang="en" aria-current="true">EN</a><a href="/nl/privacy/" data-lang="nl">NL</a></div>
   <a class="btn primary small" href="https://chromewebstore.google.com/detail/dcbmbckjdffkmjcbmlkfncogaeiaokho" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.5M8.97 13.75 4.7 6.35M15.03 13.75l-4.26 7.38"/></svg><span>Add to Chrome</span></a>
 </div></header><main class="wrap"><div class="doc">
-    <h1>Privacy policy</h1><p class="meta">Effective 30 November 2026 · DuoPlay browser extension</p>
+    <h1>Privacy policy</h1><p class="meta">Effective 7 December 2026 · DuoPlay browser extension</p>
 
     <div class="summary">
       <h2>In short</h2>
       <ul>
-        <li>DuoPlay has no accounts, no analytics, no ads and no tracking.</li>
+        <li>DuoPlay has no accounts, no ads and no tracking. The extension itself contains no analytics.</li>
         <li>Video, audio, chat and playback sync travel directly between you and your friend (peer to peer, encrypted).</li>
-        <li>A connection server only introduces your browser to your friend's browser. It does not see your video, audio or messages and keeps no IP logs.</li>
+        <li>A connection server only introduces your browser to your friend's browser. It does not see your video, audio or messages and keeps no IP logs. It only counts, anonymously, how many calls start each day, roughly how long they last and which countries they come from.</li>
         <li>Your settings are stored only in your own browser.</li>
         <li>We do not sell or share data, and we do not use it for anything other than watching together.</li>
       </ul>
@@ -78,7 +78,7 @@
         <table>
           <thead><tr><th>Server</th><th>What it sees</th><th>Logging</th></tr></thead>
           <tbody>
-            <tr><td><b>DuoPlay connection server</b><br><code>peer.willemcloud.nl</code></td><td>A temporary random ID per browser, the room code, and the technical connection details (including IP addresses) needed to connect two browsers.</td><td>No IP logs are kept. Only a start-up line and at most 2 MB of rotating service logs.</td></tr>
+            <tr><td><b>DuoPlay connection server</b><br><code>peer.willemcloud.nl</code></td><td>A temporary random ID per browser, the room code, and the technical connection details (including IP addresses) needed to connect two browsers, and your country as passed on by Cloudflare.</td><td>No IP logs are kept. Only a start-up line, at most 2 MB of rotating service logs, and daily totals: the number of calls, their length in rough blocks and the countries. Room codes and IDs are not stored.</td></tr>
             <tr><td><b>Cloudflare</b> (tunnel to the connection server)</td><td>Connection metadata, as the network provider for the server.</td><td>Under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</td></tr>
             <tr><td><b>Relay server</b> (TURN, only when a direct connection is impossible)</td><td>Encrypted video, audio, chat and playback sync pass through. Your IP address is visible while relaying.</td><td>No logs are written.</td></tr>
             <tr><td><b>Public PeerJS server</b> (backup, only if the DuoPlay server is unreachable)</td><td>The same connection details as the DuoPlay server.</td><td>Operated by the PeerJS project under its own terms.</td></tr>
