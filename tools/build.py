@@ -51,9 +51,9 @@ CHROME = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="curren
 # Chooser buttons carry an icon per browser (same line style as CHROME); site.js shows the chosen one
 _HIDE = ' style="display:none"'
 BICONS = CHROME.replace('<svg ', '<svg data-i="chrome" ', 1) + ''.join(
-    f'<svg data-i="{k}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"{_HIDE}>{d}</svg>' for k, d in (
+    f'<svg data-i="{k}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"{_HIDE}>{d}</svg>' for k, d in (
         ('edge', '<path d="M20.5 12a8.5 8.5 0 1 0-4.2 7.4"/><path d="M20.5 12c0 2.3-2 4-4.6 4-3 0-4.9-1.8-4.9-4s1.9-3.8 4.2-3.8"/>'),
-        ('firefox', '<path d="M20.5 12A8.5 8.5 0 1 1 6 6"/><path d="M6 6c-.4 2 .4 3.4 1.8 4"/><circle cx="13" cy="12.5" r="3.6"/><path d="M12 3.6c3 .2 5.6 2 6.9 4.6"/>'),
+        ('firefox', '<path d="M4.028 7.82a9 9 0 1 0 12.823 -3.4c-1.636 -1.02 -3.064 -1.02 -4.851 -1.02h-1.647"/><path d="M4.914 9.485c-1.756 -1.569 -.805 -5.38 .109 -6.17c.086 .896 .585 1.208 1.111 1.685c.88 -.275 1.313 -.282 1.867 0c.82 -.91 1.694 -2.354 2.628 -2.093c-1.082 1.741 -.07 3.733 1.371 4.173c-.17 .975 -1.484 1.913 -2.76 2.686c-1.296 .938 -.722 1.85 0 2.234c.949 .506 3.611 -1 4.545 .354c-1.698 .102 -1.536 3.107 -3.983 2.727c2.523 .957 4.345 .462 5.458 -.34c1.965 -1.52 2.879 -3.542 2.879 -5.557c-.014 -1.398 .194 -2.695 -1.26 -4.75"/>'),  # Tabler Icons brand-firefox (MIT)
         ('opera', '<ellipse cx="12" cy="12" rx="8.5" ry="9"/><ellipse cx="12" cy="12" rx="3.6" ry="6.8"/>')))
 
 def analytics():
