@@ -271,7 +271,8 @@ trust_html = f'''<section class="trust"><div class="wrap">
   </ul>
 </div></section>'''
 
-BROWSERS = [('chrome', 'Chrome', STORE), ('edge', 'Edge', EDGE), ('firefox', 'Firefox', FIREFOX), ('opera', 'Opera', None)]
+BROWSERS = [('chrome', 'Chrome', STORE), ('edge', 'Edge', EDGE), ('firefox', 'Firefox', FIREFOX), ('opera', 'Opera', STORE)]
+# shortcut: Opera installs from the Chrome Web Store (Opera shows 'Allow extensions from other stores'); use its own listing once Opera approves DuoPlay
 # Chips choose the browser; a browser without a listing URL yet shows "coming soon" instead of a link.
 browser_chips = ''.join(f'<button type="button" class="chip" data-b="{k}" data-name="{n}" data-url="{u or ""}" aria-pressed="false">{n}</button>' for k, n, u in BROWSERS)
 
